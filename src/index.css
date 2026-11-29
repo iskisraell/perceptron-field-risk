@@ -1,0 +1,333 @@
+/* Sompo Field Risk — design system (tokens Sompo, capturados em 22/08/2026).
+ *
+ * Base: Tailwind CSS v4 (CSS-first). Tokens semanticos mapeiam para variaveis
+ * de runtime que alternam com a classe `.dark` no <html> (tema persistido).
+ * Referencia de marca: sompo.com.br (vermelho #DF082A / DS v1.0 #D4032F, Open Sans).
+ */
+
+@import "tailwindcss";
+
+/* Dark mode via classe (nao via prefers-color-scheme do Tailwind) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Conteúdo textual da rail só existe quando há espaço para a versão expandida. */
+/* ---- Variaveis de runtime (mudam com o tema) ---- */
+:root {
+  --canvas: #fcfcfd;
+  --surface: #ffffff;
+  --surface-subtle: #f7f7f7;
+  --ink: #1a1a1a;
+  --ink-muted: #666666;
+  --ink-soft: #98a2b3;
+  --line: #e0e0e0;
+  --line-strong: #d0d5dd;
+  --success-soft: #ecfdf3;
+  --warning-soft: #fffaeb;
+  --danger-soft: #fef3f2;
+  --brand-soft: #fff1f1;
+  --success-dark: #027a48;
+  --warning-dark: #b54708;
+  --danger-dark: #b42318;
+  --brand-dark: #8b0520;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #101214;
+  --surface: #1a1a1a;
+  --surface-subtle: #231f20;
+  --ink: #f7f7f7;
+  --ink-muted: #b2b2b2;
+  --ink-soft: #8a8a88;
+  --line: #4a4a49;
+  --line-strong: #5a5a58;
+  --success-soft: #12321d;
+  --warning-soft: #3a2f10;
+  --danger-soft: #3a1111;
+  --brand-soft: #3a1619;
+  --success-dark: #6ce9a6;
+  --warning-dark: #fec84b;
+  --danger-dark: #fda29b;
+  --brand-dark: #fecdca;
+  color-scheme: dark;
+}
+
+/* ---- Tokens Tailwind (geram as utilities) ---- */
+@theme inline {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* superficies e texto (trocam com o tema) */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* marca (o vermelho base nao muda com o tema; `-dark` clareia no escuro
+     para manter contraste AA em chips sobre superfícies escuras) */
+  --color-brand: #d4032f;
+  --color-brand-site: #df082a;
+  --color-brand-hover: #b00327;
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-focus: #f97066;
+  --color-brand-soft: var(--brand-soft);
+
+  /* escalas de estado */
+  --color-success: #039855;
+  --color-success-dark: var(--success-dark);
+  --color-success-light: #6ce9a6;
+  --color-success-soft: var(--success-soft);
+  --color-warning: #f79009;
+  --color-warning-dark: var(--warning-dark);
+  --color-warning-light: #fec84b;
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: #f04438;
+  --color-danger-dark: var(--danger-dark);
+  --color-danger-light: #fda29b;
+  --color-danger-soft: var(--danger-soft);
+
+  /* cinzas (escala completa) */
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #eaecf0;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+
+  /* raios */
+  --radius-control: 10px;
+  --radius-card: 15px;
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+
+  /* sombras */
+  --shadow-card: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-hover: 0 18px 40px rgba(16, 24, 40, 0.14);
+
+  /* easing */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Tipografia (Open Sans capturado do portal) ---- */
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans ext";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-ext.woff2") format("woff2");
+}
+
+/* ---- Base ---- */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Sem overlay scrollbar (Windows Chrome/Edge clássico), o navegador desenha
+     setas ▲▼ nas pontas de toda barra de rolagem — feio e fora do design
+     system. Some globalmente; a rolagem em si (arraste, roda do mouse,
+     teclado) continua funcionando normalmente. */
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  ::selection {
+    background: var(--color-brand-site);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Botões do Clerk (sign-in/sign-up) no estilo da marca */
+  /* Ícones do Google Material Symbols (outlined) */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    font-size: 1.25em;
+    vertical-align: middle;
+  }
+
+  .clerk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s var(--ease-brand);
+    white-space: nowrap;
+  }
+  [data-component="signInButton"] {
+    background: var(--color-brand-site);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  [data-component="signInButton"]:hover {
+    background: var(--color-brand-hover);
+  }
+  [data-component="signUpButton"] {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  [data-component="signUpButton"]:hover {
+    border-color: var(--ink);
+    background: var(--surface-subtle);
+  }
+}
+
+/* Scroll surfaces do app: discretos, estáveis e com contenção para não
+   transferir o gesto da fila/dropdown para a página atrás deles. */
+@layer components {
+  /* Desenha as linhas de evolução uma vez, sem transformar o dashboard em um
+     carrossel de efeitos. A regra global de reduced motion abaixo desativa. */
+  .overview-sparkline-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: overview-sparkline-draw 850ms var(--ease-brand) both;
+  }
+
+  .overview-bar-grow {
+    transform-origin: left center;
+    animation: overview-bar-grow 700ms var(--ease-brand) both;
+  }
+
+  .overview-live-dot {
+    animation: overview-live-dot 1.8s ease-out infinite;
+  }
+
+  .overview-alert-pulse {
+    display: inline-block;
+    animation: overview-alert-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes overview-sparkline-draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0.35;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes overview-bar-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes overview-live-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.45); }
+  }
+
+  @keyframes overview-alert-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .scrollbar-app {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scrollbar-app::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  .scrollbar-app::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-app::-webkit-scrollbar-thumb {
+    min-height: 42px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--line-strong);
+    background-clip: padding-box;
+  }
+
+  .scrollbar-app::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-soft);
+    background-clip: padding-box;
+  }
+}
+
+/* ---- Acessibilidade: reduz movimento ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* S-A: impressao do cartao do selo (pagina limpa, sem sombra). */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  .print-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border-color: #999;
+  }
+}

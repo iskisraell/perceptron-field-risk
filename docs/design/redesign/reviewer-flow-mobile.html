@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sompo Field Risk · Fila de revisão (mobile)</title>
+<link rel="icon" href="assets/sompo-favicon.png" />
+<style>
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url("assets/open-sans-latin.woff2") format("woff2")}
+:root{
+  color-scheme:light;
+  --red:#D4032F; --red-hover:#B00327; --red-site:#DF082A; --red-soft:#FFF1F1; --red-dark:#8B0520; --red-focus:#F97066;
+  --text:#1A1A1A; --text-muted:#666666; --text-soft:#98A2B3; --border:#E0E0E0; --border-strong:#D0D5DD;
+  --surface:#FFFFFF; --surface-subtle:#F7F7F7; --bg:#FCFCFD; --gray-100:#F2F4F7; --gray-500:#667085;
+  --green:#039855; --green-soft:#ECFDF3; --green-dark:#027A48; --amber:#F79009; --amber-soft:#FFFAEB; --amber-dark:#B54708;
+  --red-state:#F04438; --red-state-soft:#FEF3F2; --red-state-dark:#B42318;
+  --radius-control:10px; --radius-card:15px; --radius-pill:999px;
+  --shadow-card:0 8px 24px rgba(16,24,40,.08); --shadow-pop:0 18px 40px rgba(16,24,40,.14);
+  --font:"Open Sans",system-ui,sans-serif; --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{color-scheme:dark;--bg:#101214;--surface:#1A1A1A;--surface-subtle:#231F20;--border:#4A4A49;--border-strong:#5a5a58;--text:#F7F7F7;--text-muted:#B2B2B2;--text-soft:#8a8a88;--red-soft:#3A1619;--red-dark:#FECDCA;--green-soft:#12321D;--amber-soft:#3A2F10;--red-state-soft:#3A1111;--shadow-card:0 8px 24px rgba(0,0,0,.32);--shadow-pop:0 18px 40px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:#e9ebee;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:var(--font)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-focus);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+
+/* fundo da página + rótulo */
+.page{min-height:100vh;padding:30px 16px 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.page>p{color:#5b6572;font-size:13px;font-weight:600;margin:0;text-align:center;max-width:420px}
+.page>p b{color:#22303e}
+
+/* frame do celular */
+.phone{width:390px;max-width:100%;height:760px;background:var(--bg);border-radius:38px;border:1px solid #c7ccd2;box-shadow:0 30px 60px rgba(16,24,40,.22);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.phone::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#c7ccd2;border-radius:0 0 16px 16px;z-index:60}
+.screen{flex:1;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch}
+
+/* app mobile */
+.m-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:12px 15px;background:var(--surface);border-bottom:1px solid var(--border)}
+.m-top img{width:28px;height:28px}
+.m-top .mt{flex:1;min-width:0}
+.m-top .mt b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+.m-top .mt span{font-size:11px;color:var(--text-muted);font-weight:700}
+.m-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);color:var(--text-muted)}
+.m-icon svg{width:16px;height:16px}
+
+/* seletor de vistoria */
+.entry{position:relative;margin:13px 15px 0}
+.e-btn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-card);padding:11px 14px;cursor:pointer;text-align:left;box-shadow:var(--shadow-card)}
+.e-btn .et{flex:1;min-width:0}
+.e-btn .et b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-btn .et span{font-size:11.5px;color:var(--text-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-btn svg{width:18px;height:18px;color:var(--text-soft);flex:none}
+.entry.open .e-btn svg{transform:rotate(180deg)}
+.e-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-pop);padding:6px;max-height:300px;overflow:auto}
+.e-menu button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:11px 12px;border-radius:var(--radius-control);cursor:pointer;text-align:left;font-size:13px;font-weight:700;color:var(--text)}
+.e-menu button:hover{background:var(--surface-subtle)}
+.e-menu button.sel{background:var(--red-soft);color:var(--red-dark)}
+.e-menu button .k{font-size:12px;font-weight:800;color:var(--text-soft);width:16px}
+.e-menu button .tag{margin-left:6px}
+.e-menu button .score{margin-left:auto;font-size:12px;font-weight:800}
+
+/* fotos persistentes (faixa fixa) */
+.photos{display:flex;gap:8px;margin:12px 15px;overflow-x:auto;position:sticky;top:54px;z-index:30;background:var(--bg);padding-bottom:2px}
+.ph{flex:0 0 104px;aspect-ratio:4/3;border-radius:var(--radius-control);overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--border)}
+.ph i{position:absolute;inset:0;display:block}
+.ph .t{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:var(--radius-pill)}
+.ph .s{position:absolute;top:5px;right:5px;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:var(--radius-pill)}
+.ph .s.ok{background:var(--green-soft);color:var(--green-dark)}
+.ph .s.fail{background:var(--red-state-soft);color:var(--red-state-dark)}
+.ph[data-k=frontal] i{background:radial-gradient(120% 90% at 30% 40%,#6b7a5e 0%,#3d4a3a 70%)}
+.ph[data-k=lateral] i{background:radial-gradient(120% 90% at 60% 50%,#8a7561 0%,#4a3f38 70%)}
+.ph[data-k=serial] i{background:radial-gradient(120% 90% at 50% 55%,#5c6570 0%,#33383f 70%)}
+
+/* stepper */
+.stepper{display:flex;align-items:center;gap:0;margin:14px 15px;padding:10px 8px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
+.step{display:flex;align-items:center;gap:7px;flex:1;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--gray-100);color:var(--text-muted);flex:none}
+.step b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step.now i{background:var(--red-site);color:#fff;box-shadow:0 4px 10px rgba(223,8,42,.35)}
+.step.now b{color:var(--text)}
+.step.done i{background:var(--green-soft);color:var(--green-dark)}
+.sline{flex:0 0 14px;height:2px;background:var(--border);margin:0 4px;border-radius:2px}
+
+/* painéis */
+.panel{display:none;padding:0 15px 26px}
+.panel.on{display:block;animation:in .4s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dh{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin:0 0 9px}
+.motivos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;white-space:nowrap}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.chip.bad{background:var(--red-state-soft);color:var(--red-state-dark)}
+.chip.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.chip.ok{background:var(--green-soft);color:var(--green-dark)}
+.chip.brand{background:var(--red-soft);color:var(--red-dark)}
+.callout{display:flex;gap:9px;padding:11px 13px;border-radius:var(--radius-card);font-size:13px;line-height:1.5;margin-bottom:14px}
+.callout svg{width:16px;height:16px;flex:none;margin-top:2px}
+.callout.bad{background:var(--red-state-soft);border:1px solid color-mix(in srgb,var(--red-state) 28%,transparent);color:var(--red-state-dark)}
+.callout.neutral{background:var(--surface-subtle);border:1px solid var(--border);color:var(--text-muted)}
+.callout b{font-weight:800;color:inherit}
+.checklist{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:var(--radius-control);overflow:hidden}
+.cl{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--surface);font-size:13px;font-weight:600}
+.cl:nth-child(odd){background:var(--surface-subtle)}
+.cl .l{flex:1;min-width:0}
+.cl .v{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:var(--radius-pill)}
+.v.yes{background:var(--green-soft);color:var(--green-dark)}
+.v.no{background:var(--red-state-soft);color:var(--red-state-dark)}
+.ai{display:flex;align-items:center;gap:14px;margin-bottom:13px}
+.ring{width:84px;height:84px;position:relative;flex:none}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;cx:42;cy:42;r:34}
+.ring .tr{stroke:var(--gray-100)}
+.ring .fg{stroke:var(--ring,var(--amber));stroke-linecap:round;stroke-dasharray:calc(var(--pct)*2.136) 213.6}
+.ring b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:800}
+.ai .m{min-width:0}
+.ai .m .c{font-size:14px;font-weight:800;color:var(--red-state-dark);margin:0 0 2px}
+.ai .m p{margin:0;font-size:12px;color:var(--text-muted)}
+.axes{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:13px}
+.ax{border:1px solid var(--border);border-radius:var(--radius-control);padding:11px 13px;background:var(--surface)}
+.ax .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.ax .h b{font-size:12.5px;font-weight:800}
+.ax p{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+.ax p b{color:var(--text)}
+.dec{display:flex;flex-direction:column;gap:8px}
+.dec button{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-control);background:var(--surface);cursor:pointer;text-align:left}
+.dec button b{font-size:14px;font-weight:800}
+.dec button span{font-size:12px;color:var(--text-muted);line-height:1.4}
+.dec button.sel.ok{border-color:var(--green);background:var(--green-soft)}
+.dec button.sel.warn{border-color:var(--amber);background:var(--amber-soft)}
+.dec button.sel.danger{border-color:var(--red-state);background:var(--red-state-soft)}
+.dec-note{font-size:11.5px;color:var(--text-soft);font-weight:600;margin-top:2px}
+
+/* botão de decisão fixo no rodapé */
+.decbar{position:sticky;bottom:0;z-index:45;background:var(--surface);border-top:1px solid var(--border);padding:11px 15px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,24,40,.08)}
+.decbar .btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:var(--radius-pill);font-size:14px;font-weight:800;border:0;cursor:pointer;transition:all .18s var(--ease)}
+.btn-primary{background:var(--red-site);color:#fff}
+.btn-primary:hover{background:var(--red-hover)}
+.btn-outline{background:transparent;border:1.5px solid var(--border-strong);color:var(--text)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(0,0,0,.8);padding:22px}
+#lb .w{max-width:560px;width:100%;text-align:center}
+#lb .p{aspect-ratio:4/3;border-radius:var(--radius-card);background:radial-gradient(120% 90% at 40% 45%,#5c6570 0%,#33383f 70%)}
+#lb b{color:#fff;display:block;margin-top:12px;font-size:14px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="page">
+  <p><b>Mobile · fluxo de revisão em 3 passos.</b> A lista da fila vira um <b>seletor (dropdown)</b> no topo para alternar entre vistorias. As fotos ficam fixas no topo; a decisão fica fixa embaixo. Abra o dropdown para ver o padrão.</p>
+
+  <div class="phone">
+    <div class="screen">
+
+      <!-- top bar -->
+      <div class="m-top">
+        <img src="assets/sompo-logo.png" alt="Sompo" />
+        <div class="mt"><b>Fila de revisão</b><span>3 vistorias aguardando</span></div>
+        <button class="m-icon" onclick="toggleTheme()" aria-label="Tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
+      </div>
+
+      <!-- seletor de vistoria -->
+      <div class="entry open" id="entry">
+        <button class="e-btn" onclick="document.getElementById('entry').classList.toggle('open')" aria-haspopup="listbox" aria-expanded="true">
+          <span class="et"><b id="meN">John Deere 6110J</b><span id="meS">Score 75 · divergência física · hoje 17:04</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="e-menu" role="listbox">
+          <button class="sel" onclick="pick(0)"><span class="k">1</span> John Deere 6110J<span class="chip bad">75</span><span class="score">hoje</span></button>
+          <button onclick="pick(1)"><span class="k">2</span> Case IH 5088<span class="chip ok">81</span><span class="score">hoje</span></button>
+          <button onclick="pick(2)"><span class="k">3</span> Valtra BH205<span class="chip warn">58</span><span class="score">13/08</span></button>
+        </div>
+      </div>
+
+      <!-- fotos fixas -->
+      <div class="photos" aria-label="Evidências">
+        <div class="ph" data-k="frontal" onclick="lb('Foto frontal')"><i></i><span class="s ok">ok</span><span class="t">Frontal</span></div>
+        <div class="ph" data-k="lateral" onclick="lb('Foto lateral')"><i></i><span class="s ok">ok</span><span class="t">Lateral</span></div>
+        <div class="ph" data-k="serial" onclick="lb('Placa do serial')"><i></i><span class="s fail">ilegível</span><span class="t">Serial</span></div>
+      </div>
+
+      <!-- stepper -->
+      <div class="stepper">
+        <button class="step now" onclick="go(0)"><i>1</i><b>Contexto</b></button><span class="sline"></span>
+        <button class="step" onclick="go(1)"><i>2</i><b>Análise</b></button><span class="sline"></span>
+        <button class="step" onclick="go(2)"><i>3</i><b>Decisão</b></button>
+      </div>
+
+      <!-- passo 1 -->
+      <div class="panel on" data-step="0">
+        <p class="dh">Motivos da revisão</p>
+        <div class="motivos">
+          <span class="chip bad">Divergência física</span><span class="chip bad">Risco alto</span><span class="chip bad">Serial ilegível</span><span class="chip warn">Ibama</span><span class="chip warn">Conferência</span>
+        </div>
+        <div class="callout bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span><b>O que salta aos olhos:</b> a foto frontal não mostra a máquina (caso 11) e a placa do serial está ilegível.</span></div>
+        <p class="dh">O que o operador declarou</p>
+        <div class="checklist">
+          <div class="cl"><span class="l">Manutenção em dia</span><span class="v yes">Sim</span></div>
+          <div class="cl"><span class="l">Operador treinado</span><span class="v yes">Sim</span></div>
+          <div class="cl"><span class="l">Armazenamento adequado</span><span class="v yes">Sim</span></div>
+          <div class="cl"><span class="l">Sem vazamento visível</span><span class="v no">Não</span></div>
+          <div class="cl"><span class="l">EPI presente</span><span class="v yes">Sim</span></div>
+          <div class="cl"><span class="l">Armação segura</span><span class="v yes">Sim</span></div>
+        </div>
+      </div>
+
+      <!-- passo 2 -->
+      <div class="panel" data-step="1">
+        <div class="ai">
+          <div class="ring" style="--pct:75;--ring:var(--amber)"><svg viewBox="0 0 84 84"><circle class="tr"/><circle class="fg"/></svg><b class="num">75</b></div>
+          <div class="m"><p class="c">Risco alto</p><p>Confiança do modelo: <b class="num">40%</b> · baixa (placa ilegível).</p></div>
+        </div>
+        <p class="dh">O que a IA pontuou</p>
+        <div class="axes">
+          <div class="ax"><div class="h"><b>Condição física</b><span class="chip bad">Alto</span></div><p>Desgaste leve na plataforma, pintura preservada. Não é o que preocupa aqui.</p></div>
+          <div class="ax"><div class="h"><b>Conformidade</b><span class="chip warn">Baixo</span></div><p>Checklist diz "armazenamento adequado", mas <b>a foto não mostra a máquina guardada</b>.</p></div>
+          <div class="ax"><div class="h"><b>Contexto</b><span class="chip warn">Atenção</span></div><p>Campo aberto, sem cobertura (CAMP). Máquina exposta.</p></div>
+        </div>
+        <div class="callout neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/></svg><span><b>Recomendação:</b> pedir nova vistoria — falta a frontal com a máquina e o serial legível.</span></div>
+      </div>
+
+      <!-- passo 3 -->
+      <div class="panel" data-step="2">
+        <p class="dh">Decisão da revisão</p>
+        <div class="dec">
+          <button onclick="dsel(this,'ok')"><b>Aprovar</b><span>Aprova e emite o Selo Sompo na mesma transação.</span></button>
+          <button onclick="dsel(this,'warn')"><b>Pedir nova vistoria</b><span>Operador refaz com orientação. Exige o motivo.</span></button>
+          <button onclick="dsel(this,'danger')"><b>Recusar</b><span>Não aprova. Exige o motivo registrado.</span></button>
+        </div>
+        <p class="dec-note">A decisão fica vinculada ao seu usuário · auditável.</p>
+      </div>
+
+      <!-- barra de decisão fixa -->
+      <div class="decbar">
+        <button class="btn btn-primary" onclick="alert('Decisão registrada · auditável')">Confirmar decisão</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="lb" onclick="this.style.display='none'"><div class="w"><div class="p"></div><b id="lbt"></b><p style="color:rgba(255,255,255,.7);font-size:12px;margin:6px 0 0">No app real, a foto assinada abre aqui.</p></div></div>
+
+<script>
+function go(n){document.querySelectorAll('.step').forEach((s,i)=>{s.classList.toggle('now',i===n);s.classList.toggle('done',i<n)});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',Number(p.dataset.step)===n))}
+function dsel(el,t){document.querySelectorAll('.dec button').forEach(b=>b.classList.remove('sel','ok','warn','danger'));el.classList.add('sel',t)}
+function toggleTheme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'}
+function lb(t){document.getElementById('lbt').textContent=t;document.getElementById('lb').style.display='grid'}
+function pick(n){document.getElementById('entry').classList.remove('open');const n1=['John Deere 6110J','Case IH 5088','Valtra BH205'];const s=['Score 75 · divergência física · hoje 17:04','Score 81 · checklist diverge · hoje 09:41','Score 58 · re-vistoria · 13/08'];document.getElementById('meN').textContent=n1[n];document.getElementById('meS').textContent=s[n];document.querySelectorAll('.e-menu button').forEach((b,i)=>b.classList.toggle('sel',i===n))}
+</script>
+</body>
+</html>

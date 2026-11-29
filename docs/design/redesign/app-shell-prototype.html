@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sompo Field Risk · Shell de aplicativo (protótipo)</title>
+<link rel="icon" href="assets/sompo-favicon.png" />
+
+<style>
+@font-face { font-family:"Open Sans"; font-style:normal; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin.woff2") format("woff2"); }
+@font-face { font-family:"Open Sans"; font-style:italic; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin-italic.woff2") format("woff2"); }
+@font-face { font-family:"Open Sans ext"; font-style:normal; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin-ext.woff2") format("woff2"); }
+
+/* ============================================================
+   TOKENS — idênticos ao src/index.css (@theme). A migração para
+   Tailwind deve ser 1:1 com estas variáveis.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --red:#D4032F; --red-hover:#B00327; --red-site:#DF082A;
+  --red-soft:#FFF1F1; --red-dark:#8B0520; --red-focus:#F97066;
+  --text:#1A1A1A; --text-muted:#666666; --text-soft:#98A2B3;
+  --border:#E0E0E0; --border-strong:#D0D5DD;
+  --surface:#FFFFFF; --surface-subtle:#F7F7F7; --bg:#FCFCFD;
+  --gray-100:#F2F4F7; --gray-500:#667085;
+  --green:#039855; --green-soft:#ECFDF3; --green-dark:#027A48;
+  --amber:#F79009; --amber-soft:#FFFAEB; --amber-dark:#B54708;
+  --red-state:#F04438; --red-state-soft:#FEF3F2; --red-state-dark:#B42318;
+  --radius-control:10px; --radius-card:15px; --radius-pill:999px;
+  --shadow-card:0 8px 24px rgba(16,24,40,.08);
+  --shadow-pop:0 18px 40px rgba(16,24,40,.14);
+  --rail-w:250px;
+  --font:"Open Sans", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101214; --surface:#1A1A1A; --surface-subtle:#231F20;
+  --border:#4A4A49; --border-strong:#5a5a58;
+  --text:#F7F7F7; --text-muted:#B2B2B2; --text-soft:#8a8a88;
+  --red-soft:#3A1619; --red-dark:#FECDCA; --red-focus:#FDA29B;
+  --green-soft:#12321D; --amber-soft:#3A2F10; --red-state-soft:#3A1111;
+  --shadow-card:0 8px 24px rgba(0,0,0,.32);
+  --shadow-pop:0 18px 40px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ============ ESTRUTURA DO APP ============ */
+.app{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
+
+/* ---- Sidebar (desktop) ---- */
+.rail{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+  background:var(--surface);border-right:1px solid var(--border);z-index:40;
+}
+.rail-brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px;border-bottom:1px solid var(--border)}
+.rail-brand img{width:38px;height:38px}
+.rail-brand .wm{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.rail-brand .wm b{font-size:14.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.rail-brand .wm span{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.14em;text-transform:uppercase}
+.rail-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:2px}
+.nav-group{margin-bottom:14px}
+.nav-label{padding:0 10px;margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft)}
+.nav-item{
+  position:relative;display:flex;align-items:center;gap:11px;width:100%;
+  padding:9.5px 12px;border:0;background:none;border-radius:var(--radius-control);
+  font-size:14px;font-weight:700;color:var(--text-muted);cursor:pointer;text-align:left;
+  transition:background .15s var(--ease),color .15s var(--ease);
+}
+.nav-item svg{width:19px;height:19px;flex:none;opacity:.75}
+.nav-item:hover{background:var(--surface-subtle);color:var(--text)}
+.nav-item.active{color:var(--red);background:var(--red-soft)}
+.nav-item.active svg{opacity:1}
+.nav-item.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--red-site)}
+.nav-count{margin-left:auto;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:var(--radius-pill);background:var(--gray-100);color:var(--text-muted)}
+[data-theme="dark"] .nav-count{background:rgba(255,255,255,.06)}
+.nav-item.active .nav-count{background:var(--red);color:#fff}
+.rail-cta{padding:6px 12px 14px}
+.rail-foot{border-top:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:10px}
+
+/* Widget de sincronização — cidadão de primeira classe */
+.sync-card{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-card);
+  background:var(--surface-subtle);border:1px solid var(--border);cursor:pointer;
+  transition:border-color .15s var(--ease);
+}
+.sync-card:hover{border-color:var(--border-strong)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;position:relative}
+.sync-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--green);animation:spin 2.4s linear infinite;opacity:.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sync-card.off .sync-dot{background:var(--amber)}
+.sync-card.off .sync-dot::after{border-top-color:var(--amber)}
+.sync-tx b{display:block;font-size:12.5px;line-height:1.25}
+.sync-tx span{font-size:11px;color:var(--text-muted)}
+
+.user-chip{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:1px solid transparent;border-radius:var(--radius-card);background:none;cursor:pointer;text-align:left;transition:all .15s var(--ease)}
+.user-chip:hover{background:var(--surface-subtle);border-color:var(--border)}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red-site),var(--red-dark));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.user-chip .nm{min-width:0;line-height:1.2}
+.user-chip .nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip .nm span{font-size:11px;font-weight:700;color:var(--red-dark);text-transform:uppercase;letter-spacing:.06em}
+
+/* ---- Conteúdo ---- */
+.main{display:flex;flex-direction:column;min-width:0}
+.ctx-bar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+  padding:13px 28px;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+}
+.crumb{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text-muted);min-width:0}
+.crumb b{color:var(--text);white-space:nowrap}
+.ctx-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{
+  display:flex;align-items:center;gap:8px;width:230px;height:36px;padding:0 12px;
+  border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);
+  color:var(--text-soft);font-size:13px;font-weight:600;cursor:text;transition:border-color .15s var(--ease);
+}
+.search:hover{border-color:var(--border-strong)}
+.search kbd{margin-left:auto;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--text-soft);border:1px solid var(--border);border-radius:5px;padding:1.5px 5px;background:var(--surface-subtle)}
+.icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .15s var(--ease)}
+.icon-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.icon-btn svg{width:17px;height:17px}
+.content{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:26px 28px 110px}
+
+/* Página: cabeçalho operacional (não-hero) */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.page-head h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.page-head p{margin:4px 0 0;font-size:13.5px;color:var(--text-muted)}
+.view{display:none}
+.view.active{display:block;animation:pageIn .45s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:var(--radius-pill);font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .18s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--red-site);color:#fff}
+.btn-primary:hover{background:var(--red-hover);transform:translateY(-1px);box-shadow:0 10px 20px rgba(223,8,42,.22)}
+.btn-primary:active{transform:none}
+.btn-outline{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.btn-outline:hover{border-color:var(--text);background:var(--surface-subtle)}
+.btn-sm{min-height:33px;padding:0 13px;font-size:12.5px}
+.btn svg{width:15px;height:15px}
+.btn-block{width:100%}
+
+/* Cards e painéis */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.card-pad{padding:18px}
+.section-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.section-h:first-of-type{margin-top:22px}
+.section-h h2{margin:0;font-size:14px;font-weight:800;letter-spacing:.02em}
+.section-h a{font-size:12.5px;font-weight:700;color:var(--red);display:inline-flex;align-items:center;gap:4px}
+.section-h a svg{width:13px;height:13px}
+
+/* KPIs compactos */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
+.kpi b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.kpi span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.kpi .delta{font-size:11.5px;font-weight:700}
+.delta.up{color:var(--green-dark)}.delta.down{color:var(--red-state-dark)}.delta.flat{color:var(--text-soft)}
+
+/* Chips de status */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--green-soft);color:var(--green-dark)}
+.chip.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.chip.bad{background:var(--red-state-soft);color:var(--red-state-dark)}
+.chip.brand{background:var(--red-soft);color:var(--red-dark)}
+.chip.neutral{background:var(--gray-100);color:var(--gray-500)}
+
+/* Lista da frota (densidade operacional) */
+.list-row{
+  display:grid;grid-template-columns:minmax(210px,1.4fr) minmax(120px,1fr) 96px 84px minmax(110px,1fr) 34px;
+  align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);
+  transition:background .12s var(--ease);cursor:pointer;
+}
+.list-row:last-child{border-bottom:0}
+.list-row:hover{background:var(--surface-subtle)}
+.eq-id b{display:block;font-size:13.5px;font-weight:800;line-height:1.25}
+.eq-id span{font-size:11.5px;color:var(--text-soft);font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--text-muted)}
+.mini-ring{--pct:72;--ring:var(--green);width:40px;height:40px;position:relative;display:grid;place-items:center}
+.mini-ring svg{width:40px;height:40px;transform:rotate(-90deg)}
+.mini-ring circle{fill:none;stroke-width:4;cx:20;cy:20;r:16}
+.mini-ring .tr{stroke:var(--gray-100)}
+[data-theme="dark"] .mini-ring .tr{stroke:rgba(255,255,255,.08)}
+.mini-ring .fg{stroke:var(--ring);stroke-linecap:round;stroke-dasharray:calc(var(--pct)*1.005) 100.5}
+.mini-ring b{position:absolute;font-size:10.5px;font-weight:800}
+.chev{color:var(--text-soft);display:grid;place-items:center}
+.chev svg{width:16px;height:16px}
+.trend{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700}
+.trend svg{width:13px;height:13px}
+.trend.up{color:var(--green-dark)}.trend.down{color:var(--red-state-dark)}
+
+/* Alertas de tarefa (o "o que faço agora") */
+.task-banner{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:var(--radius-card);border:1px solid;border-left-width:4px;margin-bottom:14px}
+.task-banner.amber{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 35%,transparent);border-left-color:var(--amber);color:var(--amber-dark)}
+.task-banner.red{background:var(--red-state-soft);border-color:color-mix(in srgb,var(--red-state) 30%,transparent);border-left-color:var(--red-state);color:var(--red-state-dark)}
+.task-banner .tb-icon{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,#fff 55%,transparent)}
+[data-theme="dark"] .task-banner .tb-icon{background:rgba(255,255,255,.07)}
+.task-banner .tb-icon svg{width:18px;height:18px}
+.task-banner .tb-tx{flex:1;min-width:0}
+.task-banner .tb-tx b{display:block;font-size:14px}
+.task-banner .tb-tx span{font-size:12.5px;opacity:.85}
+.task-banner .btn{background:currentColor;border:0;color:#fff}
+.task-banner.amber .btn{background:var(--amber-dark)}
+.task-banner.red .btn{background:var(--red-state-dark)}
+
+/* Timeline de atividade */
+.feed{display:flex;flex-direction:column}
+.feed-item{display:flex;gap:13px;padding:11px 4px;border-bottom:1px solid var(--border)}
+.feed-item:last-child{border-bottom:0}
+.feed-mark{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.feed-item p{margin:0;font-size:13px;line-height:1.45}
+.feed-item p b{font-weight:800}
+.feed-item time{font-size:11.5px;color:var(--text-soft);font-weight:600}
+
+/* Wizard (tarefa guiada) */
+.wizard{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.steps{position:sticky;top:78px;display:flex;flex-direction:column;gap:2px}
+.step{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border-radius:var(--radius-control);font-size:13px;font-weight:700;color:var(--text-soft)}
+.step i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--gray-100);color:var(--text-muted);flex:none}
+.step.done{color:var(--green-dark)}
+.step.done i{background:var(--green-soft);color:var(--green-dark)}
+.step.now{color:var(--text);background:var(--surface-subtle)}
+.step.now i{background:var(--red);color:#fff}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot{aspect-ratio:4/3;border:1.5px dashed var(--border-strong);border-radius:var(--radius-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--text-soft);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s var(--ease);background:var(--surface)}
+.slot:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.slot.filled{border-style:solid;border-color:color-mix(in srgb,var(--green) 45%,transparent);background:var(--green-soft);color:var(--green-dark)}
+.slot svg{width:21px;height:21px}
+.check-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:600;cursor:pointer}
+.check-row:last-child{border-bottom:0}
+.toggle{width:36px;height:21px;border-radius:var(--radius-pill);background:var(--gray-100);border:1px solid var(--border-strong);position:relative;flex:none;transition:background .15s var(--ease)}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .18s var(--ease)}
+.check-row.yes .toggle{background:var(--green);border-color:var(--green)}
+.check-row.yes .toggle::after{left:17px}
+.check-row.na .toggle{background:var(--gray-500);border-color:var(--gray-500)}
+.wizard-foot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;margin-top:18px;border-top:1px solid var(--border);background:var(--bg)}
+
+/* Fila do analista: two-pane */
+.split{display:grid;grid-template-columns:minmax(340px,1fr) minmax(320px,.9fr);gap:18px;align-items:start}
+.queue-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px}
+.seg button{border:0;background:none;font-size:12px;font-weight:800;color:var(--text-muted);padding:6px 13px;border-radius:var(--radius-pill);cursor:pointer;transition:all .15s var(--ease)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-card)}
+.q-item{display:block;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--border);padding:13px 16px;cursor:pointer;transition:background .12s var(--ease)}
+.q-item:last-child{border-bottom:0}
+.q-item:hover{background:var(--surface-subtle)}
+.q-item.sel{background:var(--red-soft)}
+.q-top{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.q-top b{font-size:13.5px;font-weight:800}
+.q-top time{margin-left:auto;font-size:11px;color:var(--text-soft);font-weight:700}
+.q-sub{font-size:12px;color:var(--text-muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.divergence-note{margin-top:7px;display:flex;gap:7px;font-size:12px;font-weight:700;color:var(--amber-dark);background:var(--amber-soft);border-radius:8px;padding:6px 9px}
+.divergence-note svg{width:14px;height:14px;flex:none;margin-top:1px}
+.detail-head{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.evidence-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ev{aspect-ratio:4/3;border-radius:var(--radius-control);position:relative;overflow:hidden;border:1px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;text-transform:uppercase}
+.ev.f{background:linear-gradient(140deg,#3d4a3a,#6b7a5e)}
+.ev.l{background:linear-gradient(140deg,#4a3f38,#8a7561)}
+.ev.c{background:linear-gradient(140deg,#33383f,#5c6570)}
+.ev span{background:rgba(0,0,0,.45);padding:3px 8px;border-radius:var(--radius-pill)}
+.axis-row{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.axis-row .an{width:130px;font-size:12px;font-weight:800;color:var(--text-muted)}
+.bar{flex:1;height:7px;border-radius:var(--radius-pill);background:var(--gray-100);overflow:hidden}
+[data-theme="dark"] .bar{background:rgba(255,255,255,.08)}
+.bar i{display:block;height:100%;border-radius:var(--radius-pill)}
+.decision-row{display:flex;gap:9px;margin-top:16px}
+
+/* ============ HUB ANÁLISES ============ */
+.hub-tabs{display:inline-flex;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-card);padding:4px;gap:2px;margin-bottom:18px}
+.hub-tabs button{border:0;background:none;font-size:13px;font-weight:800;color:var(--text-muted);padding:9px 16px;border-radius:var(--radius-control);cursor:pointer;transition:all .15s var(--ease);display:inline-flex;align-items:center;gap:7px}
+.hub-tabs button svg{width:15px;height:15px}
+.hub-tabs button.on{background:var(--surface);color:var(--red);box-shadow:var(--shadow-card)}
+.hub-pane{display:none}
+.hub-pane.on{display:block;animation:pageIn .4s var(--ease) both}
+
+/* Calendário */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.cal-card{padding:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head .cal-nav{display:flex;align-items:center;gap:6px}
+.cal-head b{font-size:15px;font-weight:800}
+.cal-arrow{width:30px;height:30px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);color:var(--text-muted);display:grid;place-items:center;cursor:pointer;transition:all .15s var(--ease)}
+.cal-arrow:hover{color:var(--text);border-color:var(--border-strong)}
+.cal-arrow svg{width:15px;height:15px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-dow{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);text-align:center;padding:5px 0}
+.cal-day{
+  aspect-ratio:1;border-radius:10px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:12px;font-weight:800;color:var(--text-muted);background:var(--surface-subtle);cursor:pointer;transition:all .12s var(--ease);position:relative;
+}
+.cal-day:hover{border-color:var(--border-strong)}
+.cal-day.other{opacity:.35;background:transparent}
+.cal-day.today{border-color:var(--red)}
+.cal-day.sel{background:var(--red);color:#fff;box-shadow:0 6px 14px rgba(223,8,42,.3)}
+.cal-count{width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:800;display:grid;place-items:center;color:#fff}
+.cal-count.c0{background:transparent}
+.cal-count.c1{background:#E8A0A8}
+.cal-count.c2{background:#E05A6C}
+.cal-count.c3{background:#D42F4B}
+.cal-count.c4{background:#B00327}
+.cal-day.sel .cal-count{background:rgba(255,255,255,.28)}
+.cal-legend{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;font-weight:700;color:var(--text-soft)}
+.cal-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cal-side .card{margin-bottom:12px}
+.cal-daylist-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer}
+.cal-daylist-item:last-child{border-bottom:0}
+.cal-daylist-item:hover{background:var(--surface-subtle)}
+.cal-daylist-item b{font-size:12.5px;font-weight:800;flex:1;min-width:0}
+.cal-daylist-item time{font-size:11px;color:var(--text-soft);font-weight:700}
+.cal-total{font-size:12.5px;color:var(--text-muted);font-weight:700}
+.cal-total b{color:var(--text);font-size:18px;margin-right:4px}
+
+/* Gráficos (SVG) */
+.chart-card{padding:16px}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chart-head b{font-size:15px;font-weight:800}
+.chart-leg{display:flex;gap:14px;font-size:11.5px;font-weight:700;color:var(--text-muted)}
+.chart-leg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.chart-wrap{overflow-x:auto}
+.chart-wrap svg{display:block;width:100%;min-width:520px;height:auto}
+.chart-grid{stroke:var(--border);stroke-width:1}
+.chart-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-line.hi{stroke:var(--green)}
+.chart-line.lo{stroke:var(--red-state)}
+.chart-dot{stroke:#fff;stroke-width:2}
+[data-theme="dark"] .chart-dot{stroke:#1A1A1A}
+.chart-evd{stroke:var(--amber);stroke-width:2;fill:var(--amber)}
+.chart-axis{font-size:10.5px;font-weight:700;fill:var(--text-soft)}
+.chart-note{font-size:11.5px;font-weight:700;fill:var(--text-soft)}
+
+/* Vencimentos */
+.exp-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.exp-row:last-child{border-bottom:0}
+.exp-row .exp-when{flex:none;width:58px;text-align:center}
+.exp-row .exp-when b{display:block;font-size:15px;font-weight:800}
+.exp-row .exp-when span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft)}
+.exp-row .exp-main{flex:1;min-width:0}
+.exp-row .exp-main b{display:block;font-size:13.5px;font-weight:800}
+.exp-row .exp-main span{font-size:12px;color:var(--text-muted)}
+.days-pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:var(--radius-pill)}
+.days-pill.ok{background:var(--green-soft);color:var(--green-dark)}
+.days-pill.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.days-pill.bad{background:var(--red-state-soft);color:var(--red-state-dark)}
+
+/* Perfil do equipamento */
+.prof-switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.prof-switch button{border:1px solid var(--border);background:var(--surface);font-size:12.5px;font-weight:800;color:var(--text-muted);padding:8px 14px;border-radius:var(--radius-pill);cursor:pointer;transition:all .15s var(--ease)}
+.prof-switch button:hover{border-color:var(--border-strong);color:var(--text)}
+.prof-switch button.on{background:var(--red);border-color:var(--red);color:#fff}
+.prof-head{display:flex;align-items:center;gap:16px;padding:20px;margin-bottom:16px;flex-wrap:wrap}
+.prof-ring{width:74px;height:74px;position:relative;display:grid;place-items:center;flex:none}
+.prof-ring svg{width:74px;height:74px;transform:rotate(-90deg)}
+.prof-ring circle{fill:none;stroke-width:6;cx:37;cy:37;r:31}
+.prof-ring .tr{stroke:var(--gray-100)}
+[data-theme="dark"] .prof-ring .tr{stroke:rgba(255,255,255,.08)}
+.prof-ring .fg{stroke:var(--ring);stroke-linecap:round;stroke-dasharray:calc(var(--pct)*1.005) 194.5}
+.prof-ring b{position:absolute;font-size:20px;font-weight:800}
+.prof-info{flex:1;min-width:0}
+.prof-info h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.prof-info .mono{display:block;margin-top:2px}
+.prof-chips{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.prof-stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Timeline imutável */
+.tl{position:relative;padding:6px 0 2px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.tl-item{position:relative;padding:0 0 18px 38px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-dot{position:absolute;left:4px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--border-strong);display:grid;place-items:center}
+.tl-dot svg{width:9px;height:9px}
+.tl-item.ok .tl-dot{border-color:var(--green);color:var(--green-dark)}
+.tl-item.warn .tl-dot{border-color:var(--amber);color:var(--amber-dark)}
+.tl-item.red .tl-dot{border-color:var(--red-state);color:var(--red-state-dark)}
+.tl-item.brand .tl-dot{border-color:var(--red);color:var(--red)}
+.tl-item time{font-size:11px;font-weight:800;color:var(--text-soft);letter-spacing:.04em;text-transform:uppercase}
+.tl-item p{margin:3px 0 0;font-size:13.5px;font-weight:700}
+.tl-item p span{font-weight:600;color:var(--text-muted)}
+.tl-item .int{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;font-weight:700;color:var(--green-dark);background:var(--green-soft);padding:3px 8px;border-radius:var(--radius-pill)}
+.tl-item .int svg{width:11px;height:11px}
+.tl-item .int.lgpd{color:var(--text-muted);background:var(--gray-100)}
+.tl-item .int .mono{font-size:10.5px}
+.lgpd-note{display:flex;gap:8px;margin-top:14px;font-size:12px;font-weight:600;color:var(--text-muted);background:var(--surface-subtle);border:1px dashed var(--border-strong);border-radius:10px;padding:10px 12px;line-height:1.5}
+.lgpd-note svg{width:15px;height:15px;flex:none;margin-top:2px}
+
+/* Console */
+.pipe-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;margin-bottom:16px}
+.pipe-cell{padding:13px 15px;border-right:1px solid var(--border);background:var(--surface)}
+.pipe-cell:last-child{border-right:0}
+.pipe-cell b{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:800}
+.pipe-cell span{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+.pdot{width:7px;height:7px;border-radius:50%}
+
+.audit-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.audit-table th{text-align:left;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);padding:10px 16px;border-bottom:1px solid var(--border)}
+.audit-table td{padding:10.5px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.audit-table tr:last-child td{border-bottom:0}
+.audit-table tbody tr{transition:background .12s}
+.audit-table tbody tr:hover{background:var(--surface-subtle)}
+
+/* ============ TOOLBAR DO PROTÓTIPO ============ */
+.proto-toolbar{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;
+  display:flex;align-items:center;gap:5px;padding:7px;border-radius:var(--radius-pill);
+  background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-pop);
+}
+.proto-toolbar .pb-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);padding:0 6px;white-space:nowrap}
+.proto-toolbar button{border:0;background:transparent;color:var(--text-muted);font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:var(--radius-pill);cursor:pointer;transition:all .18s var(--ease);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.proto-toolbar button svg{width:14px;height:14px}
+.proto-toolbar button:hover{background:var(--surface-subtle);color:var(--text)}
+.proto-toolbar button.active{background:var(--red);color:#fff}
+.proto-toolbar .sep{width:1px;height:20px;background:var(--border);margin:0 3px}
+
+/* ============ MOBILE (<1024px) ============ */
+.mob-top{display:none}
+.tabbar{display:none}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}
+  .rail{display:none}
+  .mob-top{
+    display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:11px;
+    padding:11px 16px;background:var(--surface);border-bottom:1px solid var(--border);
+  }
+  .mob-top img{width:32px;height:32px}
+  .mob-top .mt-title{flex:1;min-width:0}
+  .mob-top .mt-title b{display:block;font-size:14.5px;font-weight:800;line-height:1.2}
+  .mob-top .mt-title span{font-size:11px;color:var(--text-muted);font-weight:700}
+  .ctx-bar{display:none}
+  .content{padding:18px 16px 108px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .wizard{grid-template-columns:1fr}
+  .steps{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .step{padding:7px 10px}
+  .split{grid-template-columns:1fr}
+  .photo-grid{grid-template-columns:1fr 1fr}
+  /* Tabela → cartões */
+  .list-row{grid-template-columns:1fr auto;grid-template-areas:"id ring" "meta meta" "status chev";row-gap:9px;padding:15px 16px}
+  .eq-id{grid-area:id}.mono{grid-area:meta}
+  .list-row > .chip{grid-area:status;justify-self:start}
+  .chev{grid-area:chev}
+  .list-row .mini-ring{grid-area:ring}
+  .list-row .trend,.list-row .sealcell{display:none}
+  .pipe-strip{grid-template-columns:repeat(2,1fr)}
+  .pipe-cell:nth-child(2n){border-right:0}
+  .pipe-cell{border-bottom:1px solid var(--border)}
+  .audit-hide-m{display:none}
+  .cal-wrap{grid-template-columns:1fr}
+  .hub-tabs{width:100%}
+  .hub-tabs button{flex:1;justify-content:center;padding:9px 8px;font-size:12px}
+  .prof-head{padding:16px}
+  /* Tab bar inferior com ação central */
+  .tabbar{
+    display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:var(--surface);border-top:1px solid var(--border);padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--text-soft);font-size:10px;font-weight:800;padding:5px 0;border-radius:10px;cursor:pointer}
+  .tab svg{width:21px;height:21px}
+  .tab.active{color:var(--red)}
+  .tab-action{justify-self:center;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:var(--red-site);color:#fff;border:4px solid var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(223,8,42,.35)}
+  .tab-action svg{width:22px;height:22px}
+  .proto-toolbar{bottom:auto;top:74px;padding:5px;gap:3px}
+  .proto-toolbar button{padding:6px 10px;font-size:11.5px}
+  .pb-hint{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= APP ======================= -->
+<div class="app">
+
+  <!-- ========== SIDEBAR (desktop) ========== -->
+  <aside class="rail" aria-label="Navegação principal">
+    <div class="rail-brand">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="wm">
+        <b>Field Risk</b>
+        <span id="railRole">Produtor</span>
+      </div>
+    </div>
+
+    <!-- Ação primária sempre visível: é um app de tarefa -->
+    <div class="rail-cta" data-role-only="produtor">
+      <button class="btn btn-primary btn-block" onclick="go('vistoria')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Nova vistoria
+      </button>
+    </div>
+
+    <nav class="rail-body" id="railNav"><!-- renderizado por JS conforme a role --></nav>
+
+    <div class="rail-foot">
+      <button class="sync-card" id="syncCard" title="Sincronização local">
+        <span class="sync-dot"></span>
+        <span class="sync-tx">
+          <b id="syncTitle">Tudo sincronizado</b>
+          <span id="syncSub">há 4 min · Wi-Fi fazenda</span>
+        </span>
+      </button>
+      <button class="user-chip">
+        <span class="av">IT</span>
+        <span class="nm">
+          <b>Israel Toledo</b>
+          <span id="userRole">Produtor rural</span>
+        </span>
+        <svg style="margin-left:auto;width:16px;height:16px;color:var(--text-soft)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========== CONTEÚDO ========== -->
+  <div class="main">
+
+    <!-- Barra contextual (desktop) -->
+    <div class="ctx-bar">
+      <div class="crumb" id="crumb"><b>Visão geral</b></div>
+      <div class="ctx-actions">
+        <div class="search" role="search" tabindex="0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          Buscar equipamento…
+          <kbd>⌘K</kbd>
+        </div>
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top bar mobile -->
+    <div class="mob-top">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="mt-title">
+        <b id="mTitle">Visão geral</b>
+        <span id="mSub">Fazenda Santa Clara · online</span>
+      </div>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+      </button>
+      <span class="av">IT</span>
+    </div>
+
+    <main class="content">
+
+      <!-- ============ VIEW: VISÃO GERAL (PRODUTOR) ============ -->
+      <section class="view" id="view-overview" data-role="produtor">
+        <div class="page-head">
+          <div>
+            <h1>Boa tarde, Israel.</h1>
+            <p>Sexta, 22 de agosto · Fazenda Santa Clara · <span style="color:var(--green-dark);font-weight:800">online</span></p>
+          </div>
+        </div>
+
+        <!-- Tarefas primeiro: o que precisa de você hoje -->
+        <div class="task-banner amber">
+          <span class="tb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          </span>
+          <span class="tb-tx">
+            <b>2 vistorias salvas neste aparelho</b>
+            <span>Feitas no campo sem internet. Envie quando tiver sinal.</span>
+          </span>
+          <button class="btn btn-sm">Enviar agora</button>
+        </div>
+        <div class="task-banner red">
+          <span class="tb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          </span>
+          <span class="tb-tx">
+            <b>Selo do JD 6110J vence em 12 dias</b>
+            <span>Agende uma re-vistoria para manter o dossiê ativo na revenda.</span>
+          </span>
+          <button class="btn btn-sm" onclick="go('vistoria')">Vistoriar</button>
+        </div>
+
+        <div class="section-h"><h2>Frota em números</h2><a href="#" onclick="go('frota');return false">Ver frota <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="kpis">
+          <div class="card kpi"><b class="num">8</b><span>Equipamentos</span><i class="delta flat num">2 precisam vistoria</i></div>
+          <div class="card kpi"><b class="num">5</b><span>Selos ativos</span><i class="delta up">+1 este mês</i></div>
+          <div class="card kpi"><b class="num">1</b><span>Em revisão</span><i class="delta flat num">aguardando Sompo</i></div>
+          <div class="card kpi"><b class="num">73</b><span>Score médio</span><i class="delta up">+4 vs. trimestre</i></div>
+        </div>
+
+        <div class="section-h"><h2>Precisam de atenção</h2></div>
+        <div class="card">
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>John Deere 6110J</b><span class="mono">JD-6110J-0447 · Trator</span></div>
+            <span class="mono">Vistoriado 14/08</span>
+            <div class="mini-ring" style="--pct:58;--ring:var(--amber)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">58</b></div>
+            <span class="trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7v10H7"/></svg>piorando</span>
+            <span class="chip warn sealcell">Selo vence em 12d</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>Case IH 5088</b><span class="mono">CIH-5088-1180 · Colheitadeira</span></div>
+            <span class="mono">Vistoriada hoje</span>
+            <div class="mini-ring" style="--pct:81;--ring:var(--green)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">81</b></div>
+            <span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7v10H7"/></svg>melhorando</span>
+            <span class="chip neutral sealcell">Em revisão</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+
+        <div class="section-h"><h2>Atividade recente</h2><a href="#" onclick="go('analises');return false">Ver análises <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="card card-pad">
+          <div class="feed">
+            <div class="feed-item"><span class="feed-mark" style="background:var(--green)"></span><div><p>Vistoria da <b>Case IH 5088</b> enviada para revisão da Sompo.</p><time>hoje, 09:41 · enviada do campo</time></div></div>
+            <div class="feed-item"><span class="feed-mark" style="background:var(--red)"></span><div><p>Selo do <b>Massey 4292</b> expirou. Equipamento fora do dossiê público.</p><time>ontem, 18:02</time></div></div>
+            <div class="feed-item"><span class="feed-mark" style="background:var(--green)"></span><div><p>Selo emitido para o <b>Jacto Uniport 3030</b>. QR disponível no perfil.</p><time>qua, 19/08 · pela Sompo</time></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: FROTA ============ -->
+      <section class="view" id="view-frota" data-role="produtor">
+        <div class="page-head">
+          <div>
+            <h1>Frota</h1>
+            <p>8 equipamentos · Fazenda Santa Clara</p>
+          </div>
+          <button class="btn btn-primary" onclick="go('vistoria')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nova vistoria
+          </button>
+        </div>
+
+        <div class="queue-toolbar">
+          <div class="search" style="width:280px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            Buscar por modelo ou série…
+          </div>
+          <div class="seg">
+            <button class="on">Todos (8)</button>
+            <button>Selo ativo (5)</button>
+            <button>Atenção (2)</button>
+            <button>Inativos (1)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>Jacto Uniport 3030</b><span class="mono">JCT-3030-2210 · Pulverizador</span></div>
+            <span class="mono">Vistoriado 19/08</span>
+            <div class="mini-ring" style="--pct:88;--ring:var(--green)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">88</b></div>
+            <span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7v10H7"/></svg>estável</span>
+            <span class="chip ok sealcell">Selo ativo</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>John Deere 6110J</b><span class="mono">JD-6110J-0447 · Trator</span></div>
+            <span class="mono">Vistoriado 14/08</span>
+            <div class="mini-ring" style="--pct:58;--ring:var(--amber)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">58</b></div>
+            <span class="trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7v10H7"/></svg>piorando</span>
+            <span class="chip warn sealcell">Vence em 12d</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>Case IH 5088</b><span class="mono">CIH-5088-1180 · Colheitadeira</span></div>
+            <span class="mono">Hoje, 09:41</span>
+            <div class="mini-ring" style="--pct:81;--ring:var(--green)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">81</b></div>
+            <span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7v10H7"/></svg>melhorando</span>
+            <span class="chip neutral sealcell">Em revisão</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>Massey Ferguson 4292</b><span class="mono">MF-4292-0071 · Trator</span></div>
+            <span class="mono">Vistoriado 02/07</span>
+            <div class="mini-ring" style="--pct:64;--ring:var(--amber)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">64</b></div>
+            <span class="trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7v10H7"/></svg>piorando</span>
+            <span class="chip bad sealcell">Expirado</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="list-row" onclick="go('perfil')">
+            <div class="eq-id"><b>New Holland T7</b><span class="mono">NH-T7-3388 · Trator</span></div>
+            <span class="mono">Sem vistoria</span>
+            <div class="mini-ring" style="--pct:0;--ring:var(--text-soft)"><svg viewBox="0 0 40 40"><circle class="tr"/><circle class="fg"/></svg><b class="num">–</b></div>
+            <span class="trend" style="color:var(--text-soft)">novo</span>
+            <span class="chip neutral sealcell">Sem selo</span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: ANÁLISES (HUB TEMPORAL) ============ -->
+      <section class="view" id="view-analises" data-role="produtor">
+        <div class="page-head">
+          <div>
+            <h1>Análises</h1>
+            <p>Fazenda Santa Clara · todas as vistorias no tempo</p>
+          </div>
+        </div>
+
+        <div class="hub-tabs">
+          <button class="on" data-pane="cal" onclick="hubTab('cal')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+            Calendário
+          </button>
+          <button data-pane="evo" onclick="hubTab('evo')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+            Evolução da frota
+          </button>
+          <button data-pane="venc" onclick="hubTab('venc')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            Vencimentos
+          </button>
+        </div>
+
+        <!-- PANE: CALENDÁRIO -->
+        <div class="hub-pane on" id="pane-cal">
+          <div class="cal-wrap">
+            <div class="card cal-card">
+              <div class="cal-head">
+                <b id="calTitle">Agosto 2026</b>
+                <div class="cal-nav">
+                  <button class="cal-arrow" onclick="calMove(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button class="cal-arrow" onclick="calMove(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+                </div>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="cal-legend">
+                <span>população de vistorias por dia</span>
+                <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px">
+                  <i style="background:#E8A0A8"></i>1 <i style="background:#E05A6C"></i>2 <i style="background:#D42F4B"></i>3 <i style="background:#B00327"></i>4+
+                </span>
+              </div>
+            </div>
+
+            <div class="cal-side">
+              <div class="card card-pad">
+                <div class="cal-total"><b id="calTotal" class="num">4</b>vistorias em <span id="calSelDate">22 de ago</span></div>
+              </div>
+              <div class="card" id="calDayList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE: EVOLUÇÃO DA FROTA -->
+        <div class="hub-pane" id="pane-evo">
+          <div class="card chart-card">
+            <div class="chart-head">
+              <b>Score médio da frota (mediana mensal)</b>
+              <div class="seg" id="evoSeg">
+                <button class="on" data-w="3">3m</button>
+                <button data-w="6">6m</button>
+                <button data-w="12">12m</button>
+                <button data-w="0">Tudo</button>
+              </div>
+            </div>
+            <div class="chart-leg">
+              <span><i style="background:var(--green)"></i>mediana da frota</span>
+              <span><i style="background:var(--amber)"></i>evento (selo/vistoria)</span>
+              <span><i style="background:var(--text-soft)"></i>faixa Q1–Q3</span>
+            </div>
+            <div class="chart-wrap"><svg id="evoChart"></svg></div>
+            <p style="margin:12px 0 0;font-size:12.5px;color:var(--text-muted)"><b style="color:var(--text)">Leitura:</b> a frota vem melhorando desde maio, puxada por selos emitidos e revisão de manutenção. O JD 6110J está fora da faixa saudável.</p>
+          </div>
+        </div>
+
+        <!-- PANE: VENCIMENTOS -->
+        <div class="hub-pane" id="pane-venc">
+          <div class="card">
+            <div class="exp-row">
+              <div class="exp-when"><b class="num">03</b><span>set</span></div>
+              <div class="exp-main"><b>John Deere 6110J</b><span>JD-6110J-0447 · selo emitido em 28/02</span></div>
+              <span class="days-pill warn">em 12 dias</span>
+              <button class="btn btn-sm btn-outline" onclick="go('vistoria')">Re-vistoriar</button>
+            </div>
+            <div class="exp-row">
+              <div class="exp-when"><b class="num">27</b><span>set</span></div>
+              <div class="exp-main"><b>Valtra BH205</b><span>VT-BH205-9912 · selo emitido em 14/03</span></div>
+              <span class="days-pill warn">em 36 dias</span>
+              <button class="btn btn-sm btn-outline">Agendar</button>
+            </div>
+            <div class="exp-row">
+              <div class="exp-when"><b class="num">11</b><span>out</span></div>
+              <div class="exp-main"><b>New Holland T7</b><span>NH-T7-3388 · sem selo, sem vistoria</span></div>
+              <span class="days-pill bad">sem cobertura</span>
+              <button class="btn btn-sm btn-outline" onclick="go('vistoria')">Primeira vistoria</button>
+            </div>
+            <div class="exp-row">
+              <div class="exp-when"><b class="num">19</b><span>out</span></div>
+              <div class="exp-main"><b>Case IH 5088</b><span>CIH-5088-1180 · selo emitido em 20/05</span></div>
+              <span class="days-pill ok">em 58 dias</span>
+              <button class="btn btn-sm btn-outline">Agendar</button>
+            </div>
+          </div>
+          <div class="lgpd-note" style="margin-top:14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-3 8-7 8-12V5l-8-3-8 3v5c0 5 3 9 8 12z"/><path d="M9 12l2 2 4-4"/></svg>
+            Sem vistoria por mais de 90 dias = equipamento sai do dossiê público até nova vistoria. O calendário avisa antes disso acontecer.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: PERFIL DO EQUIPAMENTO ============ -->
+      <section class="view" id="view-perfil" data-role="produtor">
+        <div class="prof-switch">
+          <button class="on" data-eq="JD" onclick="perfilEq('JD')">JD 6110J · Trator</button>
+          <button data-eq="CASE" onclick="perfilEq('CASE')">Case IH 5088 · Colheitadeira</button>
+          <button data-eq="JACTO" onclick="perfilEq('JACTO')">Jacto Uniport 3030</button>
+        </div>
+
+        <div class="card prof-head">
+          <div class="prof-ring" id="profRing" style="--pct:58;--ring:var(--amber)">
+            <svg viewBox="0 0 74 74"><circle class="tr"/><circle class="fg"/></svg>
+            <b class="num" id="profScore">58</b>
+          </div>
+          <div class="prof-info">
+            <h1 id="profName">John Deere 6110J</h1>
+            <span class="mono" id="profSerial">JD-6110J-0447 · Trator · Fazenda Santa Clara</span>
+            <div class="prof-chips">
+              <span class="chip warn" id="profSeal">Selo vence em 12 dias</span>
+              <span class="chip neutral" id="profAge">Última vistoria 14/08</span>
+              <span class="chip brand num" id="profTrend">Piorando · −12 em 6m</span>
+            </div>
+          </div>
+          <div class="prof-stats">
+            <button class="btn btn-primary" onclick="go('vistoria')">Nova vistoria</button>
+          </div>
+        </div>
+
+        <div class="section-h"><h2>Evolução do score</h2>
+          <div class="seg" id="profSeg">
+            <button class="on" data-w="3">3m</button>
+            <button data-w="6">6m</button>
+            <button data-w="12">12m</button>
+            <button data-w="0">Tudo</button>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-leg">
+            <span><i style="background:var(--red-state)"></i>score do equipamento</span>
+            <span><i style="background:var(--amber)"></i>evento (vistoria · revisão · selo · divergência)</span>
+          </div>
+          <div class="chart-wrap"><svg id="profChart"></svg></div>
+        </div>
+
+        <div class="section-h"><h2>Linha do tempo imutável</h2><span class="chip ok">caixa preta · assinado</span></div>
+        <div class="card card-pad" id="profTimeline"></div>
+        <div class="lgpd-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-3 8-7 8-12V5l-8-3-8 3v5c0 5 3 9 8 12z"/><path d="M9 12l2 2 4-4"/></svg>
+          No <b>Dossiê público (QR)</b>, esta timeline aparece filtrada por LGPD: só fatos e carimbos de integridade, sem identidades internas, racionais de revisão ou dados do operador.
+        </div>
+      </section>
+
+      <!-- ============ VIEW: NOVA VISTORIA (WIZARD) ============ -->
+      <section class="view" id="view-vistoria" data-role="produtor">
+        <div class="page-head">
+          <div>
+            <h1>Nova vistoria</h1>
+            <p>Funciona sem internet. Tudo é salvo no aparelho até você enviar.</p>
+          </div>
+        </div>
+
+        <div class="wizard">
+          <aside class="steps">
+            <div class="step done"><i>✓</i>Equipamento</div>
+            <div class="step now"><i>2</i>Evidências</div>
+            <div class="step"><i>3</i>Checklist</div>
+            <div class="step"><i>4</i>Enviar</div>
+          </aside>
+
+          <div>
+            <div class="card card-pad" style="margin-bottom:16px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="eq-id" style="flex:1">
+                  <b>Case IH 5088</b>
+                  <span class="mono">CIH-5088-1180 · Colheitadeira · Fazenda Santa Clara</span>
+                </div>
+                <button class="btn btn-outline btn-sm">Trocar</button>
+              </div>
+            </div>
+
+            <div class="section-h" style="margin-top:0"><h2>Fotos obrigatórias</h2><span class="chip brand num">2 de 3</span></div>
+            <div class="photo-grid">
+              <button class="slot filled">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                Frontal · ok
+              </button>
+              <button class="slot filled">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                Lateral · ok
+              </button>
+              <button class="slot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Chassi / série
+              </button>
+            </div>
+
+            <div class="section-h"><h2>Checklist rápido</h2><span class="chip neutral num">5 de 8 respondidos</span></div>
+            <div class="card" style="padding:4px 16px">
+              <div class="check-row yes" onclick="this.classList.toggle('yes')">
+                <span style="flex:1">Manutenção em dia (óleo, filtros)</span><span class="toggle"></span>
+              </div>
+              <div class="check-row yes" onclick="this.classList.toggle('yes')">
+                <span style="flex:1">EPI completo disponível ao operador</span><span class="toggle"></span>
+              </div>
+              <div class="check-row" onclick="this.classList.toggle('yes')">
+                <span style="flex:1">Armazenamento coberto e seco</span><span class="toggle"></span>
+              </div>
+              <div class="check-row na" onclick="this.classList.toggle('na');this.classList.remove('yes')">
+                <span style="flex:1">Documentação CFT acessível <span style="color:var(--text-soft);font-weight:600">(N/A se arrendado)</span></span><span class="toggle"></span>
+              </div>
+            </div>
+
+            <div class="wizard-foot">
+              <span style="font-size:12.5px;color:var(--text-soft);font-weight:600;display:inline-flex;align-items:center;gap:7px">
+                <svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg>
+                Salvo às 09:52 neste aparelho
+              </span>
+              <div style="display:flex;gap:9px">
+                <button class="btn btn-outline">Voltar</button>
+                <button class="btn btn-primary">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: REVISÃO (ANALISTA) ============ -->
+      <section class="view" id="view-revisao" data-role="analista">
+        <div class="page-head">
+          <div>
+            <h1>Fila de revisão</h1>
+            <p>Vistorias aguardando decisão humana · portfólio Centro-Oeste</p>
+          </div>
+        </div>
+
+        <div class="queue-toolbar">
+          <div class="seg">
+            <button class="on">Todas (6)</button>
+            <button>Divergência (2)</button>
+            <button>Alta prioridade (1)</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <button class="q-item sel">
+              <div class="q-top"><b>Case IH 5088</b><span class="chip brand num">score 81</span><time>hoje, 09:41</time></div>
+              <div class="q-sub"><span class="mono">CIH-5088-1180</span><span>·</span><span>Fazenda Santa Clara</span><span class="chip warn">checklist diverge</span></div>
+              <div class="divergence-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                Checklist marca “armazenamento coberto”, mas a foto frontal mostra máquina exposta.
+              </div>
+            </button>
+            <button class="q-item">
+              <div class="q-top"><b>John Deere 6110J</b><span class="chip brand num">score 58</span><time>14/08</time></div>
+              <div class="q-sub"><span class="mono">JD-6110J-0447</span><span>·</span><span>Fazenda Boa Esperança</span><span class="chip bad">re-vistoria sugerida</span></div>
+            </button>
+            <button class="q-item">
+              <div class="q-top"><b>Valtra BH205</b><span class="chip brand num">score 76</span><time>13/08</time></div>
+              <div class="q-sub"><span class="mono">VT-BH205-9912</span><span>·</span><span>Fazenda Santa Clara</span></div>
+            </button>
+          </div>
+
+          <div class="card card-pad">
+            <div class="detail-head">
+              <div class="eq-id" style="flex:1"><b>Case IH 5088</b><span class="mono">CIH-5088-1180 · 3ª vistoria</span></div>
+              <span class="chip warn">divergência</span>
+            </div>
+
+            <div class="evidence-pair">
+              <div class="ev f"><span>Frontal</span></div>
+              <div class="ev l"><span>Lateral</span></div>
+            </div>
+
+            <div class="axis-row"><span class="an">Condição física</span><div class="bar"><i style="width:78%;background:var(--green)"></i></div><b class="num" style="font-size:12.5px">78</b></div>
+            <div class="axis-row"><span class="an">Conformidade</span><div class="bar"><i style="width:62%;background:var(--amber)"></i></div><b class="num" style="font-size:12.5px">62</b></div>
+            <div class="axis-row"><span class="an">Contexto</span><div class="bar"><i style="width:90%;background:var(--green)"></i></div><b class="num" style="font-size:12.5px">90</b></div>
+
+            <p style="margin:14px 0 0;font-size:12.5px;color:var(--text-muted);line-height:1.55">
+              <b style="color:var(--text)">Leitura do Gemini:</b> desgaste leve na plataforma, pintura preservada.
+              Divergência de armazenamento reduz conformidade. Recomendação: aprovar com observação
+              ou solicitar confirmação fotográfica do galpão.
+            </p>
+
+            <div class="decision-row">
+              <button class="btn btn-outline" style="flex:1">Pedir complemento</button>
+              <button class="btn btn-primary" style="flex:1">Aprovar selo</button>
+            </div>
+            <button class="btn btn-block btn-outline" style="margin-top:9px;color:var(--red-state-dark);border-color:color-mix(in srgb,var(--red-state) 35%,transparent)">Rejeitar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW: CONSOLE (OPS) ============ -->
+      <section class="view" id="view-console" data-role="console">
+        <div class="page-head">
+          <div>
+            <h1>Console técnico</h1>
+            <p>Operação e auditoria · ambiente de desenvolvimento</p>
+          </div>
+          <button class="btn btn-outline btn-sm">Exportar auditoria</button>
+        </div>
+
+        <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card kpi"><b class="num">1.208</b><span>Vistorias</span><i class="delta flat num">pipeline v2</i></div>
+          <div class="card kpi"><b class="num">37</b><span>Em revisão</span><i class="delta down num">SLA 92%</i></div>
+          <div class="card kpi"><b class="num">4.912</b><span>Evidências</span><i class="delta flat">S3 íntegro</i></div>
+          <div class="card kpi"><b class="num">986</b><span>Selos</span><i class="delta up">+42 na semana</i></div>
+        </div>
+
+        <div class="section-h"><h2>Pipeline</h2><span class="chip ok">operacional</span></div>
+        <div class="pipe-strip">
+          <div class="pipe-cell"><b class="num"><span class="pdot" style="background:var(--green)"></span>312</b><span>recebidas</span></div>
+          <div class="pipe-cell"><b class="num"><span class="pdot" style="background:var(--green)"></span>298</b><span>analisadas</span></div>
+          <div class="pipe-cell"><b class="num"><span class="pdot" style="background:var(--amber)"></span>14</b><span>retentativas</span></div>
+          <div class="pipe-cell"><b class="num"><span class="pdot" style="background:var(--red-state)"></span>2</b><span>falhas</span></div>
+          <div class="pipe-cell"><b class="num">p95 41s</b><span>latência análise</span></div>
+        </div>
+
+        <div class="section-h"><h2>Logs de auditoria</h2></div>
+        <div class="card" style="overflow-x:auto">
+          <table class="audit-table">
+            <thead><tr><th>Quando</th><th>Ator</th><th class="audit-hide-m">Entidade</th><th>Ação</th></tr></thead>
+            <tbody>
+              <tr><td class="num">22/08 19:18</td><td>analista·marta</td><td class="audit-hide-m mono">insp_01J9…</td><td><span class="chip ok">SEAL_ISSUED</span></td></tr>
+              <tr><td class="num">22/08 18:47</td><td>system·pipeline</td><td class="audit-hide-m mono">ev_01J9…</td><td><span class="chip warn">ANALYSIS_RETRY</span></td></tr>
+              <tr><td class="num">22/08 17:02</td><td>produtor·israel</td><td class="audit-hide-m mono">insp_01J9…</td><td><span class="chip brand">INSPECTION_SUBMITTED</span></td></tr>
+              <tr><td class="num">22/08 15:48</td><td>admin·demo</td><td class="audit-hide-m mono">org_01J9…</td><td><span class="chip neutral">ORG_CREATED</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Tab bar mobile -->
+    <nav class="tabbar" id="tabbar" aria-label="Navegação inferior"><!-- por JS --></nav>
+  </div>
+</div>
+
+<!-- ======================= TOOLBAR DO PROTÓTIPO ======================= -->
+<div class="proto-toolbar" role="toolbar" aria-label="Controles do protótipo">
+  <span class="pb-label">Ver como</span>
+  <button id="tabRole-produtor" class="active" onclick="setRole('produtor')">Produtor</button>
+  <button id="tabRole-analista" onclick="setRole('analista')">Analista</button>
+  <button id="tabRole-console" onclick="setRole('console')">Console</button>
+  <span class="sep"></span>
+  <button onclick="toggleTheme()" class="theme-toggle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+    Escuro
+  </button>
+  <span class="sep pb-hint"></span>
+  <span class="pb-label pb-hint">estreite a janela p/ ver o mobile</span>
+</div>
+
+<script>
+const NAV = {
+  produtor: {
+    label: 'Produtor', userLabel: 'Produtor rural',
+    groups: [
+      { label: 'Operação', items: [
+        { id: 'overview', txt: 'Visão geral', icon: 'home' },
+        { id: 'frota', txt: 'Frota', icon: 'fleet' },
+      ]},
+      { label: 'Inteligência', items: [
+        { id: 'analises', txt: 'Análises', icon: 'chart' },
+      ]},
+    ],
+    tabs: [
+      { id: 'overview', txt: 'Início', icon: 'home' },
+      { id: 'frota', txt: 'Frota', icon: 'fleet' },
+      { action: true },
+      { id: 'analises', txt: 'Análises', icon: 'chart' },
+    ],
+    home: 'overview',
+  },
+  analista: {
+    label: 'Analista Sompo', userLabel: 'Analista de revisão',
+    groups: [
+      { label: 'Revisão', items: [
+        { id: 'revisao', txt: 'Fila de revisão', icon: 'clipboard', count: 6 },
+        { id: 'portfolio', txt: 'Portfólio', icon: 'map' },
+      ]},
+    ],
+    tabs: [
+      { id: 'revisao', txt: 'Fila', icon: 'clipboard' },
+      { id: 'portfolio', txt: 'Portfólio', icon: 'map' },
+    ],
+    home: 'revisao',
+  },
+  console: {
+    label: 'Console', userLabel: 'Admin de dados',
+    groups: [
+      { label: 'Operação interna', items: [
+        { id: 'console', txt: 'Overview', icon: 'terminal' },
+        { id: 'auditoria', txt: 'Auditoria', icon: 'shield', count: 4 },
+        { id: 'clientes', txt: 'Organizações', icon: 'org' },
+      ]},
+    ],
+    tabs: [
+      { id: 'console', txt: 'Overview', icon: 'terminal' },
+      { id: 'auditoria', txt: 'Auditoria', icon: 'shield' },
+    ],
+    home: 'console',
+  },
+};
+
+const ICONS = {
+  home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  fleet: '<path d="M3 7l3-3 3 3M6 4v12a2 2 0 002 2h10"/><path d="M21 17l-3 3-3-3M18 20V8a2 2 0 00-2-2H6"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 016 0M9 11l2 2 4-4"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  terminal: '<path d="M4 17l6-5-6-5"/><path d="M12 19h8"/>',
+  shield: '<path d="M12 22c5-3 8-7 8-12V5l-8-3-8 3v5c0 5 3 9 8 12z"/><path d="M9 12l2 2 4-4"/>',
+  org: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/>',
+};
+
+let state = { role: 'produtor', view: 'overview', theme: 'light' };
+
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.home}</svg>`;
+}
+
+function renderNav() {
+  const cfg = NAV[state.role];
+  document.getElementById('railRole').textContent = cfg.label;
+  document.getElementById('userRole').textContent = cfg.userLabel;
+
+  const rail = document.getElementById('railNav');
+  rail.innerHTML = cfg.groups.map(g => `
+    <div class="nav-group">
+      <p class="nav-label">${g.label}</p>
+      ${g.items.map(it => `
+        <button class="nav-item ${it.id === state.view ? 'active' : ''}" onclick="go('${it.id}')">
+          ${icon(it.icon)}${it.txt}
+          ${it.count ? `<span class="nav-count num">${it.count}</span>` : ''}
+        </button>`).join('')}
+    </div>`).join('');
+
+  const bar = document.getElementById('tabbar');
+  bar.innerHTML = cfg.tabs.map(t => t.action
+    ? `<button class="tab-action" onclick="go('vistoria')" aria-label="Nova vistoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`
+    : `<button class="tab ${t.id === state.view ? 'active' : ''}" onclick="go('${t.id}')">${icon(t.icon)}${t.txt}</button>`
+  ).join('');
+}
+
+function renderViews() {
+  // Views fantasma reaproveitam uma view real só para demonstração.
+  const alias = { portfolio: 'revisao', auditoria: 'console', clientes: 'console' };
+  const target = alias[state.view] || state.view;
+  document.querySelectorAll('.view').forEach(v => {
+    const mine = v.dataset.role === state.role;
+    v.classList.toggle('active', mine && v.id === `view-${target}`);
+  });
+
+  const cfg = NAV[state.role];
+  const allItems = cfg.groups.flatMap(g => g.items);
+  const current = allItems.find(i => i.id === state.view);
+  const title = current ? current.txt : (state.view === 'vistoria' ? 'Nova vistoria' : state.view === 'perfil' ? 'Perfil do equipamento' : 'Visão geral');
+  document.getElementById('crumb').innerHTML =
+    `<span>${cfg.label}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><b>${title}</b>`;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mSub').textContent = state.role === 'produtor'
+    ? 'Fazenda Santa Clara · online' : cfg.userLabel;
+}
+
+function go(view) {
+  state.view = view;
+  window.scrollTo({ top: 0 });
+  renderNav();
+  renderViews();
+  if (view === 'analises') { hubTab(state.hub || 'cal'); }
+  if (view === 'perfil') { perfilEq(state.eq || 'JD'); }
+}
+
+function setRole(role) {
+  state.role = role;
+  state.view = NAV[role].home;
+  ['produtor', 'analista', 'console'].forEach(r =>
+    document.getElementById(`tabRole-${r}`).classList.toggle('active', r === role));
+  go(state.view);
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = state.theme;
+}
+
+/* ============================================================
+   HUB ANÁLISES
+   ============================================================ */
+
+function hubTab(pane) {
+  state.hub = pane;
+  document.querySelectorAll('.hub-tabs button').forEach(b =>
+    b.classList.toggle('on', b.dataset.pane === pane));
+  document.querySelectorAll('.hub-pane').forEach(p =>
+    p.classList.toggle('on', p.id === `pane-${pane}`));
+  if (pane === 'cal') renderCal();
+  if (pane === 'evo') renderEvo();
+}
+
+/* ---- Calendário ---- */
+const CAL_DATA = {
+  '2026-06': { 5:1, 12:2, 18:1, 24:3 },
+  '2026-07': { 3:1, 9:2, 15:1, 22:3, 28:2 },
+  '2026-08': { 1:1, 5:2, 8:1, 12:3, 14:2, 18:1, 20:2, 22:4, 26:1, 29:2 },
+};
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let cal = { y: 2026, m: 7 }; // agosto (0-indexed 7)
+let calSel = { y: 2026, m: 7, d: 22 };
+
+function renderCal() {
+  const first = new Date(cal.y, cal.m, 1);
+  const dim = new Date(cal.y, cal.m + 1, 0).getDate();
+  const lead = first.getDay();
+  document.getElementById('calTitle').textContent = `${MONTHS[cal.m]} ${cal.y}`;
+
+  const key = `${cal.y}-${String(cal.m + 1).padStart(2, '0')}`;
+  const data = CAL_DATA[key] || {};
+
+  let cells = '<div class="cal-dow">D</div><div class="cal-dow">S</div><div class="cal-dow">T</div><div class="cal-dow">Q</div><div class="cal-dow">Q</div><div class="cal-dow">S</div><div class="cal-dow">S</div>';
+  for (let i = 0; i < lead; i++) cells += '<div class="cal-day other"></div>';
+  for (let d = 1; d <= dim; d++) {
+    const n = data[d] || 0;
+    const isToday = d === 22 && cal.y === 2026 && cal.m === 7;
+    const isSel = d === calSel.d && cal.y === calSel.y && cal.m === calSel.m;
+    const cls = ['cal-day', n === 0 ? 'c0' : '', isToday ? 'today' : '', isSel ? 'sel' : ''].filter(Boolean).join(' ');
+    cells += `<button class="${cls}" onclick="calPick(${d})">
+        <span class="num" style="font-size:12px">${d}</span>
+        ${n ? `<span class="cal-count c${Math.min(n, 4)} num">${n}</span>` : ''}
+      </button>`;
+  }
+  document.getElementById('calGrid').innerHTML = cells;
+  calPick(calSel.d);
+}
+
+function calMove(dir) {
+  const d = new Date(cal.y, cal.m + dir, 1);
+  cal = { y: d.getFullYear(), m: d.getMonth() };
+  calSel = { y: cal.y, m: cal.m, d: 1 };
+  renderCal();
+}
+
+function calPick(d) {
+  calSel = { y: cal.y, m: cal.m, d };
+  const key = `${cal.y}-${String(cal.m + 1).padStart(2, '0')}`;
+  const n = (CAL_DATA[key] || {})[d] || 0;
+  document.getElementById('calTotal').textContent = n;
+  document.getElementById('calSelDate').textContent = `${d} de ${MONTHS[cal.m].toLowerCase()}`;
+
+  const list = document.getElementById('calDayList');
+  if (n === 0) {
+    list.innerHTML = '<p style="margin:0;padding:18px;font-size:13px;color:var(--text-muted);font-weight:600">Nenhuma vistoria neste dia.</p>';
+    return;
+  }
+  const pool = ['Jacto Uniport 3030', 'JD 6110J', 'Case IH 5088', 'Massey 4292', 'Valtra BH205'];
+  const rows = [];
+  for (let i = 0; i < n; i++) {
+    const eq = pool[(d + i) % pool.length];
+    const stat = ['Enviada', 'Enviada', 'Em revisão', 'Selo emitido'][(d + i) % 4];
+    const statusCls = stat === 'Enviada' ? 'ok' : stat === 'Em revisão' ? 'warn' : 'ok';
+    rows.push(`<div class="cal-daylist-item" onclick="go('perfil')">
+      <b>${eq}</b><span class="chip ${statusCls}">${stat}</span><time>09:${String(10 + i * 7)}</time>
+    </div>`);
+  }
+  list.innerHTML = rows.join('');
+}
+
+/* ---- Gráfico de linha (SVG) ---- */
+function drawChart(elId, points, opts) {
+  const W = 640, H = 240, padL = 34, padB = 26, padT = 14, padR = 14;
+  const n = points.length;
+  const xs = i => padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1));
+  const min = Math.min(...points.map(p => p.v)) - 8;
+  const max = Math.max(...points.map(p => p.v)) + 8;
+  const ys = v => padT + (H - padT - padB) * (1 - (v - min) / (max - min));
+
+  let grid = '';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + (H - padT - padB) * g / 4;
+    grid += `<line class="chart-grid" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/>`;
+    grid += `<text class="chart-axis num" x="${padL - 8}" y="${y + 4}" text-anchor="end">${Math.round(max - (max - min) * g / 4)}</text>`;
+  }
+
+  const line = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(' ');
+  const dots = points.map((p, i) =>
+    `<circle class="chart-dot" cx="${xs(i).toFixed(1)}" cy="${ys(p.v).toFixed(1)}" r="3.5" fill="${opts.color}"/>`).join('');
+
+  let events = '';
+  (opts.events || []).forEach(e => {
+    const i = points.findIndex(p => p.k === e.k);
+    if (i < 0) return;
+    events += `<circle class="chart-evd" cx="${xs(i).toFixed(1)}" cy="${ys(points[i].v).toFixed(1)}" r="7">
+      <title>${e.label}</title></circle>`;
+  });
+
+  const labels = points.map((p, i) =>
+    `<text class="chart-axis" x="${xs(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${p.l}</text>`).join('');
+
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label}">
+    ${grid}${line ? `<path class="chart-line" style="stroke:${opts.color}" d="${line}"/>` : ''}${dots}${events}${labels}</svg>`;
+  document.getElementById(elId).innerHTML = svg;
+}
+
+const FLEET_EVO = [
+  { k: '2025-09', l: 'Set', v: 74 }, { k: '2025-10', l: 'Out', v: 75 },
+  { k: '2025-11', l: 'Nov', v: 76 }, { k: '2025-12', l: 'Dez', v: 73 },
+  { k: '2026-01', l: 'Jan', v: 70 }, { k: '2026-02', l: 'Fev', v: 72 },
+  { k: '2026-03', l: 'Mar', v: 71 }, { k: '2026-04', l: 'Abr', v: 73 },
+  { k: '2026-05', l: 'Mai', v: 75 }, { k: '2026-06', l: 'Jun', v: 78 },
+  { k: '2026-07', l: 'Jul', v: 80 }, { k: '2026-08', l: 'Ago', v: 81 },
+];
+const FLEET_EVENTS = [
+  { k: '2026-05', label: 'Campanha de selos + manutenção preventiva' },
+  { k: '2026-08', label: 'Jacto + Case selados' },
+];
+
+function setSeg(segId, n, cb) {
+  document.querySelectorAll(`#${segId} button`).forEach(b =>
+    b.classList.toggle('on', Number(b.dataset.w) === n));
+}
+
+function windowOf(points, w) {
+  return w === 0 ? points : points.slice(-w);
+}
+
+function renderEvo() {
+  setSeg('evoSeg', 12, () => {});
+  drawChart('evoChart', windowOf(FLEET_EVO, 12), {
+    color: 'var(--green)', label: 'Evolução do score médio da frota',
+    events: windowOf(FLEET_EVENTS, 12),
+  });
+}
+document.querySelector('#evoSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const w = Number(b.dataset.w);
+  setSeg('evoSeg', w);
+  drawChart('evoChart', windowOf(FLEET_EVO, w), {
+    color: 'var(--green)', label: 'Evolução do score médio da frota',
+    events: windowOf(FLEET_EVENTS, w),
+  });
+});
+
+/* ============================================================
+   PERFIL DO EQUIPAMENTO
+   ============================================================ */
+
+const PROFILES = {
+  JD: {
+    name: 'John Deere 6110J',
+    serial: 'JD-6110J-0447 · Trator · Fazenda Santa Clara',
+    score: 58, ring: 'var(--amber)', pct: 58,
+    seal: ['chip warn', 'Selo vence em 12 dias'],
+    trend: 'Piorando · −12 em 6m',
+    points: [
+      { k: '2026-03', l: 'Mar', v: 70 }, { k: '2026-04', l: 'Abr', v: 68 },
+      { k: '2026-05', l: 'Mai', v: 66 }, { k: '2026-06', l: 'Jun', v: 64 },
+      { k: '2026-07', l: 'Jul', v: 61 }, { k: '2026-08', l: 'Ago', v: 58 },
+    ],
+    events: [
+      { k: '2026-02', label: 'Selo emitido (28/02)' },
+      { k: '2026-05', label: 'Re-visoria sugerida (desgaste de esteira)' },
+      { k: '2026-08', label: 'Divergência checklist×foto na revisão' },
+    ],
+    timeline: [
+      { cls: 'warn', date: '14 AGO · 16:20', txt: 'Vistoria · score <b>58</b>', sub: 'desgaste de esteira + manutenção atrasada', int: true },
+      { cls: 'red', date: '14 AGO · 16:22', txt: 'Guardião de fatos: divergência checklist × evidência visual', sub: 'encaminhado à revisão humana', int: true },
+      { cls: 'brand', date: '02 JUL · 11:05', txt: 'Vistoria · score <b>61</b>', sub: 'pintura preservada, pneus 60%', int: true },
+      { cls: 'brand', date: '15 MAI · 10:40', txt: 'Vistoria · score <b>66</b>', sub: 'manutenção OK, armazenamento a descoberto', int: true },
+      { cls: 'ok', date: '28 FEV · 09:12', txt: 'Selo emitido pela Sompo · vigência 6 meses', sub: 'revisão humana: Marta', int: true, intLgpd: true },
+    ],
+  },
+  CASE: {
+    name: 'Case IH 5088',
+    serial: 'CIH-5088-1180 · Colheitadeira · Fazenda Santa Clara',
+    score: 81, ring: 'var(--green)', pct: 81,
+    seal: ['chip neutral', 'Em revisão'],
+    trend: 'Melhorando · +7 em 6m',
+    points: [
+      { k: '2026-03', l: 'Mar', v: 74 }, { k: '2026-04', l: 'Abr', v: 76 },
+      { k: '2026-05', l: 'Mai', v: 78 }, { k: '2026-06', l: 'Jun', v: 79 },
+      { k: '2026-07', l: 'Jul', v: 80 }, { k: '2026-08', l: 'Ago', v: 81 },
+    ],
+    events: [
+      { k: '2026-05', label: 'Selo emitido (20/05)' },
+      { k: '2026-08', label: 'Divergência checklist×foto na revisão' },
+    ],
+    timeline: [
+      { cls: 'warn', date: '22 AGO · 09:41', txt: 'Vistoria · score <b>81</b>', sub: 'enviada do campo sem internet', int: true },
+      { cls: 'red', date: '22 AGO · 09:44', txt: 'Guardião de fatos: divergência checklist × evidência visual', sub: 'na fila do analista', int: true },
+      { cls: 'ok', date: '14 JUL · 15:10', txt: 'Vistoria · score <b>79</b>', sub: 'manutenção em dia', int: true },
+      { cls: 'brand', date: '20 JUN · 08:30', txt: 'Vistoria · score <b>74</b>', sub: 'primeira vistoria da safra', int: true },
+      { cls: 'ok', date: '20 MAI · 17:00', txt: 'Selo emitido pela Sompo · vigência 6 meses', sub: 'revisão humana: Marta', int: true, intLgpd: true },
+    ],
+  },
+  JACTO: {
+    name: 'Jacto Uniport 3030',
+    serial: 'JCT-3030-2210 · Pulverizador · Fazenda Santa Clara',
+    score: 88, ring: 'var(--green)', pct: 88,
+    seal: ['chip ok', 'Selo ativo'],
+    trend: 'Estável · +3 em 6m',
+    points: [
+      { k: '2026-03', l: 'Mar', v: 82 }, { k: '2026-04', l: 'Abr', v: 83 },
+      { k: '2026-05', l: 'Mai', v: 84 }, { k: '2026-06', l: 'Jun', v: 86 },
+      { k: '2026-07', l: 'Jul', v: 87 }, { k: '2026-08', l: 'Ago', v: 88 },
+    ],
+    events: [{ k: '2026-08', label: 'Selo emitido (19/08)' }],
+    timeline: [
+      { cls: 'ok', date: '19 AGO · 13:20', txt: 'Vistoria · score <b>88</b>', sub: 'condição física excelente', int: true },
+      { cls: 'brand', date: '21 JUL · 10:05', txt: 'Vistoria · score <b>87</b>', sub: 'revisão de rotina', int: true },
+      { cls: 'ok', date: '15 JUN · 09:00', txt: 'Selo emitido pela Sompo · vigência 6 meses', sub: 'revisão humana: Marta', int: true, intLgpd: true },
+    ],
+  },
+};
+
+function perfilEq(id) {
+  state.eq = id;
+  const p = PROFILES[id];
+  document.querySelectorAll('.prof-switch button').forEach(b =>
+    b.classList.toggle('on', b.dataset.eq === id));
+  document.getElementById('profName').textContent = p.name;
+  document.getElementById('profSerial').textContent = p.serial;
+  document.getElementById('profScore').textContent = p.score;
+  document.getElementById('profTrend').textContent = p.trend;
+  const ring = document.getElementById('profRing');
+  ring.style.setProperty('--pct', p.pct);
+  ring.style.setProperty('--ring', p.ring);
+  const seal = document.getElementById('profSeal');
+  seal.className = p.seal[0]; seal.textContent = p.seal[1];
+
+  const tl = document.getElementById('profTimeline');
+  tl.innerHTML = p.timeline.map(t => `
+    <div class="tl-item ${t.cls}">
+      <span class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <time>${t.date}</time>
+      <p>${t.txt} <span>· ${t.sub}</span></p>
+      <span class="int ${t.intLgpd ? 'lgpd' : ''}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-3 8-7 8-12V5l-8-3-8 3v5c0 5 3 9 8 12z"/><path d="M9 12l2 2 4-4"/></svg>
+        ${t.intLgpd ? 'dossiê público · fatos' : 'integridade · assinado'} <span class="mono">· ${(t.txt + t.date).length.toString(16)}f2a9</span>
+      </span>
+    </div>`).join('');
+
+  drawChart('profChart', p.points, {
+    color: 'var(--red-state)', label: `Evolução do score de ${p.name}`,
+    events: p.events,
+  });
+  setSeg('profSeg', 6);
+}
+document.querySelector('#profSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const w = Number(b.dataset.w);
+  setSeg('profSeg', w);
+  const p = PROFILES[state.eq];
+  drawChart('profChart', windowOf(p.points, w), {
+    color: 'var(--red-state)', label: `Evolução do score de ${p.name}`,
+    events: windowOf(p.events, w),
+  });
+});
+
+renderNav();
+renderViews();
+</script>
+</body>
+</html>

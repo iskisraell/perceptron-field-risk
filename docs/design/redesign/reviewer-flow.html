@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sompo Field Risk · Fila de revisão (protótipo 3 passos)</title>
+<link rel="icon" href="assets/sompo-favicon.png" />
+
+<style>
+@font-face { font-family:"Open Sans"; font-style:normal; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin.woff2") format("woff2"); }
+@font-face { font-family:"Open Sans"; font-style:italic; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin-italic.woff2") format("woff2"); }
+@font-face { font-family:"Open Sans ext"; font-style:normal; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin-ext.woff2") format("woff2"); }
+
+/* ============================================================
+   TOKENS — idênticos ao src/index.css (@theme)
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --red:#D4032F; --red-hover:#B00327; --red-site:#DF082A;
+  --red-soft:#FFF1F1; --red-dark:#8B0520; --red-focus:#F97066;
+  --text:#1A1A1A; --text-muted:#666666; --text-soft:#98A2B3;
+  --border:#E0E0E0; --border-strong:#D0D5DD;
+  --surface:#FFFFFF; --surface-subtle:#F7F7F7; --bg:#FCFCFD;
+  --gray-100:#F2F4F7; --gray-500:#667085;
+  --green:#039855; --green-soft:#ECFDF3; --green-dark:#027A48;
+  --amber:#F79009; --amber-soft:#FFFAEB; --amber-dark:#B54708;
+  --red-state:#F04438; --red-state-soft:#FEF3F2; --red-state-dark:#B42318;
+  --radius-control:10px; --radius-card:15px; --radius-pill:999px;
+  --shadow-card:0 8px 24px rgba(16,24,40,.08);
+  --shadow-pop:0 18px 40px rgba(16,24,40,.14);
+  --rail-w:250px;
+  --font:"Open Sans", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101214; --surface:#1A1A1A; --surface-subtle:#231F20;
+  --border:#4A4A49; --border-strong:#5a5a58;
+  --text:#F7F7F7; --text-muted:#B2B2B2; --text-soft:#8a8a88;
+  --red-soft:#3A1619; --red-dark:#FECDCA; --red-focus:#FDA29B;
+  --green-soft:#12321D; --amber-soft:#3A2F10; --red-state-soft:#3A1111;
+  --shadow-card:0 8px 24px rgba(0,0,0,.32);
+  --shadow-pop:0 18px 40px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ===== estrutura do app ===== */
+.app{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);z-index:40}
+.rail-brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px;border-bottom:1px solid var(--border)}
+.rail-brand img{width:38px;height:38px}
+.rail-brand .wm{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.rail-brand .wm b{font-size:14.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.rail-brand .wm span{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.14em;text-transform:uppercase}
+.rail-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:2px}
+.nav-group{margin-bottom:14px}
+.nav-label{padding:0 10px;margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft)}
+.nav-item{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:9.5px 12px;border:0;background:none;border-radius:var(--radius-control);font-size:14px;font-weight:700;color:var(--text-muted);cursor:pointer;text-align:left;transition:background .15s var(--ease),color .15s var(--ease)}
+.nav-item svg{width:19px;height:19px;flex:none;opacity:.75}
+.nav-item:hover{background:var(--surface-subtle);color:var(--text)}
+.nav-item.active{color:var(--red);background:var(--red-soft)}
+.nav-item.active svg{opacity:1}
+.nav-item.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--red-site)}
+.nav-count{margin-left:auto;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:var(--radius-pill);background:var(--gray-100);color:var(--text-muted)}
+.nav-item.active .nav-count{background:var(--red);color:#fff}
+.rail-foot{border-top:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:10px}
+.user-chip{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:1px solid transparent;border-radius:var(--radius-card);background:none;cursor:pointer;text-align:left;transition:all .15s var(--ease)}
+.user-chip:hover{background:var(--surface-subtle);border-color:var(--border)}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red-site),var(--red-dark));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.user-chip .nm{min-width:0;line-height:1.2}
+.user-chip .nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip .nm span{font-size:11px;font-weight:700;color:var(--red-dark);text-transform:uppercase;letter-spacing:.06em}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.ctx-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:13px 28px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.crumb{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text-muted);min-width:0}
+.crumb b{color:var(--text);white-space:nowrap}
+.ctx-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .15s var(--ease)}
+.icon-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.icon-btn svg{width:17px;height:17px}
+.content{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:24px 28px 110px}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.page-head h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.page-head p{margin:4px 0 0;font-size:13.5px;color:var(--text-muted)}
+.seg{display:inline-flex;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px}
+.seg button{border:0;background:none;font-size:12px;font-weight:800;color:var(--text-muted);padding:6px 13px;border-radius:var(--radius-pill);cursor:pointer;transition:all .15s var(--ease);white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-card)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:var(--radius-pill);font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .18s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--red-site);color:#fff}
+.btn-primary:hover{background:var(--red-hover);transform:translateY(-1px);box-shadow:0 10px 20px rgba(223,8,42,.22)}
+.btn-outline{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.btn-outline:hover{border-color:var(--text);background:var(--surface-subtle)}
+.btn-ghost{background:transparent;color:var(--text-muted)}
+.btn-ghost:hover{color:var(--text);background:var(--surface-subtle)}
+.btn-sm{min-height:33px;padding:0 13px;font-size:12.5px}
+.btn-block{width:100%}
+.btn svg{width:15px;height:15px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--green-soft);color:var(--green-dark)}
+.chip.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.chip.bad{background:var(--red-state-soft);color:var(--red-state-dark)}
+.chip.brand{background:var(--red-soft);color:var(--red-dark)}
+.chip.neutral{background:var(--gray-100);color:var(--gray-500)}
+
+/* ===== fila (lista) ===== */
+.q-panel{min-width:0}
+.q-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--text-soft);font-size:13px;font-weight:600;margin-bottom:12px}
+.q-search input{flex:1;border:0;background:none;outline:none;color:var(--text);font-size:13px;font-weight:600;font-family:inherit}
+.q-search svg{width:15px;height:15px;flex:none}
+.q-list{display:flex;flex-direction:column;gap:10px}
+.q-item{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-card);padding:13px 15px;cursor:pointer;transition:all .15s var(--ease);box-shadow:var(--shadow-card)}
+.q-item:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.q-item.sel{border-color:var(--red-site);background:var(--red-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--red-site) 14%,transparent)}
+.q-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.q-top b{font-size:13.5px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-top time{font-size:11px;color:var(--text-soft);font-weight:700;white-space:nowrap}
+.q-score{font-size:12.5px;font-weight:800}
+.q-sub{font-size:11.5px;color:var(--text-muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.q-empty{padding:26px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:600;border:1px dashed var(--border-strong);border-radius:var(--radius-card)}
+.rv-split{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+
+/* ===== workspace de revisão ===== */
+.rv-wrap{min-width:0}
+.rv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.rv-head .eq{min-width:0}
+.rv-head .eq .back{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text-muted);cursor:pointer;background:none;border:0;padding:0;margin-bottom:6px}
+.rv-head .eq .back:hover{color:var(--text)}
+.rv-head .eq h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-head .eq p{margin:2px 0 0;font-size:12.5px;color:var(--text-muted)}
+.rv-head .status{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+
+/* stepper */
+.stepper{display:flex;align-items:center;gap:0;margin:0 0 16px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
+.step{display:flex;align-items:center;gap:9px;flex:1;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--gray-100);color:var(--text-muted);flex:none;transition:all .2s var(--ease)}
+.step .st-tx{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.step .st-tx b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step .st-tx span{font-size:10.5px;color:var(--text-soft);font-weight:700;white-space:nowrap}
+.step.done{color:var(--green-dark)}
+.step.done i{background:var(--green-soft);color:var(--green-dark)}
+.step.now i{background:var(--red-site);color:#fff;box-shadow:0 4px 10px rgba(223,8,42,.35)}
+.step.now .st-tx b{color:var(--text)}
+.step-line{flex:0 0 26px;height:2px;background:var(--border);margin:0 8px;border-radius:2px}
+.step.done + .step-line,.step.now + .step-line{background:color-mix(in srgb,var(--red-site) 35%,var(--border))}
+
+/* corpo: fotos à esquerda + conteúdo do passo à direita */
+.rv-body{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
+.photo-rail{position:sticky;top:80px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.photo{position:relative;border-radius:var(--radius-control);overflow:hidden;border:1px solid var(--border);cursor:zoom-in;background:var(--surface-subtle);aspect-ratio:4/3}
+.photo .ph-photo{position:absolute;inset:0}
+.photo .ph-tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:var(--radius-pill);backdrop-filter:blur(2px)}
+.photo .ph-status{position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:var(--radius-pill);letter-spacing:.03em}
+.photo .ph-status.ok{background:var(--green-soft);color:var(--green-dark)}
+.photo .ph-status.fail{background:var(--red-state-soft);color:var(--red-state-dark)}
+.photo .ph-status.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.photo.empty{border-style:dashed;cursor:pointer}
+.photo.empty .ph-photo{display:grid;place-items:center;color:var(--text-soft);font-size:12px;font-weight:700;background:var(--surface-subtle)}
+/* fotos parecem máquina — stands-in reais substituem no app */
+.photo[data-k="frontal"] .ph-photo{background:radial-gradient(120% 90% at 30% 40%,#6b7a5e 0%,#3d4a3a 70%)}
+.photo[data-k="lateral"] .ph-photo{background:radial-gradient(120% 90% at 60% 50%,#8a7561 0%,#4a3f38 70%)}
+.photo[data-k="serial"] .ph-photo{background:radial-gradient(120% 90% at 50% 55%,#5c6570 0%,#33383f 70%)}
+
+/* passos */
+.panels{min-width:0}
+.panel{display:none}
+.panel.on{display:block;animation:stepIn .45s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.detail-h{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin:0 0 9px}
+.motivos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:var(--radius-card);font-size:13.5px;line-height:1.5;margin-bottom:16px}
+.callout svg{width:17px;height:17px;flex:none;margin-top:2px}
+.callout.amber{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber-dark)}
+.callout.bad{background:var(--red-state-soft);border:1px solid color-mix(in srgb,var(--red-state) 28%,transparent);color:var(--red-state-dark)}
+.callout.neutral{background:var(--surface-subtle);border:1px solid var(--border);color:var(--text-muted)}
+.callout b{font-weight:800;color:inherit}
+
+.checklist{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:var(--radius-control);overflow:hidden}
+.cl-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface);font-size:13.5px;font-weight:600}
+.cl-row:nth-child(odd){background:var(--surface-subtle)}
+.cl-row .cl-label{flex:1;min-width:0}
+.cl-row .cl-val{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:var(--radius-pill)}
+.cl-val.yes{background:var(--green-soft);color:var(--green-dark)}
+.cl-val.no{background:var(--red-state-soft);color:var(--red-state-dark)}
+
+.ai-top{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.ring{width:110px;height:110px;position:relative;flex:none}
+.ring svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;cx:55;cy:55;r:45}
+.ring .tr{stroke:var(--gray-100)}
+[data-theme="dark"] .ring .tr{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:var(--ring,var(--amber));stroke-linecap:round;stroke-dasharray:calc(var(--pct)*2.827) 282.7}
+.ring b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30px;font-weight:800}
+.ring b small{display:block;font-size:10px;font-weight:800;color:var(--text-muted);text-align:center;margin-top:1px;letter-spacing:.05em}
+.ai-meta{min-width:0}
+.ai-meta .ai-cls{font-size:15px;font-weight:800;color:var(--red-state-dark);margin:0 0 2px}
+.ai-meta p{margin:0;font-size:12.5px;color:var(--text-muted)}
+.axis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+.axis{border:1px solid var(--border);border-radius:var(--radius-control);padding:12px 14px;background:var(--surface)}
+.axis .ax-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.axis .ax-head b{font-size:13px;font-weight:800}
+.axis .ax-head .chip{margin:0}
+.axis p{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+.axis p b{color:var(--text)}
+
+/* decisão */
+.decision{display:flex;flex-direction:column;gap:9px}
+.dec-opt{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--radius-control);background:var(--surface);cursor:pointer;text-align:left;transition:all .15s var(--ease)}
+.dec-opt:hover{border-color:var(--border-strong)}
+.dec-opt.sel.ok{border-color:var(--green);background:var(--green-soft)}
+.dec-opt.sel.warn{border-color:var(--amber);background:var(--amber-soft)}
+.dec-opt.sel.danger{border-color:var(--red-state);background:var(--red-state-soft)}
+.dec-opt b{font-size:14.5px;font-weight:800}
+.dec-opt span{font-size:12.5px;color:var(--text-muted);line-height:1.4}
+.dec-meta{margin-top:6px}
+.ev-check{display:flex;flex-direction:column;gap:7px}
+.ev-check label{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-control);font-size:13px;font-weight:600;cursor:pointer;background:var(--surface)}
+.ev-check label.checked{border-color:var(--red-site);background:var(--red-soft)}
+.ev-check input{width:16px;height:16px;accent-color:var(--red-site)}
+.dec-note{font-size:12px;color:var(--text-soft);font-weight:600;margin-top:4px}
+
+/* ===== mobile (<1024px) ===== */
+.mob-top{display:none}
+.mob-entry{display:none}
+.mob-photo-strip{display:none}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}
+  .rail{display:none}
+  .ctx-bar{display:none}
+  .content{padding:14px 16px 120px}
+  .page-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px}
+  .page-head .seg{margin-top:4px}
+  .mob-top{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:11px;padding:11px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .mob-top img{width:30px;height:30px}
+  .mob-top .mt-title{flex:1;min-width:0}
+  .mob-top .mt-title b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+  .mob-top .mt-title span{font-size:11px;color:var(--text-muted);font-weight:700}
+
+  /* seletor de vistoria (mobile) — lista vira dropdown */
+  .mob-entry{display:block;position:relative;margin:0 0 12px}
+  .mob-entry .me-btn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-card);padding:11px 14px;cursor:pointer;text-align:left;box-shadow:var(--shadow-card)}
+  .mob-entry .me-btn .me-tx{flex:1;min-width:0}
+  .mob-entry .me-btn .me-tx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mob-entry .me-btn .me-tx span{font-size:11.5px;color:var(--text-muted);font-weight:700}
+  .mob-entry .me-btn svg{width:18px;height:18px;color:var(--text-soft);flex:none;transition:transform .2s var(--ease)}
+  .mob-entry.open .me-btn svg{transform:rotate(180deg)}
+  .me-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-pop);padding:6px;display:none;max-height:320px;overflow:auto}
+  .mob-entry.open .me-menu{display:block}
+  .me-menu button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:10px 12px;border-radius:var(--radius-control);cursor:pointer;text-align:left;font-size:13px;font-weight:700;color:var(--text)}
+  .me-menu button:hover{background:var(--surface-subtle)}
+  .me-menu button.sel{background:var(--red-soft);color:var(--red-dark)}
+  .me-menu button .me-k{font-size:12px;font-weight:800;color:var(--text-muted)}
+  .me-menu button .me-score{margin-left:auto;font-size:12px;font-weight:800}
+
+  /* fotos persistentes: faixa no topo */
+  .mob-photo-strip{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;padding-bottom:2px;position:sticky;top:52px;z-index:30;background:var(--bg)}
+  .mob-photo-strip .photo{flex:0 0 108px;aspect-ratio:4/3;border-radius:var(--radius-control)}
+  .mob-photo-strip .photo .ph-tag{left:5px;bottom:5px;font-size:9.5px;padding:2px 6px}
+  .mob-photo-strip .photo .ph-status{top:5px;right:5px;font-size:8.5px;padding:2px 6px}
+
+  .rv-body{grid-template-columns:1fr}
+  .rv-split{grid-template-columns:1fr}
+  .photo-rail{display:none}
+  .step-line{flex-basis:16px;margin:0 5px}
+  .step .st-tx span{display:none}
+  .step i{width:24px;height:24px}
+  .stepper{padding:10px 8px;overflow-x:auto}
+  .q-panel{display:none}
+  .q-search{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR (desktop) ===== -->
+  <aside class="rail" aria-label="Navegação principal">
+    <div class="rail-brand">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="wm"><b>Field Risk</b><span>Analista Sompo</span></div>
+    </div>
+    <nav class="rail-body">
+      <div class="nav-group">
+        <p class="nav-label">Revisão</p>
+        <button class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 016 0M9 11l2 2 4-4"/></svg>
+          Fila de revisão <span class="nav-count num">3</span>
+        </button>
+        <button class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l9 20M19 4L9.5 21M8 10h8"/></svg>
+          Portfólio
+        </button>
+      </div>
+    </nav>
+    <div class="rail-foot">
+      <button class="user-chip">
+        <span class="av">MT</span>
+        <span class="nm"><b>Marta Souza</b><span>Analista de revisão</span></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== CONTEÚDO ===== -->
+  <div class="main">
+    <div class="ctx-bar">
+      <div class="crumb"><span>Revisão</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><b>Fila de revisão</b></div>
+      <div class="ctx-actions">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- top bar mobile -->
+    <div class="mob-top">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="mt-title"><b>Fila de revisão</b><span>3 vistorias aguardando</span></div>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
+    </div>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>Fila de revisão</h1>
+          <p>Vistorias aguardando decisão humana · portfólio Centro-Oeste</p>
+        </div>
+        <div class="seg">
+          <button class="on">Todas (3)</button>
+          <button>Divergência (2)</button>
+          <button>Alta prioridade (1)</button>
+        </div>
+      </div>
+
+      <!-- ===== seletor de vistoria (mobile) ===== -->
+      <div class="mob-entry" id="mobEntry">
+        <button class="me-btn" onclick="toggleEntry()" aria-haspopup="listbox" aria-expanded="false">
+          <span class="me-tx">
+            <b id="meName">John Deere 6110J</b>
+            <span id="meSub">Score 75 · div. física · hoje 17:04</span>
+          </span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="me-menu" role="listbox">
+          <button class="sel" onclick="pickEntry(0)"><span class="me-k">1</span> John Deere 6110J<span class="me-score num" style="color:var(--red-state-dark)">75</span></button>
+          <button onclick="pickEntry(1)"><span class="me-k">2</span> Case IH 5088<span class="me-score num" style="color:var(--green-dark)">81</span></button>
+          <button onclick="pickEntry(2)"><span class="me-k">3</span> Valtra BH205<span class="me-score num" style="color:var(--amber-dark)">58</span></button>
+        </div>
+      </div>
+
+      <!-- ===== split desktop: fila + workspace ===== -->
+      <div class="rv-split">
+
+        <!-- fila -->
+        <div class="q-panel">
+          <label class="q-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input placeholder="Marca, modelo ou série" oninput="filterQ(this.value)" />
+          </label>
+          <div class="q-list" id="qList">
+            <button class="q-item sel" onclick="pickEntry(0)">
+              <div class="q-top"><b>John Deere 6110J</b><time>hoje, 17:04</time></div>
+              <div class="q-sub"><span class="q-score num" style="color:var(--red-state-dark)">Score 75</span><span>·</span><span>divergência física</span></div>
+              <div class="q-tags"><span class="chip bad">Risco alto</span><span class="chip bad">Divergência</span><span class="chip warn">Serial ilegível</span></div>
+            </button>
+            <button class="q-item" onclick="pickEntry(1)">
+              <div class="q-top"><b>Case IH 5088</b><time>hoje, 09:41</time></div>
+              <div class="q-sub"><span class="q-score num" style="color:var(--green-dark)">Score 81</span><span>·</span><span>checklist diverge</span></div>
+              <div class="q-tags"><span class="chip warn">Checklist × foto</span></div>
+            </button>
+            <button class="q-item" onclick="pickEntry(2)">
+              <div class="q-top"><b>Valtra BH205</b><time>13/08</time></div>
+              <div class="q-sub"><span class="q-score num" style="color:var(--amber-dark)">Score 58</span><span>·</span><span>re-vistoria sugerida</span></div>
+              <div class="q-tags"><span class="chip warn">Re-visoria</span></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- workspace -->
+        <div class="rv-wrap">
+          <div class="card" style="padding:16px">
+
+            <div class="rv-head">
+              <div class="eq">
+                <button class="back" onclick="alert('voltar à fila')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar à fila</button>
+                <h2>John Deere 6110J</h2>
+                <p id="rvMeta">23/08, 17:04 · Campo · Série JD-6110J-0447</p>
+              </div>
+              <div class="status">
+                <span class="chip warn">Aguardando revisão</span>
+                <span class="chip neutral">Conferência física</span>
+              </div>
+            </div>
+
+            <!-- stepper -->
+            <div class="stepper" role="tablist">
+              <button class="step now" onclick="goStep(0)">
+                <i>1</i><span class="st-tx"><b>Contexto</b><span>o que veio + declarado</span></span>
+              </button>
+              <span class="step-line"></span>
+              <button class="step" onclick="goStep(1)">
+                <i>2</i><span class="st-tx"><b>Análise da IA</b><span>por que me chamaram</span></span>
+              </button>
+              <span class="step-line"></span>
+              <button class="step" onclick="goStep(2)">
+                <i>3</i><span class="st-tx"><b>Decisão</b><span>o desfecho</span></span>
+              </button>
+            </div>
+
+            <!-- corpo: fotos (sempre) + painel do passo -->
+            <div class="rv-body">
+              <div class="photo-rail" aria-label="Evidências fotográficas">
+                <div class="photo" data-k="frontal" onclick="lightbox('Foto frontal')">
+                  <span class="ph-photo"></span><span class="ph-status ok">ok</span><span class="ph-tag">Frontal</span>
+                </div>
+                <div class="photo" data-k="lateral" onclick="lightbox('Foto lateral')">
+                  <span class="ph-photo"></span><span class="ph-status ok">ok</span><span class="ph-tag">Lateral</span>
+                </div>
+                <div class="photo" data-k="serial" onclick="lightbox('Placa do serial')">
+                  <span class="ph-photo"></span><span class="ph-status fail">ilegível</span><span class="ph-tag">Serial</span>
+                </div>
+              </div>
+
+              <!-- faixa de fotos (mobile) -->
+              <div class="mob-photo-strip" aria-label="Evidências fotográficas">
+                <div class="photo" data-k="frontal" onclick="lightbox('Foto frontal')"><span class="ph-photo"></span><span class="ph-status ok">ok</span><span class="ph-tag">Frontal</span></div>
+                <div class="photo" data-k="lateral" onclick="lightbox('Foto lateral')"><span class="ph-photo"></span><span class="ph-status ok">ok</span><span class="ph-tag">Lateral</span></div>
+                <div class="photo" data-k="serial" onclick="lightbox('Placa do serial')"><span class="ph-photo"></span><span class="ph-status fail">ilegível</span><span class="ph-tag">Serial</span></div>
+              </div>
+
+              <div class="panels">
+
+                <!-- PASSO 1: contexto -->
+                <div class="panel on" data-step="0">
+                  <p class="detail-h">Motivos da revisão</p>
+                  <div class="motivos">
+                    <span class="chip bad">Divergência física</span>
+                    <span class="chip bad">Risco alto</span>
+                    <span class="chip bad">Serial ilegível</span>
+                    <span class="chip warn">Certificação Ibama</span>
+                    <span class="chip warn">Conferência física</span>
+                    <span class="chip warn">Revisão humana</span>
+                  </div>
+
+                  <div class="callout bad">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                    <span><b>O que salta aos olhos:</b> a foto frontal não mostra a máquina (caso 11) e a placa do serial está ilegível. Numa vistoria declarada John Deere 6110, isso não fecha — por isso caiu aqui.</span>
+                  </div>
+
+                  <p class="detail-h">O que o operador declarou</p>
+                  <div class="checklist">
+                    <div class="cl-row"><span class="cl-label">Manutenção em dia (óleo, filtros)</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Operador treinado</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Armazenamento adequado</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Sem vazamento visível</span><span class="cl-val no">Não</span></div>
+                    <div class="cl-row"><span class="cl-label">EPI presente</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Área limpa e desobstruída</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Armação segura</span><span class="cl-val yes">Sim</span></div>
+                    <div class="cl-row"><span class="cl-label">Documentação em ordem</span><span class="cl-val yes">Sim</span></div>
+                  </div>
+                </div>
+
+                <!-- PASSO 2: análise da IA -->
+                <div class="panel" data-step="1">
+                  <div class="ai-top">
+                    <div class="ring" style="--pct:75;--ring:var(--amber)"><svg viewBox="0 0 110 110"><circle class="tr"/><circle class="fg"/></svg><b class="num">75</b></div>
+                    <div class="ai-meta">
+                      <p class="ai-cls">Risco alto</p>
+                      <p>Confiança do modelo: <b class="num">40%</b> · baixa — o Gemini não teve placa legível para confirmar.</p>
+                    </div>
+                  </div>
+
+                  <p class="detail-h">O que a IA pontuou</p>
+                  <div class="axis-grid">
+                    <div class="axis">
+                      <div class="ax-head"><b>Condição física</b><span class="chip bad">Alto</span></div>
+                      <p>Desgaste leve na plataforma e pintura preservada. Não é o que preocupa aqui.</p>
+                    </div>
+                    <div class="axis">
+                      <div class="ax-head"><b>Conformidade operacional</b><span class="chip warn">Baixo</span></div>
+                      <p>Checklist diz "armazenamento adequado", mas <b>a foto não mostra a máquina guardada</b>. É isso que derruba a nota.</p>
+                    </div>
+                    <div class="axis">
+                      <div class="ax-head"><b>Contexto</b><span class="chip warn">Atenção</span></div>
+                      <p>Campo aberto, sem cobertura próxima (CAMP). Máquina exposta e risco de nova foto sem equipamento.</p>
+                    </div>
+                  </div>
+
+                  <div class="callout neutral">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22c5-3 8-7 8-12V5l-8-3-8 3v5c0 5 3 9 8 12z"/></svg>
+                    <span><b>Recomendação:</b> pedir nova vistoria. Falta a frontal com a máquina e a placa do serial legível para fechar o dossiê. É isso que falta, não a condição física.</span>
+                  </div>
+                </div>
+
+                <!-- PASSO 3: decisão -->
+                <div class="panel" data-step="2">
+                  <p class="detail-h">Decisão da revisão</p>
+                  <div class="decision">
+                    <button class="dec-opt" onclick="selDec(this,'ok')">
+                      <b>Aprovar</b><span>Aprova e emite o Selo Sompo na mesma transação. Marque as evidências que você revisou.</span>
+                    </button>
+                    <button class="dec-opt" onclick="selDec(this,'warn')">
+                      <b>Pedir nova vistoria</b><span>O operador refaz a vistoria com orientação. Exige o motivo (auditável).</span>
+                    </button>
+                    <button class="dec-opt" onclick="selDec(this,'danger')">
+                      <b>Recusar</b><span>Não aprova a vistoria. Exige o motivo registrado no histórico.</span>
+                    </button>
+
+                    <div class="dec-meta" id="evReviewed" hidden>
+                      <p class="detail-h">Evidências revisadas (obrigatório p/ aprovar)</p>
+                      <div class="ev-check">
+                        <label><input type="checkbox" onchange="this.closest('label').classList.toggle('checked',this.checked)" /> Foto frontal · ok</label>
+                        <label><input type="checkbox" onchange="this.closest('label').classList.toggle('checked',this.checked)" /> Foto lateral · ok</label>
+                        <label><input type="checkbox" onchange="this.closest('label').classList.toggle('checked',this.checked)" /> Placa do serial · ilegível</label>
+                      </div>
+                    </div>
+
+                    <div class="dec-meta" id="decNote" hidden>
+                      <label style="display:flex;flex-direction:column;gap:6px">
+                        <span style="font-size:12.5px;font-weight:700;color:var(--text-muted)">Motivo da decisão (obrigatório)</span>
+                        <textarea rows="3" placeholder="Descreva de forma clara e auditável…" style="border:1px solid var(--border-strong);border-radius:var(--radius-control);padding:10px 12px;font-family:inherit;font-size:13.5px;color:var(--text);resize:vertical"></textarea>
+                      </label>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="alert('Decisão registrada — vínculo auditável ao seu usuário.')">Confirmar decisão</button>
+                    <p class="dec-note">A decisão fica vinculada ao seu usuário. Na aprovação, o backend emite o Selo Sompo na mesma transação.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div id="lightbox" onclick="this.classList.remove('on')" style="position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.78);padding:24px">
+  <div style="max-width:720px;width:100%;text-align:center">
+    <div id="lbPhoto" style="aspect-ratio:4/3;border-radius:var(--radius-card);background:radial-gradient(120% 90% at 40% 45%,#5c6570 0%,#33383f 70%)"></div>
+    <p style="color:#fff;font-weight:700;margin:12px 0 0" id="lbTitle"></p>
+    <p style="color:rgba(255,255,255,.75);font-size:12.5px;margin:4px 0 0">No app real, a URL assinada da evidência abre aqui em tela cheia.</p>
+  </div>
+</div>
+
+<script>
+let step = 0;
+function goStep(n){
+  step = n;
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.toggle('now', i===n);
+    s.classList.toggle('done', i<n);
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', Number(p.dataset.step)===n));
+  document.querySelector('.rv-body').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function selDec(el, tone){
+  document.querySelectorAll('.dec-opt').forEach(o=>{o.classList.remove('sel','ok','warn','danger')});
+  el.classList.add('sel', tone);
+  document.getElementById('evReviewed').hidden = tone!=='ok';
+  document.getElementById('decNote').hidden = !(tone==='warn'||tone==='danger');
+}
+function toggleTheme(){
+  const d=document.documentElement; d.dataset.theme = d.dataset.theme==='dark'?'light':'dark';
+}
+function lightbox(label){
+  const l=document.getElementById('lightbox');
+  document.getElementById('lbTitle').textContent = label;
+  l.style.display='grid'; l.classList.add('on');
+}
+function filterQ(q){ /* mock: real busca na fila no app */ }
+function toggleEntry(){ document.getElementById('mobEntry').classList.toggle('open'); }
+function pickEntry(n){
+  document.getElementById('mobEntry').classList.remove('open');
+  document.querySelectorAll('.q-item').forEach((e,i)=>e.classList.toggle('sel', i===n));
+  document.querySelectorAll('.me-menu button').forEach((b,i)=>b.classList.toggle('sel', i===n));
+  var names=['John Deere 6110J','Case IH 5088','Valtra BH205'];
+  var subs=['Score 75 · div. física · hoje 17:04','Score 81 · checklist diverge · hoje 09:41','Score 58 · re-vistoria · 13/08'];
+  document.getElementById('meName').textContent=names[n];
+  document.getElementById('meSub').textContent=subs[n];
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1202 @@
+openapi: 3.1.0
+info:
+  title: Sompo Field Risk API
+  version: 0.1.0
+  description: |
+    Contrato REST do backend guardião de fatos. O Gemini decide o score de vistoria (formato B, ADR-0003)
+    e consolida o perfil do equipamento (ADR-0002). A API nunca aceita score/julgamento de IA do cliente:
+    `POST /api/inspections` recebe somente evidência bruta (campos de IA são rejeitados, 400).
+    Auth via Clerk (`bearerAuth`, claim de role assinado) + escopo de dados no banco (dupla verificação).
+    Detalhes e fluxo: `docs/design/api-contract.md`.
+servers:
+  - url: http://localhost:4000
+    description: Desenvolvimento local
+tags:
+  - name: evidence
+    description: Upload de evidência (presigned S3 + confirmação)
+  - name: inspections
+    description: Vistorias (pipeline do motor)
+  - name: equipment
+    description: Equipamentos e perfil do ativo
+  - name: farms
+    description: Fazendas
+  - name: reviewer
+    description: SOMPO_REVIEWER (portfólio e decisões)
+  - name: seals
+    description: Selo Sompo (CPC)
+  - name: admin
+    description: DATA_ADMIN_DEMO (console técnico)
+  - name: public
+    description: Público (dossiê via QR e chave pública)
+security:
+  - bearerAuth: []
+
+paths:
+  /api/health:
+    get:
+      tags: [public]
+      summary: Health check (sem auth)
+      security: []
+      responses:
+        '200':
+          description: Serviço saudável
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  service: { type: string }
+                  ts: { type: string, format: date-time }
+  /api/evidence/sign-upload:
+    post:
+      tags: [evidence]
+      summary: Gera presigned PUT para upload direto ao S3
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignUploadRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/SignUploadCreated' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/evidence/confirm:
+    post:
+      tags: [evidence]
+      summary: Confirma upload (magic bytes, SHA-256, EXIF, phash) e enfileira job
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConfirmUploadRequest' }
+      responses:
+        '200':
+          description: Evidência confirmada (idempotente)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvidenceAsset' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '422': { $ref: '#/components/responses/EvidenceNotReady' }
+  /api/evidence/{id}:
+    get:
+      tags: [evidence]
+      summary: Detalhe da evidência (dono ou assignment)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Evidência
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvidenceAsset' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/evidence/{id}/signed-url:
+    get:
+      tags: [evidence]
+      summary: URL assinada (CloudFront) para visualização da foto
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: URL assinada (60s–10min)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url: { type: string, format: uri }
+                  expiresInSeconds: { type: integer }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/inspections:
+    post:
+      tags: [inspections]
+      summary: Cria vistoria a partir de evidência bruta (nunca aceita score/IA do cliente)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateInspectionRequest' }
+      responses:
+        '201':
+          description: Vistoria submetida ao pipeline
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Inspection' }
+        '200':
+          description: Replay idempotente (clientRequestId repetido)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Inspection' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/EvidenceNotReady' }
+    get:
+      tags: [inspections]
+      summary: Histórico de vistorias do operador (paginação + filtros)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/InspectionStatus' } }
+        - { name: equipmentId, in: query, schema: { type: string, format: uuid } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200':
+          description: Página de vistorias
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/Inspection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+  /api/inspections/{id}:
+    get:
+      tags: [inspections]
+      summary: Detalhe da vistoria (dono ou assignment; raw_response só reviewer/admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Vistoria completa (evidências, checklist, clima, análise Gemini, snapshot)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Inspection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/equipment:
+    get:
+      tags: [equipment]
+      summary: Lista de equipamentos do escopo
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: farmId, in: query, schema: { type: string, format: uuid } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/EquipmentStatus' } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200':
+          description: Página de equipamentos
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/Equipment' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+    post:
+      tags: [equipment]
+      summary: Cadastra equipamento (RURAL_USER + membership OWNER/ADMIN)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateEquipmentRequest' }
+      responses:
+        '201':
+          description: Equipamento criado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Equipment' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/equipment/{id}:
+    get:
+      tags: [equipment]
+      summary: Detalhe do equipamento + resumo do perfil
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Equipamento
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Equipment' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/equipment/{id}/inspections:
+    get:
+      tags: [equipment]
+      summary: Vistorias do equipamento (paginação)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200':
+          description: Página de vistorias do ativo
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/Inspection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/equipment/{id}/profile:
+    get:
+      tags: [equipment]
+      summary: Perfil do equipamento (veredito do ativo, ADR-0002)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Perfil do equipamento
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EquipmentProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/equipment/{id}/telemetry:
+    get:
+      tags: [equipment]
+      summary: Agregado Oracle read-only com proveniência
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+      responses:
+        '200':
+          description: Agregado disponível ou estado explícito de vínculo/fonte indisponível
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EquipmentTelemetryResponse' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/farms:
+    get:
+      tags: [farms]
+      summary: Lista de fazendas do escopo
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200':
+          description: Página de fazendas
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/Farm' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+    post:
+      tags: [farms]
+      summary: Cadastra fazenda (RURAL_USER + membership OWNER/ADMIN)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateFarmRequest' }
+      responses:
+        '201':
+          description: Fazenda criada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Farm' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+  /api/reviewer/portfolio:
+    get:
+      tags: [reviewer]
+      summary: Portfólio do revisor ranqueado por risco (200 vazio sem assignment)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: farmId, in: query, schema: { type: string, format: uuid } }
+        - { name: riskRange, in: query, schema: { type: string } }
+        - { name: operationMode, in: query, schema: { $ref: '#/components/schemas/OperationMode' } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200':
+          description: Página do portfólio + stats
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/Page' }
+                  - type: object
+                    properties:
+                      stats:
+                        type: object
+                        properties:
+                          total: { type: integer }
+                          pendingReview: { type: integer }
+                          activeSeals: { type: integer }
+                          alerts: { type: integer }
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/PortfolioItem' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+  /api/reviewer/decisions:
+    post:
+      tags: [reviewer]
+      summary: Decide vistoria (revisorId vem do auth; idempotente por request_id)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReviewerDecisionRequest' }
+      responses:
+        '201':
+          description: Decisão registrada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReviewerDecision' }
+        '200':
+          description: Replay idempotente (no-op)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReviewerDecision' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ScopeForbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/reviewer/assignments:
+    post:
+      tags: [reviewer]
+      summary: Atribui escopo a um revisor (DATA_ADMIN_DEMO, v1 = SOMPO_ADMIN)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReviewerAssignmentRequest' }
+      responses:
+        '201':
+          description: Atribuição criada
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+  /api/seals/{id}/revoke:
+    post:
+      tags: [seals]
+      summary: Revoga selo (motivo obrigatório; revokedBy do auth)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string }
+      responses:
+        '200':
+          description: Selo revogado (ou já revogado — idempotente)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Seal' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/admin/overview:
+    get:
+      tags: [admin]
+      summary: Stats, health de workers/fila e métricas
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Overview do console técnico
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+  /api/admin/evidence/{id}/reprocess:
+    post:
+      tags: [admin]
+      summary: Re-enfileira evidência FAILED
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '202':
+          description: Re-processamento enfileirado
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/admin/reset:
+    post:
+      tags: [admin]
+      summary: Reset de sandbox — somente NODE_ENV != production
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204':
+          description: Sandbox resetado
+        '403': { $ref: '#/components/responses/RoleForbidden' }
+        '404':
+          description: Endpoint não montado em produção
+  /api/public/dossiers/{token}:
+    get:
+      tags: [public]
+      summary: Dossiê de Saúde público (LGPD-filtrado, sem auth)
+      security: []
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Dossiê LGPD-safe
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DossierPublic' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/public-key:
+    get:
+      tags: [public]
+      summary: Chave pública Ed25519 (JWKS) para verificação da assinatura do selo
+      security: []
+      responses:
+        '200':
+          description: JWKS
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  keys:
+                    type: array
+                    items: { type: object }
+  /api/webhooks/clerk:
+    post:
+      tags: [public]
+      summary: Webhook Clerk (assinatura Svix verificada; upsert idempotente)
+      security: []
+      responses:
+        '200':
+          description: Evento processado
+        '400':
+          description: Assinatura inválida
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT do Clerk (session token) com claim de role assinado.
+
+  responses:
+    Unauthorized:
+      description: JWT ausente/inválido/expirado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RoleForbidden:
+      description: Autenticado sem a role exigida pelo claim
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ScopeForbidden:
+      description: Autenticado, mas fora do escopo de dados
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Recurso inexistente (404 genérico no dossiê público)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ValidationError:
+      description: Falha de validação (Zod estrito; campos de IA rejeitados)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: Idempotência (mesma chave, corpo diferente) ou unicidade de negócio
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    EvidenceNotReady:
+      description: Evidência não está DONE para submeter a vistoria
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: Limite de requisições excedido
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_ERROR, UNAUTHORIZED, ROLE_FORBIDDEN, SCOPE_FORBIDDEN,
+                     NOT_FOUND, IDEMPOTENCY_CONFLICT, STATE_CONFLICT, EVIDENCE_NOT_READY,
+                     FACT_VETO, RATE_LIMITED, INTERNAL_ERROR]
+            message: { type: string }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  issue: { type: string }
+            requestId: { type: string, format: uuid }
+    Page:
+      type: object
+      required: [data, page, pageSize, total, hasMore]
+      properties:
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
+        hasMore: { type: boolean }
+    OperationMode:
+      type: string
+      enum: [CAMPO, TRANSPORTE]
+    Classification:
+      type: string
+      enum: [BAIXO, MODERADO, ALTO, CRITICO]
+    EvidenceStatus:
+      type: string
+      enum: [QUEUED, ANALYZING, DONE, FAILED, NEEDS_REVIEW]
+    EvidenceSlot:
+      type: string
+      enum: [FRONT_VIEW, LATERAL_VIEW, SERIAL_PLATE]
+    SignUploadRequest:
+      type: object
+      required: [slot, contentType, sizeBytes]
+      additionalProperties: false
+      properties:
+        slot: { $ref: '#/components/schemas/EvidenceSlot' }
+        contentType:
+          type: string
+          enum: [image/jpeg, image/webp, image/png, image/heic]
+        sizeBytes:
+          type: integer
+          minimum: 1
+          maximum: 20971520
+        inspectionId:
+          type: string
+          format: uuid
+          nullable: true
+    SignUploadResponse:
+      type: object
+      required: [uploadId, s3Key, presignedUrl, expiresInSeconds]
+      properties:
+        uploadId: { type: string, format: uuid }
+        s3Key: { type: string }
+        presignedUrl: { type: string, format: uri }
+        expiresInSeconds: { type: integer }
+        headers:
+          type: object
+          additionalProperties: { type: string }
+    Sidecar:
+      type: object
+      required: [appId, userId, deviceId, gps, timestamp, serial]
+      properties:
+        appId: { type: string }
+        userId: { type: string }
+        deviceId: { type: string }
+        gps:
+          type: object
+          required: [lat, lng, accuracyM]
+          properties:
+            lat: { type: number }
+            lng: { type: number }
+            accuracyM: { type: number }
+        timestamp: { type: string, format: date-time }
+        serial: { type: string }
+    ConfirmUploadRequest:
+      type: object
+      required: [uploadId, slot, sha256, sizeBytes, sidecar]
+      additionalProperties: false
+      properties:
+        uploadId: { type: string, format: uuid }
+        inspectionId:
+          type: string
+          format: uuid
+          nullable: true
+        slot: { $ref: '#/components/schemas/EvidenceSlot' }
+        sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+        sizeBytes: { type: integer }
+        sidecar: { $ref: '#/components/schemas/Sidecar' }
+    EvidenceAsset:
+      type: object
+      required: [id, slot, status, sha256, sizeBytes]
+      properties:
+        id: { type: string, format: uuid }
+        uploadId: { type: string, format: uuid }
+        inspectionId: { type: string, format: uuid, nullable: true }
+        slot: { $ref: '#/components/schemas/EvidenceSlot' }
+        status: { $ref: '#/components/schemas/EvidenceStatus' }
+        sha256: { type: string }
+        sizeBytes: { type: integer }
+        phash: { type: string, nullable: true }
+        analyzedAt: { type: string, format: date-time, nullable: true }
+    InspectionStatus:
+      type: string
+      enum: [DRAFT, SUBMITTED, PROCESSING, PENDING_REVIEW, APPROVED_SEAL, REJECTED,
+             RE_INSPECTION_REQUESTED, FAILED_UPLOAD, PROCESSING_FAILED, SUPERSEDED]
+    ChecklistItem:
+      type: object
+      required: [itemCode, passed]
+      properties:
+        itemCode: { type: string }
+        passed: { type: boolean }
+    CreateInspectionRequest:
+      type: object
+      required: [clientRequestId, equipmentId, farmId, operationMode, occurredAt, gps, checklist, evidenceAssetIds]
+      additionalProperties: false
+      description: |
+        Somente evidência bruta. Campos de julgamento de IA (riskScore, classification, axis,
+        divergence, evidenceFlags, aiConfidence, needsHumanReview, recommendation, score, verdict)
+        são REJEITADOS com 400 — o score de vistoria é decidido pelo Gemini no servidor (ADR-0001/0003).
+        occurredAt é o timestamp local do device ao concluir o wizard (C4) — evidência capturada, não julgamento.
+      properties:
+        clientRequestId: { type: string, format: uuid }
+        equipmentId: { type: string, format: uuid }
+        farmId: { type: string, format: uuid }
+        operationMode: { $ref: '#/components/schemas/OperationMode' }
+        occurredAt:
+          type: string
+          format: date-time
+          description: Timestamp local do device ao concluir o wizard (offline-first, C4). Base do valid_until do selo.
+        gps:
+          type: object
+          required: [lat, lng, accuracyM]
+          properties:
+            lat: { type: number }
+            lng: { type: number }
+            accuracyM: { type: number }
+        checklist:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/ChecklistItem' }
+        evidenceAssetIds:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items: { type: string, format: uuid }
+    AxisVerdict:
+      type: object
+      required: [verdict, factors, observations]
+      properties:
+        verdict: { $ref: '#/components/schemas/Classification' }
+        factors:
+          type: array
+          items: { type: string }
+          description: Códigos estáveis do Anexo A da rubrica (C11).
+        observations:
+          type: array
+          items: { type: string }
+    ContextVerdict:
+      type: string
+      enum: [NORMAL, ATENCAO, CRITICO]
+      description: Veredito do eixo de contexto (C9). Não reusa a classificação BAIXO|MODERADO|ALTO|CRITICO.
+    ContextAxisVerdict:
+      type: object
+      required: [verdict, factors, observations]
+      properties:
+        verdict: { $ref: '#/components/schemas/ContextVerdict' }
+        factors:
+          type: array
+          items: { type: string }
+          description: Códigos estáveis do Anexo A da rubrica (C11).
+        observations:
+          type: array
+          items: { type: string }
+    GeminiAnalysis:
+      type: object
+      description: Formato B (ADR-0003) — saída estruturada do Gemini que decide o score de vistoria.
+      required: [riskScore, classification, axis, divergence, evidence_flags, ai_confidence, needs_human_review, recommendation]
+      properties:
+        riskScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        classification: { $ref: '#/components/schemas/Classification' }
+        axis:
+          type: object
+          properties:
+            physical_condition: { $ref: '#/components/schemas/AxisVerdict' }
+            operational_compliance: { $ref: '#/components/schemas/AxisVerdict' }
+            context: { $ref: '#/components/schemas/ContextAxisVerdict' }
+        divergence:
+          type: array
+          items: { type: string }
+        evidence_flags:
+          type: array
+          items: { type: string }
+        ai_confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        needs_human_review: { type: boolean }
+        recommendation: { type: string }
+    WeatherSnapshot:
+      type: object
+      properties:
+        provider: { type: string }
+        temp_c: { type: number }
+        precipitation_mm: { type: number }
+        conditions: { type: string }
+        weather_risk_level:
+          type: string
+          enum: [NORMAL, ATTENTION, CRITICAL]
+        flood_risk: { type: string }
+    ScoreSnapshot:
+      type: object
+      description: Snapshot imutável (append-only) da vistoria. Elegibilidade do Selo NÃO vive aqui (C12/ADR-0002) — só em EquipmentProfile.seal.eligible.
+      required: [inspectionId, riskScore, classification, rowHash, prevHash]
+      properties:
+        inspectionId: { type: string, format: uuid }
+        riskScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        classification: { $ref: '#/components/schemas/Classification' }
+        recommendation: { type: string }
+        promptVersion: { type: string }
+        schemaVersion: { type: string }
+        rubricVersion: { type: string }
+        generationConfig:
+          type: object
+          properties:
+            temperature: { type: number }
+            topP: { type: number }
+            seed: { type: integer }
+        photoHashes:
+          type: object
+          properties:
+            front_view: { type: string }
+            lateral_view: { type: string }
+            serial_plate: { type: string }
+        engineVersion: { type: string }
+        configHash: { type: string }
+        rowHash: { type: string }
+        prevHash: { type: string, nullable: true }
+    Inspection:
+      type: object
+      required: [id, status, clientRequestId, equipmentId, farmId, operationMode]
+      properties:
+        id: { type: string, format: uuid }
+        clientRequestId: { type: string, format: uuid }
+        equipmentId: { type: string, format: uuid }
+        farmId: { type: string, format: uuid }
+        operatorId: { type: string, format: uuid }
+        operationMode: { $ref: '#/components/schemas/OperationMode' }
+        status: { $ref: '#/components/schemas/InspectionStatus' }
+        gps:
+          type: object
+          properties:
+            lat: { type: number }
+            lng: { type: number }
+            accuracyM: { type: number }
+        checklist:
+          type: array
+          items: { $ref: '#/components/schemas/ChecklistItem' }
+        evidence:
+          type: array
+          items: { $ref: '#/components/schemas/EvidenceAsset' }
+        weather: { $ref: '#/components/schemas/WeatherSnapshot' }
+        geminiAnalysis: { $ref: '#/components/schemas/GeminiAnalysis' }
+        scoreSnapshot: { $ref: '#/components/schemas/ScoreSnapshot' }
+        occurredAt: { type: string, format: date-time }
+        submittedAt: { type: string, format: date-time }
+        completedAt: { type: string, format: date-time, nullable: true }
+    EquipmentStatus:
+      type: string
+      enum: [NEEDS_INITIAL_INSPECTION, PENDING_REVIEW, APPROVED_SEAL, REJECTED,
+             RE_INSPECTION_REQUESTED, SEAL_EXPIRED]
+    Equipment:
+      type: object
+      required: [id, name, make, model, serialNumber, status]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        type: { type: string }
+        make: { type: string }
+        model: { type: string }
+        serialNumber: { type: string }
+        fabricationYear:
+          type: integer
+          minimum: 1950
+          maximum: 2100
+        totalOperatingHours: { type: number }
+        operationModeDefault: { $ref: '#/components/schemas/OperationMode' }
+        status: { $ref: '#/components/schemas/EquipmentStatus' }
+        currentFarmId: { type: string, format: uuid }
+    CreateEquipmentRequest:
+      type: object
+      required: [name, make, model, serialNumber, currentFarmId]
+      additionalProperties: false
+      properties:
+        name: { type: string }
+        type: { type: string }
+        make: { type: string }
+        model: { type: string }
+        serialNumber: { type: string }
+        fabricationYear:
+          type: integer
+          minimum: 1950
+          maximum: 2100
+        totalOperatingHours: { type: number }
+        operationModeDefault: { $ref: '#/components/schemas/OperationMode' }
+        currentFarmId: { type: string, format: uuid }
+    EquipmentProfile:
+      type: object
+      description: Perfil do equipamento (ADR-0002) — veredito do ativo consolidado pelo Gemini (C1).
+      required: [equipmentId, assetScore, assetClassification, trend, window, seal, awaitingReview, recommendation, aiConfidence, needsHumanReview, generatedAt]
+      properties:
+        equipmentId: { type: string, format: uuid }
+        assetScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Score do ativo (0-100). NUNCA riskScore nem profile_score (C1).
+        assetClassification: { $ref: '#/components/schemas/Classification' }
+        trend:
+          type: string
+          enum: [MELHORANDO, PIORANDO, ESTAVEL, INSUFICIENTE]
+        trendBasis: { type: string }
+        axisSummary:
+          type: object
+          properties:
+            physical_condition:
+              type: object
+              properties:
+                trend: { type: string, enum: [MELHORANDO, PIORANDO, ESTAVEL, INSUFICIENTE] }
+                consistent: { type: boolean }
+                observations: { type: array, items: { type: string } }
+            operational_compliance:
+              type: object
+              properties:
+                trend: { type: string, enum: [MELHORANDO, PIORANDO, ESTAVEL, INSUFICIENTE] }
+                consistent: { type: boolean }
+                observations: { type: array, items: { type: string } }
+            context:
+              type: object
+              properties:
+                trend: { type: string, enum: [MELHORANDO, PIORANDO, ESTAVEL, INSUFICIENTE] }
+                consistent: { type: boolean }
+                observations: { type: array, items: { type: string } }
+        compliance:
+          type: object
+          properties:
+            consistent: { type: boolean }
+            consistentAxis: { type: array, items: { type: string } }
+            inconsistentAxis: { type: array, items: { type: string } }
+            observations: { type: array, items: { type: string } }
+        historyFlags:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string }
+              severity: { type: string, enum: [INFO, WARNING, CRITICAL] }
+              detail: { type: string }
+              blocking: { type: boolean }
+        seal:
+          type: object
+          description: Elegibilidade do Selo (recomendação do ativo). Propriedade do perfil (C12/ADR-0002).
+          properties:
+            eligible: { type: boolean }
+            reason: { type: string }
+            blockingFlags: { type: array, items: { type: string } }
+        awaitingReview: { type: boolean }
+        recommendation: { type: string }
+        aiConfidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        needsHumanReview: { type: boolean }
+        window:
+          type: object
+          properties:
+            includedCount: { type: integer }
+            minAt: { type: string, format: date-time }
+            maxAt: { type: string, format: date-time }
+            pendingReviewCount: { type: integer }
+        currentSeal:
+          type: object
+          nullable: true
+          description: Certificado vigente (se houver). Distinto do bloco seal (elegibilidade).
+          properties:
+            status: { $ref: '#/components/schemas/SealStatus' }
+            validUntil: { type: string, format: date-time }
+        generatedAt: { type: string, format: date-time }
+    EquipmentTelemetryResponse:
+      oneOf:
+        - type: object
+          required: [available, aggregate]
+          properties:
+            available: { type: boolean, const: true }
+            aggregate: { $ref: '#/components/schemas/EquipmentTelemetryAggregate' }
+        - type: object
+          required: [available, status, message, provenance]
+          properties:
+            available: { type: boolean, const: false }
+            status: { type: string, enum: [MAPPING_PENDING, SOURCE_UNAVAILABLE, NO_DATA] }
+            message: { type: string }
+            provenance: { $ref: '#/components/schemas/TelemetryUnavailableProvenance' }
+    EquipmentTelemetryAggregate:
+      type: object
+      required: [equipmentId, period, provenance]
+      properties:
+        equipmentId: { type: string, format: uuid }
+        period:
+          type: object
+          required: [from, to]
+          properties:
+            from: { type: string, format: date-time }
+            to: { type: string, format: date-time }
+        distanceKm: { type: number, nullable: true }
+        durationMinutes: { type: number, nullable: true }
+        averageSpeedKmh: { type: number, nullable: true }
+        maximumSpeedKmh: { type: number, nullable: true }
+        drivingEventCount: { type: number, nullable: true }
+        coveragePercent: { type: number, nullable: true }
+        provenance:
+          type: object
+          required: [source, sourceType, period, anonymized, replay, quality, mappingStatus, geographicGranularity]
+          properties:
+            source: { type: string, enum: [oracle_legacy_telemetry] }
+            sourceType: { type: string, enum: [real_anonymized_external, synthetic, app_captured, derived] }
+            capturedAt: { type: string, format: date-time, nullable: true }
+            period:
+              type: object
+              required: [from, to]
+              properties:
+                from: { type: string, format: date-time }
+                to: { type: string, format: date-time }
+            anonymized: { type: boolean }
+            replay: { type: boolean }
+            quality: { type: string, enum: [GOOD, DEGRADED, UNKNOWN] }
+            mappingStatus: { type: string, enum: [PENDING, CONFIRMED, EXPIRED, CONFLICT] }
+            geographicGranularity: { type: string, enum: [ROUTE_AGGREGATE, MUNICIPALITY, STATE, EXACT_COORDINATE] }
+    TelemetryUnavailableProvenance:
+      type: object
+      required: [source, mappingStatus, geographicGranularity]
+      properties:
+        source: { type: string, enum: [oracle_legacy_telemetry] }
+        mappingStatus: { type: string, enum: [PENDING, CONFIRMED, EXPIRED, CONFLICT] }
+        geographicGranularity: { type: string, enum: [ROUTE_AGGREGATE, MUNICIPALITY, STATE, EXACT_COORDINATE] }
+    Farm:
+      type: object
+      required: [id, name, city, uf]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        city: { type: string }
+        uf: { type: string, minLength: 2, maxLength: 2 }
+        region: { type: string }
+        cep: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+        active: { type: boolean }
+    CreateFarmRequest:
+      type: object
+      required: [name, city, uf]
+      additionalProperties: false
+      properties:
+        name: { type: string }
+        city: { type: string }
+        uf: { type: string, minLength: 2, maxLength: 2 }
+        region: { type: string }
+        cep: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+    ReviewerDecisionRequest:
+      type: object
+      required: [inspectionId, decision]
+      additionalProperties: false
+      properties:
+        inspectionId: { type: string, format: uuid }
+        decision:
+          type: string
+          enum: [APPROVED_SEAL, REJECTED, RE_INSPECTION_REQUESTED]
+        comments:
+          type: string
+          description: Obrigatório quando decision é REJECTED ou RE_INSPECTION_REQUESTED.
+        evidenceReviewed:
+          type: array
+          items: { type: string, format: uuid }
+    ReviewerDecision:
+      type: object
+      required: [id, inspectionId, reviewerId, decision, decidedAt]
+      properties:
+        id: { type: string, format: uuid }
+        inspectionId: { type: string, format: uuid }
+        reviewerId: { type: string }
+        decision:
+          type: string
+          enum: [APPROVED_SEAL, REJECTED, RE_INSPECTION_REQUESTED]
+        comments: { type: string }
+        evidenceReviewed:
+          type: array
+          items: { type: string, format: uuid }
+        decidedAt: { type: string, format: date-time }
+    ReviewerAssignmentRequest:
+      type: object
+      required: [reviewerUserId, scopeType]
+      additionalProperties: false
+      properties:
+        reviewerUserId: { type: string }
+        scopeType:
+          type: string
+          enum: [FARM, PORTFOLIO, EQUIPMENT]
+        farmId: { type: string, format: uuid, nullable: true }
+        portfolioId: { type: string, format: uuid, nullable: true }
+        equipmentId: { type: string, format: uuid, nullable: true }
+        status:
+          type: string
+          enum: [ACTIVE, ARCHIVED]
+    PortfolioItem:
+      type: object
+      description: Item do portfólio do revisor (identidade do operador/dono nunca exposta).
+      properties:
+        inspectionId: { type: string, format: uuid }
+        equipment:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            make: { type: string }
+            model: { type: string }
+            serialMasked: { type: string }
+            farmCity: { type: string }
+            farmUf: { type: string }
+        riskScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        classification: { $ref: '#/components/schemas/Classification' }
+        needsHumanReview: { type: boolean }
+        divergence: { type: array, items: { type: string } }
+        aiConfidence: { type: number }
+        submittedAt: { type: string, format: date-time }
+    SealStatus:
+      type: string
+      enum: [DRAFT, ACTIVE, EXPIRED, SUPERSEDED, REVOKED]
+    Seal:
+      type: object
+      required: [id, equipmentId, status, validUntil]
+      properties:
+        id: { type: string, format: uuid }
+        equipmentId: { type: string, format: uuid }
+        inspectionId: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/SealStatus' }
+        emittedAt: { type: string, format: date-time }
+        validUntil:
+          type: string
+          format: date-time
+          description: occurred_at da vistoria + 12m (C4/D2); não a data de emissão.
+        revocationReason: { type: string, nullable: true }
+        revokedAt: { type: string, format: date-time, nullable: true }
+    SealReason:
+      type: string
+      enum: [ELIGIBLE, INSUFFICIENT_HISTORY, DIVERGENCE_RECURRENT, REJECTED_RECENT,
+             CRITICAL_FAILURE_RECENT, FRAUD_CONFIRMED, SEAL_REVOKED, PENDING_REVIEW]
+      description: Motivo do selo como enum estruturado (C13). NUNCA comentário livre do revisor.
+    DossierPublic:
+      type: object
+      description: |
+        Dossiê de Saúde LGPD-filtrado (comprador, sem conta). Expõe SOMENTE campos não
+        quase-identificantes (C13): make, model, fabrication_year, total_operating_hours,
+        asset_classification e seal {status, valid_until, reason}. NÃO expõe serial_number
+        (nem mascarado), cidade/região, GPS, nome de operador ou fotos com identificação.
+        Default pendente de aval do dono (A5/D5).
+      required: [equipment, profile]
+      properties:
+        equipment:
+          type: object
+          properties:
+            make: { type: string }
+            model: { type: string }
+            fabricationYear: { type: integer }
+            totalOperatingHours: { type: number }
+        profile:
+          type: object
+          properties:
+            assetScore: { type: integer }
+            assetClassification: { $ref: '#/components/schemas/Classification' }
+            trend:
+              type: string
+              enum: [MELHORANDO, PIORANDO, ESTAVEL, INSUFICIENTE]
+            seal:
+              type: object
+              properties:
+                status: { $ref: '#/components/schemas/SealStatus' }
+                reason: { $ref: '#/components/schemas/SealReason' }
+                validUntil: { type: string, format: date-time }
+        inspections:
+          type: array
+          items:
+            type: object
+            properties:
+              date: { type: string, format: date-time }
+              operationMode: { $ref: '#/components/schemas/OperationMode' }
+              classification: { $ref: '#/components/schemas/Classification' }
+              sealDecision: { type: string }
+        disclaimer:
+          type: string
+          description: "O selo não constitui laudo técnico."

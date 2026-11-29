@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Fotos de desenvolvimento (LocalDevStorage — S3 real é F4)
+server/.dev-storage/
+
+# Env — nunca commitar segredos
+.env
+.env.*
+!.env.example
+
+# Dumps locais de rollback do banco compartilhado
+artifacts/db-snapshots/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.playwright-cli/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

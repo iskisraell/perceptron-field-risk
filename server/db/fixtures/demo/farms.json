@@ -1,0 +1,73 @@
+{
+  "schema": "fixture-demo.farms.1",
+  "organizations": [
+    {
+      "key": "sompo",
+      "type": "SOMPO",
+      "name": "Sompo Seguros Demo",
+      "cnpj": "00000000000001"
+    },
+    {
+      "key": "coop-alvorada",
+      "type": "COOPERATIVA",
+      "name": "Cooperativa Alvorada Agro Demo",
+      "cnpj": "00000000000002"
+    },
+    {
+      "key": "faz-cerrado",
+      "type": "FARM",
+      "name": "Fazendas do Cerrado Demo",
+      "cnpj": "00000000000003"
+    }
+  ],
+  "farms": [
+    {
+      "key": "faz-alvorada",
+      "organizationKey": "coop-alvorada",
+      "name": "Fazenda Nova Alvorada Demo",
+      "city": "Uberlândia",
+      "uf": "MG",
+      "region": "Cerrado",
+      "cep": "38400-000",
+      "lat": -18.9032,
+      "lng": -48.2711,
+      "cropType": "Soja"
+    },
+    {
+      "key": "faz-ribeirao",
+      "organizationKey": "coop-alvorada",
+      "name": "Fazenda Ribeirão Demo",
+      "city": "Araguari",
+      "uf": "MG",
+      "region": "Triângulo Mineiro",
+      "cep": "38440-000",
+      "lat": -18.6451,
+      "lng": -48.1847,
+      "cropType": "Milho"
+    },
+    {
+      "key": "faz-serra-doce",
+      "organizationKey": "faz-cerrado",
+      "name": "Fazenda Serra Doce Demo",
+      "city": "Patos de Minas",
+      "uf": "MG",
+      "region": "Alto Paranaíba",
+      "cep": "38700-000",
+      "lat": -18.42,
+      "lng": -47.35,
+      "cropType": "Soja"
+    },
+    {
+      "key": "faz-boa-vista",
+      "organizationKey": "faz-cerrado",
+      "name": "Fazenda Boa Vista Demo",
+      "city": "Patrocínio",
+      "uf": "MG",
+      "region": "Alto Paranaíba",
+      "cep": "38740-000",
+      "lat": -19.21,
+      "lng": -46.88,
+      "cropType": "Milho"
+    }
+  ]
+}

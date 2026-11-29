@@ -1,0 +1,561 @@
+{
+  "source": "MAPA - Zoneamento Agrícola de Risco Climático (ZARC), Tábua de Risco",
+  "sourceUrl": "https://dados.agricultura.gov.br/dataset/tabua-de-risco-zoneamento-agricola-de-risco-climatico",
+  "safra": "2026/2027",
+  "generatedAt": "2026-08-31T01:10:02.580Z",
+  "note": "Uma linha representativa por município/cultura (prioriza manejo Sequeiro + solo Textura Média); janela = maior sequência contígua de decêndios no menor nível de risco disponível (20/30/40%).",
+  "bySite": {
+    "Patos de Minas": {
+      "Mamona": {
+        "cropName": "Mamona",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 3,
+        "windowLabel": "11 jan a 31 jan",
+        "portaria": "Port.148_de_28-05-2026"
+      },
+      "Algodão Herbáceo": {
+        "cropName": "Algodão Herbáceo",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 4,
+        "windowLabel": "01 jan a 10 fev",
+        "portaria": "Port.174_de_03-06-2026"
+      },
+      "Sorgo Granífero": {
+        "cropName": "Sorgo Granífero",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 35,
+        "windowLabel": "11 out a 20 dez",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Milho 1ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 1ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 36,
+        "windowLabel": "21 out a 31 dez",
+        "portaria": "Port.250_de_14-07-2026"
+      },
+      "Arroz": {
+        "cropName": "Arroz",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 35,
+        "windowLabel": "11 out a 20 dez",
+        "portaria": "Port.55_de_16-04-2026"
+      },
+      "Sorgo Forrageiro": {
+        "cropName": "Sorgo Forrageiro",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 35,
+        "windowLabel": "21 out a 20 dez",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Amendoim": {
+        "cropName": "Amendoim",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.78_de_17-04-2026"
+      },
+      "Sorgo Granífero 2ª Safra": {
+        "cropName": "Sorgo Granífero 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 5,
+        "windowLabel": "01 jan a 20 fev",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Sorgo Forrageiro 2ª Safra": {
+        "cropName": "Sorgo Forrageiro 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 3,
+        "windowLabel": "01 jan a 31 jan",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Feijão Caupi": {
+        "cropName": "Feijão Caupi",
+        "riskLevel": 20,
+        "windowStartDec": 3,
+        "windowEndDec": 5,
+        "windowLabel": "21 jan a 20 fev",
+        "portaria": "Port.126_de_26-05-2026"
+      },
+      "Feijão 2ª Safra": {
+        "cropName": "Feijão 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 6,
+        "windowLabel": "11 jan a 28 fev",
+        "portaria": "Port.359_de_24-08-2026"
+      },
+      "Feijão": {
+        "cropName": "Feijão",
+        "riskLevel": 20,
+        "windowStartDec": 31,
+        "windowEndDec": 34,
+        "windowLabel": "01 nov a 10 dez",
+        "portaria": "Port.13_de_16-03-2026"
+      },
+      "Soja": {
+        "cropName": "Soja",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.200_de_03-07-2026"
+      },
+      "Milho 2ª Safra": {
+        "cropName": "Milho 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 36,
+        "windowEndDec": 36,
+        "windowLabel": "21 dez a 31 dez",
+        "portaria": "Port.324_de_30-07-2026"
+      },
+      "Milho": {
+        "cropName": "Milho",
+        "riskLevel": 20,
+        "windowStartDec": 31,
+        "windowEndDec": 35,
+        "windowLabel": "01 nov a 20 dez",
+        "portaria": "Port.223_de_10-07-2026"
+      },
+      "Milho 2ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 2ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 2,
+        "windowLabel": "01 jan a 20 jan",
+        "portaria": "Port.339_de_06-08-2026"
+      },
+      "Girassol": {
+        "cropName": "Girassol",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 4,
+        "windowLabel": "11 jan a 10 fev",
+        "portaria": "Port.102_de_07-05-2026"
+      }
+    },
+    "Patrocínio": {
+      "Mamona": {
+        "cropName": "Mamona",
+        "riskLevel": 20,
+        "windowStartDec": 3,
+        "windowEndDec": 5,
+        "windowLabel": "21 jan a 20 fev",
+        "portaria": "Port.148_de_28-05-2026"
+      },
+      "Algodão Herbáceo": {
+        "cropName": "Algodão Herbáceo",
+        "riskLevel": 20,
+        "windowStartDec": 33,
+        "windowEndDec": 36,
+        "windowLabel": "21 nov a 31 dez",
+        "portaria": "Port.174_de_03-06-2026"
+      },
+      "Sorgo Granífero": {
+        "cropName": "Sorgo Granífero",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 35,
+        "windowLabel": "11 out a 20 dez",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Milho 1ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 1ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 36,
+        "windowLabel": "21 out a 31 dez",
+        "portaria": "Port.250_de_14-07-2026"
+      },
+      "Arroz": {
+        "cropName": "Arroz",
+        "riskLevel": 20,
+        "windowStartDec": 28,
+        "windowEndDec": 36,
+        "windowLabel": "01 out a 31 dez",
+        "portaria": "Port.55_de_16-04-2026"
+      },
+      "Sorgo Forrageiro": {
+        "cropName": "Sorgo Forrageiro",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 35,
+        "windowLabel": "11 out a 20 dez",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Amendoim": {
+        "cropName": "Amendoim",
+        "riskLevel": 20,
+        "windowStartDec": 28,
+        "windowEndDec": 36,
+        "windowLabel": "01 out a 31 dez",
+        "portaria": "Port.78_de_17-04-2026"
+      },
+      "Sorgo Granífero 2ª Safra": {
+        "cropName": "Sorgo Granífero 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 7,
+        "windowLabel": "01 jan a 10 mar",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Sorgo Forrageiro 2ª Safra": {
+        "cropName": "Sorgo Forrageiro 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 4,
+        "windowLabel": "01 jan a 10 fev",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Feijão Caupi": {
+        "cropName": "Feijão Caupi",
+        "riskLevel": 20,
+        "windowStartDec": 4,
+        "windowEndDec": 6,
+        "windowLabel": "01 fev a 28 fev",
+        "portaria": "Port.126_de_26-05-2026"
+      },
+      "Feijão 2ª Safra": {
+        "cropName": "Feijão 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 5,
+        "windowLabel": "11 jan a 20 fev",
+        "portaria": "Port.359_de_24-08-2026"
+      },
+      "Feijão": {
+        "cropName": "Feijão",
+        "riskLevel": 20,
+        "windowStartDec": 32,
+        "windowEndDec": 34,
+        "windowLabel": "11 nov a 10 dez",
+        "portaria": "Port.13_de_16-03-2026"
+      },
+      "Soja": {
+        "cropName": "Soja",
+        "riskLevel": 20,
+        "windowStartDec": 28,
+        "windowEndDec": 36,
+        "windowLabel": "01 out a 31 dez",
+        "portaria": "Port.200_de_03-07-2026"
+      },
+      "Milho 2ª Safra": {
+        "cropName": "Milho 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 1,
+        "windowLabel": "01 jan a 10 jan",
+        "portaria": "Port.324_de_30-07-2026"
+      },
+      "Milho": {
+        "cropName": "Milho",
+        "riskLevel": 20,
+        "windowStartDec": 31,
+        "windowEndDec": 35,
+        "windowLabel": "01 nov a 20 dez",
+        "portaria": "Port.223_de_10-07-2026"
+      },
+      "Milho 2ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 2ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 2,
+        "windowLabel": "01 jan a 20 jan",
+        "portaria": "Port.339_de_06-08-2026"
+      },
+      "Girassol": {
+        "cropName": "Girassol",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 3,
+        "windowLabel": "11 jan a 31 jan",
+        "portaria": "Port.102_de_07-05-2026"
+      }
+    },
+    "Araguari": {
+      "Mamona": {
+        "cropName": "Mamona",
+        "riskLevel": 20,
+        "windowStartDec": 3,
+        "windowEndDec": 6,
+        "windowLabel": "21 jan a 28 fev",
+        "portaria": "Port.148_de_28-05-2026"
+      },
+      "Algodão Herbáceo": {
+        "cropName": "Algodão Herbáceo",
+        "riskLevel": 20,
+        "windowStartDec": 33,
+        "windowEndDec": 36,
+        "windowLabel": "21 nov a 31 dez",
+        "portaria": "Port.174_de_03-06-2026"
+      },
+      "Sorgo Granífero": {
+        "cropName": "Sorgo Granífero",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 35,
+        "windowLabel": "21 out a 20 dez",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Milho 1ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 1ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 36,
+        "windowLabel": "21 out a 31 dez",
+        "portaria": "Port.250_de_14-07-2026"
+      },
+      "Arroz": {
+        "cropName": "Arroz",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.55_de_16-04-2026"
+      },
+      "Sorgo Forrageiro": {
+        "cropName": "Sorgo Forrageiro",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 35,
+        "windowLabel": "21 out a 20 dez",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Amendoim": {
+        "cropName": "Amendoim",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.78_de_17-04-2026"
+      },
+      "Sorgo Forrageiro 2ª Safra": {
+        "cropName": "Sorgo Forrageiro 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 7,
+        "windowLabel": "01 jan a 10 mar",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Feijão Caupi": {
+        "cropName": "Feijão Caupi",
+        "riskLevel": 20,
+        "windowStartDec": 4,
+        "windowEndDec": 7,
+        "windowLabel": "01 fev a 10 mar",
+        "portaria": "Port.126_de_26-05-2026"
+      },
+      "Sorgo Granífero 2ª Safra": {
+        "cropName": "Sorgo Granífero 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 4,
+        "windowLabel": "01 jan a 10 fev",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Feijão 2ª Safra": {
+        "cropName": "Feijão 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 4,
+        "windowEndDec": 4,
+        "windowLabel": "01 fev a 10 fev",
+        "portaria": "Port.359_de_24-08-2026"
+      },
+      "Feijão": {
+        "cropName": "Feijão",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 34,
+        "windowLabel": "21 out a 10 dez",
+        "portaria": "Port.13_de_16-03-2026"
+      },
+      "Soja": {
+        "cropName": "Soja",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.200_de_03-07-2026"
+      },
+      "Milho 2ª Safra": {
+        "cropName": "Milho 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 3,
+        "windowLabel": "01 jan a 31 jan",
+        "portaria": "Port.324_de_30-07-2026"
+      },
+      "Milho 2ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 2ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 2,
+        "windowLabel": "01 jan a 20 jan",
+        "portaria": "Port.339_de_06-08-2026"
+      },
+      "Girassol": {
+        "cropName": "Girassol",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 4,
+        "windowLabel": "11 jan a 10 fev",
+        "portaria": "Port.102_de_07-05-2026"
+      },
+      "Milho": {
+        "cropName": "Milho",
+        "riskLevel": 20,
+        "windowStartDec": 31,
+        "windowEndDec": 31,
+        "windowLabel": "01 nov a 10 nov",
+        "portaria": "Port.223_de_10-07-2026"
+      }
+    },
+    "Uberlândia": {
+      "Algodão Herbáceo": {
+        "cropName": "Algodão Herbáceo",
+        "riskLevel": 20,
+        "windowStartDec": 33,
+        "windowEndDec": 36,
+        "windowLabel": "21 nov a 31 dez",
+        "portaria": "Port.174_de_03-06-2026"
+      },
+      "Sorgo Granífero": {
+        "cropName": "Sorgo Granífero",
+        "riskLevel": 20,
+        "windowStartDec": 31,
+        "windowEndDec": 35,
+        "windowLabel": "01 nov a 20 dez",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Mamona": {
+        "cropName": "Mamona",
+        "riskLevel": 20,
+        "windowStartDec": 3,
+        "windowEndDec": 3,
+        "windowLabel": "21 jan a 31 jan",
+        "portaria": "Port.148_de_28-05-2026"
+      },
+      "Milho 1ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 1ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 36,
+        "windowLabel": "21 out a 31 dez",
+        "portaria": "Port.250_de_14-07-2026"
+      },
+      "Arroz": {
+        "cropName": "Arroz",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.55_de_16-04-2026"
+      },
+      "Sorgo Forrageiro": {
+        "cropName": "Sorgo Forrageiro",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 35,
+        "windowLabel": "21 out a 20 dez",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Feijão Caupi": {
+        "cropName": "Feijão Caupi",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 5,
+        "windowLabel": "11 jan a 20 fev",
+        "portaria": "Port.126_de_26-05-2026"
+      },
+      "Amendoim": {
+        "cropName": "Amendoim",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.78_de_17-04-2026"
+      },
+      "Sorgo Forrageiro 2ª Safra": {
+        "cropName": "Sorgo Forrageiro 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 3,
+        "windowLabel": "01 jan a 31 jan",
+        "portaria": "Port.302_de_23-07-2026"
+      },
+      "Sorgo Granífero 2ª Safra": {
+        "cropName": "Sorgo Granífero 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 6,
+        "windowLabel": "01 jan a 28 fev",
+        "portaria": "Port.275_de_22-07-2026"
+      },
+      "Feijão 2ª Safra": {
+        "cropName": "Feijão 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 6,
+        "windowLabel": "01 jan a 28 fev",
+        "portaria": "Port.359_de_24-08-2026"
+      },
+      "Feijão": {
+        "cropName": "Feijão",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.13_de_16-03-2026"
+      },
+      "Soja": {
+        "cropName": "Soja",
+        "riskLevel": 20,
+        "windowStartDec": 29,
+        "windowEndDec": 36,
+        "windowLabel": "11 out a 31 dez",
+        "portaria": "Port.200_de_03-07-2026"
+      },
+      "Milho 2ª Safra": {
+        "cropName": "Milho 2ª Safra",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 3,
+        "windowLabel": "01 jan a 31 jan",
+        "portaria": "Port.324_de_30-07-2026"
+      },
+      "Girassol": {
+        "cropName": "Girassol",
+        "riskLevel": 20,
+        "windowStartDec": 2,
+        "windowEndDec": 5,
+        "windowLabel": "11 jan a 20 fev",
+        "portaria": "Port.102_de_07-05-2026"
+      },
+      "Milho 2ª Safra consorciado com Braquiária": {
+        "cropName": "Milho 2ª Safra consorciado com Braquiária",
+        "riskLevel": 20,
+        "windowStartDec": 1,
+        "windowEndDec": 1,
+        "windowLabel": "01 jan a 10 jan",
+        "portaria": "Port.339_de_06-08-2026"
+      },
+      "Milho": {
+        "cropName": "Milho",
+        "riskLevel": 20,
+        "windowStartDec": 30,
+        "windowEndDec": 36,
+        "windowLabel": "21 out a 31 dez",
+        "portaria": "Port.223_de_10-07-2026"
+      }
+    }
+  }
+}

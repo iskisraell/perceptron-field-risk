@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "source": "Tabela FIPE — Máquinas Agrícolas (tpt.fipe.org.br/TabelaMA.aspx)",
+    "referenceDate": "2026-08",
+    "disclaimer": "Referência aproximada para piloto/demo. A Tabela FIPE é parâmetro de referência e depende de modelo, ano, data e cobertura. Nunca apresentar como valor exato de mercado."
+  },
+  "machines": [
+    { "make": "John Deere", "model": "6M", "type": "TRATOR", "year": 2022, "priceReference": 480000, "priceRange": [430000, 530000] },
+    { "make": "John Deere", "model": "6M", "type": "TRATOR", "year": 2021, "priceReference": 440000, "priceRange": [400000, 480000] },
+    { "make": "John Deere", "model": "6M", "type": "TRATOR", "year": 2020, "priceReference": 410000, "priceRange": [370000, 450000] },
+    { "make": "Massey Ferguson", "model": "MF 6713", "type": "TRATOR", "year": 2022, "priceReference": 380000, "priceRange": [340000, 420000] },
+    { "make": "Massey Ferguson", "model": "MF 6713", "type": "TRATOR", "year": 2021, "priceReference": 350000, "priceRange": [315000, 385000] },
+    { "make": "Massey Ferguson", "model": "MF 6713", "type": "TRATOR", "year": 2020, "priceReference": 320000, "priceRange": [290000, 350000] },
+    { "make": "Case IH", "model": "Puma", "type": "TRATOR", "year": 2022, "priceReference": 450000, "priceRange": [400000, 500000] },
+    { "make": "New Holland", "model": "CR10", "type": "COLHEITADEIRA", "year": 2022, "priceReference": 1850000, "priceRange": [1700000, 2000000] },
+    { "make": "New Holland", "model": "CR10", "type": "COLHEITADEIRA", "year": 2021, "priceReference": 1700000, "priceRange": [1550000, 1850000] },
+    { "make": "John Deere", "model": "S760", "type": "COLHEITADEIRA", "year": 2022, "priceReference": 1500000, "priceRange": [1350000, 1650000] },
+    { "make": "Valtra", "model": "S280", "type": "PULVERIZADOR", "year": 2021, "priceReference": 850000, "priceRange": [780000, 920000] },
+    { "make": "Jacto", "model": "Uniport 2000", "type": "PULVERIZADOR", "year": 2021, "priceReference": 650000, "priceRange": [590000, 710000] },
+    { "make": "Case IH", "model": "Flex 500", "type": "PLANTADEIRA", "year": 2021, "priceReference": 550000, "priceRange": [500000, 600000] },
+    { "make": "John Deere", "model": "Plantadeira PS40", "type": "PLANTADEIRA", "year": 2021, "priceReference": 420000, "priceRange": [380000, 460000] }
+  ]
+}

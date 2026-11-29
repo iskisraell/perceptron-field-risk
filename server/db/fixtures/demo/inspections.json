@@ -1,0 +1,871 @@
+{
+  "schema": "fixture-demo.inspections.1",
+  "inspections": [
+    {
+      "key": "jd6m-2024-03",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2024-03-15T14:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção regularizada após a vistoria; selo autorizado." },
+      "score": { "risk": 82, "confidence": 0.8, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar a manutenção preventiva e reavaliar no próximo ciclo." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2024-09",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2024-09-10T09:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Histórico de manutenção em dia no sistema do revendedor." },
+      "score": { "risk": 70, "confidence": 0.82, "review": false, "divergence": [], "flags": [], "recommendation": "Manter plano de manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2025-03",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2025-03-20T16:45:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Evidências consistentes com o checklist." },
+      "score": { "risk": 58, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva; manter acompanhamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2025-10",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2025-10-05T11:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Equipamento em boas condições." },
+      "score": { "risk": 42, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2026-02",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2026-02-18T15:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Tendência positiva confirmada; selo autorizado." },
+      "score": { "risk": 24, "confidence": 0.88, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo em condição saudável; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "cr10-2024-02",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2024-02-08T10:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição inicial adequada." },
+      "score": { "risk": 20, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2024-08",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2024-08-14T09:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção preventiva em dia." },
+      "score": { "risk": 38, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Manter plano de manutenção." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2025-01",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2025-01-22T13:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Atraso de manutenção registrado; regularizar no próximo ciclo." },
+      "score": { "risk": 55, "confidence": 0.8, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar a manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2025-09",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2025-09-03T08:50:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "LEAK_FAILED",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Vazamento ativo confirmado nas fotos; revisão reprovada." },
+      "score": { "risk": 72, "confidence": 0.78, "review": true, "divergence": ["checklist declara sem vazamento, mas a imagem frontal mostra mancha de óleo no solo"], "flags": [], "recommendation": "Parar operação e realizar reparo do vazamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2026-01",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2026-01-19T14:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MULTI_FAIL",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Falha crítica recorrente e vazamento ativo; equipamento reprovado." },
+      "score": { "risk": 86, "confidence": 0.72, "review": true, "divergence": ["vazamento ativo de óleo no solo não declarado no checklist"], "flags": [], "recommendation": "Remover de operação até reparo estrutural e de vazamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "ps40-2024-04",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2024-04-02T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição estável confirmada." },
+      "score": { "risk": 42, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2024-10",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2024-10-18T10:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção em dia." },
+      "score": { "risk": 41, "confidence": 0.83, "review": false, "divergence": [], "flags": [], "recommendation": "Manter rotina preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2025-04",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2025-04-09T11:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Sem divergência entre checklist e evidências." },
+      "score": { "risk": 43, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2025-10",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2025-10-21T08:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Equipamento operando dentro do esperado." },
+      "score": { "risk": 40, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Manter acompanhamento preventivo." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2026-03",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2026-03-02T15:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Tendência estável; selo autorizado." },
+      "score": { "risk": 42, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo estável; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2026-06",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2026-06-10T08:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Janela recente sem variação relevante; tendência estável." },
+      "score": { "risk": 40, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo estável na janela analisada; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "ug40-2024-05",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2024-05-07T10:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Divergência menor; inspeção aprovada." },
+      "score": { "risk": 58, "confidence": 0.66, "review": true, "divergence": ["imagem lateral sugere corrosão leve não declarada no checklist"], "flags": [], "recommendation": "Verificar pintura e proteção anticorrosiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ug40-2024-11",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2024-11-12T09:45:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Divergência recorrente entre checklist e evidências; reprovada." },
+      "score": { "risk": 52, "confidence": 0.64, "review": true, "divergence": ["evidência mostra desgaste de pintura não declarado"], "flags": [], "recommendation": "Refazer vistoria com checklist alinhado à condição real." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ug40-2025-05",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2025-05-28T13:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Divergência explicada pelo desgaste normal de uso." },
+      "score": { "risk": 60, "confidence": 0.68, "review": true, "divergence": ["imagem frontal mostra desgaste de bicos não declarado"], "flags": [], "recommendation": "Substituir bicos no próximo ciclo de manutenção." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ug40-2025-11",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2025-11-06T08:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Padrão de inconsistência persistente; nova vistoria necessária." },
+      "score": { "risk": 55, "confidence": 0.62, "review": true, "divergence": ["checklist declara tudo OK, mas imagem mostra corrosão em suporte"], "flags": [], "recommendation": "Alinhar procedimento de preenchimento do checklist." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ug40-2026-02",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2026-02-25T10:50:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Divergência aceita; aprovação com acompanhamento." },
+      "score": { "risk": 57, "confidence": 0.65, "review": true, "divergence": ["imagem lateral mostra mancha de óleo leve não declarada"], "flags": [], "recommendation": "Monitorar pequenos vazamentos em juntas." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "vw26380-2024-06",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2024-06-11T07:20:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "LASHING_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Amarras corrigidas após a vistoria; aprovado." },
+      "score": { "risk": 66, "confidence": 0.78, "review": true, "divergence": ["checklist declara sem vazamento, mas a imagem lateral mostra película oleosa"], "flags": [], "recommendation": "Corrigir amarras de transporte e verificar vazamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vw26380-2024-12",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2024-12-03T09:00:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada para transporte." },
+      "score": { "risk": 48, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Manter procedimento de amarração." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vw26380-2025-07",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2025-07-15T14:05:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "LASHING_FAILED",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Divergência recorrente de checklist; reprovada." },
+      "score": { "risk": 62, "confidence": 0.74, "review": true, "divergence": ["checklist declara amarras OK, mas imagem mostra amarras ausentes"], "flags": [], "recommendation": "Padronizar preenchimento do checklist de transporte." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vw26380-2026-01",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2026-01-27T11:30:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "ALL_OK",
+      "status": "PENDING_REVIEW",
+      "score": { "risk": 30, "confidence": 0.82, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "pa938-2024-07",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2024-07-09T08:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Identificação conferida; aprovado." },
+      "score": { "risk": 44, "confidence": 0.83, "review": false, "divergence": [], "flags": [], "recommendation": "Manter rotina preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "pa938-2024-11",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2024-11-20T10:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada." },
+      "score": { "risk": 38, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "pa938-2025-04",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2025-04-08T09:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Serial do sidecar diverge do declarado; suspeita de fraude, reprovada." },
+      "score": { "risk": 62, "confidence": 0.79, "review": true, "divergence": [], "flags": [], "recommendation": "Confirmar autenticidade do serial antes de nova vistoria." },
+      "evidence": { "quality": "GOOD", "serialMismatch": true, "gpsDivergent": false }
+    },
+    {
+      "key": "pa938-2025-11",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2025-11-17T15:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "RE_INSPECTION_REQUESTED",
+      "reviewer": { "decision": "RE_INSPECTION_REQUESTED", "comments": "Nova vistoria pedida para confirmar a identificação do equipamento." },
+      "score": { "risk": 34, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Refazer a vistoria com placa de serial legível." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "fx880-2024-08",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2024-08-13T09:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada." },
+      "score": { "risk": 40, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "fx880-2025-02",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2025-02-19T11:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção preventiva em dia." },
+      "score": { "risk": 44, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Manter plano preventivo." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "fx880-2025-08",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2025-08-26T13:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "RE_INSPECTION_REQUESTED",
+      "reviewer": { "decision": "RE_INSPECTION_REQUESTED", "comments": "Fotos com qualidade insuficiente; nova vistoria solicitada." },
+      "score": { "risk": 22, "confidence": 0.48, "review": true, "divergence": [], "flags": ["PHOTO_QUALITY_POOR_FRONT", "SERIAL_ILLEGIBLE"], "recommendation": "Reenviar fotos com melhor qualidade e serial legível." },
+      "evidence": { "quality": "POOR", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "fx880-2026-01",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2026-01-14T10:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Fotos adequadas; aprovado." },
+      "score": { "risk": 38, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "mf6713-2024-03",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2024-03-05T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição inicial adequada." },
+      "score": { "risk": 36, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "mf6713-2024-09",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2024-09-11T08:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção em dia." },
+      "score": { "risk": 32, "confidence": 0.87, "review": false, "divergence": [], "flags": [], "recommendation": "Manter rotina preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "mf6713-2025-03",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2025-03-26T10:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Sem divergência; aprovado." },
+      "score": { "risk": 30, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Manter acompanhamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "mf6713-2026-03",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2026-03-10T11:45:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo emitido com validade de 12 meses." },
+      "score": { "risk": 28, "confidence": 0.88, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo qualificado; selo emitido." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "tp4-2024-04",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2024-04-16T09:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada." },
+      "score": { "risk": 38, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "tp4-2024-10",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2024-10-02T10:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção preventiva em dia." },
+      "score": { "risk": 34, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "tp4-2025-04",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2025-04-23T13:50:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Sem divergências; aprovado." },
+      "score": { "risk": 30, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "tp4-2025-09",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2025-09-20T08:45:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo emitido; vigência até setembro do próximo ano." },
+      "score": { "risk": 28, "confidence": 0.87, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo qualificado; renovar selo na próxima vistoria." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "vm215-2024-05",
+      "equipmentKey": "eq-trator-vm-215",
+      "occurredAt": "2024-05-29T09:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção regularizada; aprovado." },
+      "score": { "risk": 50, "confidence": 0.79, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vm215-2024-11",
+      "equipmentKey": "eq-trator-vm-215",
+      "occurredAt": "2024-11-13T10:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada." },
+      "score": { "risk": 46, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vm215-2025-06",
+      "equipmentKey": "eq-trator-vm-215",
+      "occurredAt": "2025-06-04T14:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Aprovado sem ressalvas." },
+      "score": { "risk": 40, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Manter acompanhamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "sh1400-2024-06",
+      "equipmentKey": "eq-semeadeira-sh1400",
+      "occurredAt": "2024-06-25T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada para a idade do equipamento." },
+      "score": { "risk": 45, "confidence": 0.84, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação imediata." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "sh1400-2025-02",
+      "equipmentKey": "eq-semeadeira-sh1400",
+      "occurredAt": "2025-02-11T11:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "PROCESSING_FAILED",
+      "processingFailure": "MAX_TOKENS",
+      "score": { "risk": 50, "confidence": 0.6, "review": true, "divergence": [], "flags": [], "recommendation": "" },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "cs305-2024-07",
+      "equipmentKey": "eq-trator-cs-305",
+      "occurredAt": "2024-07-30T09:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção regularizada; aprovado." },
+      "score": { "risk": 52, "confidence": 0.8, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cs305-2025-11",
+      "equipmentKey": "eq-trator-cs-305",
+      "occurredAt": "2025-11-21T10:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "PENDING_REVIEW",
+      "score": { "risk": 30, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Aguardando revisão do especialista." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "jd6m-2025-06",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2025-06-18T10:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição saudável; selo autorizado." },
+      "score": { "risk": 50, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva; manter acompanhamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2026-07",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2026-07-08T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Tendência de melhora confirmada." },
+      "score": { "risk": 22, "confidence": 0.88, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo saudável; manter rotina preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "jd6m-2026-08",
+      "equipmentKey": "eq-trator-jd-6m",
+      "occurredAt": "2026-08-05T14:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição muito boa; selo autorizado." },
+      "score": { "risk": 18, "confidence": 0.9, "review": false, "divergence": [], "flags": [], "recommendation": "Condição muito boa; selo autorizado." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "cr10-2025-05",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2025-05-27T11:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Atraso de manutenção; regularizar no próximo ciclo." },
+      "score": { "risk": 62, "confidence": 0.79, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar a manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2026-07",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2026-07-14T09:45:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MULTI_FAIL",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Falha crítica e vazamento ativo; equipamento reprovado." },
+      "score": { "risk": 88, "confidence": 0.72, "review": true, "divergence": ["vazamento ativo e manutenção atrasada não declarados no checklist"], "flags": [], "recommendation": "Remover de operação até reparo do vazamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cr10-2026-08",
+      "equipmentKey": "eq-colheitadeira-cr10",
+      "occurredAt": "2026-08-12T08:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MULTI_FAIL",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Condição crítica persistente; equipamento fora de operação." },
+      "score": { "risk": 91, "confidence": 0.7, "review": true, "divergence": ["falha crítica recorrente com vazamento de óleo"], "flags": [], "recommendation": "Fora de operação até reparo estrutural e de vazamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "ps40-2026-07",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2026-07-22T10:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição estável confirmada." },
+      "score": { "risk": 40, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo estável; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ps40-2026-08",
+      "equipmentKey": "eq-plantadeira-ps40",
+      "occurredAt": "2026-08-18T15:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Tendência estável na janela recente." },
+      "score": { "risk": 40, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Tendência estável confirmada." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "ug40-2026-07",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2026-07-16T13:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Divergência recorrente; reprovada." },
+      "score": { "risk": 56, "confidence": 0.63, "review": true, "divergence": ["imagem frontal mostra desgaste de bicos não declarado"], "flags": [], "recommendation": "Refazer vistoria com checklist alinhado à condição real." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "ug40-2026-08",
+      "equipmentKey": "eq-pulverizador-ug40",
+      "occurredAt": "2026-08-20T09:15:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Divergência explicada pelo uso; aprovado com acompanhamento." },
+      "score": { "risk": 55, "confidence": 0.64, "review": true, "divergence": ["mancha de óleo leve em junta não declarada"], "flags": [], "recommendation": "Monitorar pequenos vazamentos em juntas." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "vw26380-2025-12",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2025-12-10T07:40:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "LASHING_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Amarras ajustadas após a vistoria; aprovado." },
+      "score": { "risk": 52, "confidence": 0.77, "review": true, "divergence": ["checklist declara amarras OK, mas a imagem mostra amarras frouxas"], "flags": [], "recommendation": "Padronizar amarração no transporte." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vw26380-2026-07",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2026-07-21T14:30:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "LASHING_FAILED",
+      "status": "REJECTED",
+      "reviewer": { "decision": "REJECTED", "comments": "Divergência persistente de checklist; reprovada." },
+      "score": { "risk": 58, "confidence": 0.74, "review": true, "divergence": ["imagem lateral mostra amarras ausentes"], "flags": [], "recommendation": "Corrigir procedimento de amarração." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vw26380-2026-08",
+      "equipmentKey": "eq-caminhao-vw-26380",
+      "occurredAt": "2026-08-14T08:00:00-03:00",
+      "operationMode": "TRANSPORTE",
+      "checklist": "ALL_OK",
+      "status": "PENDING_REVIEW",
+      "score": { "risk": 34, "confidence": 0.83, "review": false, "divergence": [], "flags": [], "recommendation": "Aguardando revisão do especialista." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "pa938-2026-07",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2026-07-29T10:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Identificação conferida; sem ressalvas." },
+      "score": { "risk": 36, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Identificação conferida; sem ressalvas." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "pa938-2026-08",
+      "equipmentKey": "eq-pa-carregadeira-938",
+      "occurredAt": "2026-08-19T11:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; manter rotina." },
+      "score": { "risk": 34, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Condição adequada; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "fx880-2026-07",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2026-07-10T09:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; sem divergências." },
+      "score": { "risk": 37, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "fx880-2026-08",
+      "equipmentKey": "eq-ensiladeira-fx880",
+      "occurredAt": "2026-08-13T10:50:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "RE_INSPECTION_REQUESTED",
+      "reviewer": { "decision": "RE_INSPECTION_REQUESTED", "comments": "Fotos com qualidade insuficiente; nova vistoria solicitada." },
+      "score": { "risk": 34, "confidence": 0.52, "review": true, "divergence": [], "flags": ["PHOTO_QUALITY_POOR_SERIAL", "LOW_CONFIDENCE"], "recommendation": "Reenviar fotos com melhor qualidade e serial legível." },
+      "evidence": { "quality": "USABLE", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "mf6713-2026-07",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2026-07-06T08:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo vigente; condição estável." },
+      "score": { "risk": 26, "confidence": 0.88, "review": false, "divergence": [], "flags": [], "recommendation": "Ativo qualificado; selo vigente." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "mf6713-2026-08",
+      "equipmentKey": "eq-trator-mf-6713",
+      "occurredAt": "2026-08-10T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo ativo; manter acompanhamento preventivo." },
+      "score": { "risk": 24, "confidence": 0.89, "review": false, "divergence": [], "flags": [], "recommendation": "Selo ativo; manter acompanhamento preventivo." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "tp4-2026-06",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2026-06-19T09:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo próximo do vencimento; programar renovação." },
+      "score": { "risk": 27, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Selo próximo do vencimento; programar renovação." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "tp4-2026-08",
+      "equipmentKey": "eq-plantadeira-tp4",
+      "occurredAt": "2026-08-17T10:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Selo renovado; condição estável." },
+      "score": { "risk": 25, "confidence": 0.87, "review": false, "divergence": [], "flags": [], "recommendation": "Selo renovado; condição estável." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "vm215-2026-07",
+      "equipmentKey": "eq-trator-vm-215",
+      "occurredAt": "2026-07-23T09:10:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; aprovado." },
+      "score": { "risk": 36, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Manter acompanhamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "vm215-2026-08",
+      "equipmentKey": "eq-trator-vm-215",
+      "occurredAt": "2026-08-20T14:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; manter rotina." },
+      "score": { "risk": 33, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Condição adequada; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "sh1400-2025-08",
+      "equipmentKey": "eq-semeadeira-sh1400",
+      "occurredAt": "2025-08-07T10:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Manutenção regularizada; aprovado." },
+      "score": { "risk": 48, "confidence": 0.81, "review": false, "divergence": [], "flags": [], "recommendation": "Regularizar a manutenção preventiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "sh1400-2026-07",
+      "equipmentKey": "eq-semeadeira-sh1400",
+      "occurredAt": "2026-07-31T09:00:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Atraso de manutenção registrado; regularizar." },
+      "score": { "risk": 47, "confidence": 0.82, "review": false, "divergence": [], "flags": [], "recommendation": "Manter plano de manutenção." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "sh1400-2026-08",
+      "equipmentKey": "eq-semeadeira-sh1400",
+      "occurredAt": "2026-08-21T11:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "MAINTENANCE_FAILED",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Acompanhar desgaste; manutenção pendente." },
+      "score": { "risk": 49, "confidence": 0.8, "review": false, "divergence": [], "flags": [], "recommendation": "Acompanhar desgaste do equipamento." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+
+    {
+      "key": "cs305-2026-03",
+      "equipmentKey": "eq-trator-cs-305",
+      "occurredAt": "2026-03-25T09:30:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; aprovado." },
+      "score": { "risk": 29, "confidence": 0.85, "review": false, "divergence": [], "flags": [], "recommendation": "Sem ação corretiva." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cs305-2026-07",
+      "equipmentKey": "eq-trator-cs-305",
+      "occurredAt": "2026-07-09T10:40:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "APPROVED_SEAL",
+      "reviewer": { "decision": "APPROVED_SEAL", "comments": "Condição adequada; manter rotina." },
+      "score": { "risk": 28, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Condição adequada; manter rotina." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    },
+    {
+      "key": "cs305-2026-08",
+      "equipmentKey": "eq-trator-cs-305",
+      "occurredAt": "2026-08-06T09:20:00-03:00",
+      "operationMode": "CAMPO",
+      "checklist": "ALL_OK",
+      "status": "PENDING_REVIEW",
+      "score": { "risk": 26, "confidence": 0.86, "review": false, "divergence": [], "flags": [], "recommendation": "Aguardando revisão do especialista." },
+      "evidence": { "quality": "GOOD", "serialMismatch": false, "gpsDivergent": false }
+    }
+  ]
+}

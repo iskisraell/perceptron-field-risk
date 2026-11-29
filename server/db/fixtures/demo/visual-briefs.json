@@ -1,0 +1,2384 @@
+[
+  {
+    "inspectionKey": "jd6m-2024-03",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2024-03-15T14:30:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2024-09",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2024-09-10T09:10:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2025-03",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-03-20T16:45:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2025-10",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-10-05T11:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2026-02",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-02-18T15:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2024-02",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2024-02-08T10:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2024-08",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2024-08-14T09:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2025-01",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-01-22T13:40:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2025-09",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-09-03T08:50:00-03:00",
+    "checklist": "LEAK_FAILED",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "vazamento de óleo ativo: mancha de óleo no solo sob o equipamento",
+    "byAngle": {
+      "front": "mancha de óleo no solo (divergência não declarada no checklist)",
+      "lateral": "vazamento de óleo ativo: mancha de óleo no solo sob o equipamento",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "cr10-2026-01",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-01-19T14:15:00-03:00",
+    "checklist": "MULTI_FAIL",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+    "byAngle": {
+      "front": "vazamento ativo de óleo no solo não declarado no checklist (divergência não declarada no checklist)",
+      "lateral": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "ps40-2024-04",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2024-04-02T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2024-10",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2024-10-18T10:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2025-04",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2025-04-09T11:15:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2025-10",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2025-10-21T08:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2026-03",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-03-02T15:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2026-06",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-06-10T08:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ug40-2024-05",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2024-05-07T10:10:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "corrosão leve não declarada no checklist (divergência não declarada no checklist)",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ug40-2024-11",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2024-11-12T09:45:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "desgaste de pintura não declarado (divergência não declarada no checklist)",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "ug40-2025-05",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2025-05-28T13:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "desgaste de bicos não declarado (divergência não declarada no checklist)",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ug40-2025-11",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2025-11-06T08:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "corrosão em suporte (divergência não declarada no checklist)",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "ug40-2026-02",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-02-25T10:50:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "mancha de óleo leve não declarada (divergência não declarada no checklist)",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vw26380-2024-06",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2024-06-11T07:20:00-03:00",
+    "checklist": "LASHING_FAILED",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "amarras de carga soltas ou ausentes na carroceria",
+    "byAngle": {
+      "front": "amarras de carga soltas ou ausentes na carroceria",
+      "lateral": "película oleosa (divergência não declarada no checklist)",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vw26380-2024-12",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2024-12-03T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vw26380-2025-07",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2025-07-15T14:05:00-03:00",
+    "checklist": "LASHING_FAILED",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "amarras de carga soltas ou ausentes na carroceria",
+    "byAngle": {
+      "front": "amarras ausentes (divergência não declarada no checklist)",
+      "lateral": "amarras de carga soltas ou ausentes na carroceria",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "vw26380-2026-01",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-01-27T11:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "status": "PENDING_REVIEW"
+  },
+  {
+    "inspectionKey": "pa938-2024-07",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2024-07-09T08:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "pa938-2024-11",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2024-11-20T10:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "pa938-2025-04",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2025-04-08T09:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa com serial DIFERENTE do declarado (divergência de serial)"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "pa938-2025-11",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2025-11-17T15:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "RE_INSPECTION_REQUESTED",
+    "status": "RE_INSPECTION_REQUESTED"
+  },
+  {
+    "inspectionKey": "fx880-2024-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2024-08-13T09:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "fx880-2025-02",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2025-02-19T11:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "fx880-2025-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2025-08-26T13:15:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa do serial ilegível/borrada"
+    },
+    "quality": {
+      "front": "POOR",
+      "lateral": "POOR",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "RE_INSPECTION_REQUESTED",
+    "status": "RE_INSPECTION_REQUESTED"
+  },
+  {
+    "inspectionKey": "fx880-2026-01",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-01-14T10:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "mf6713-2024-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2024-03-05T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "mf6713-2024-09",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2024-09-11T08:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "mf6713-2025-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2025-03-26T10:10:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "mf6713-2026-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-03-10T11:45:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2024-04",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2024-04-16T09:15:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2024-10",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2024-10-02T10:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2025-04",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2025-04-23T13:50:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2025-09",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2025-09-20T08:45:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vm215-2024-05",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2024-05-29T09:20:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#eeeeee"
+      ],
+      "bodyStyle": "trator com cabine alta, capô alongado",
+      "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+      "wheelType": "pneus traseiros simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vm215-2024-11",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2024-11-13T10:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#eeeeee"
+      ],
+      "bodyStyle": "trator com cabine alta, capô alongado",
+      "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+      "wheelType": "pneus traseiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vm215-2025-06",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2025-06-04T14:10:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#eeeeee"
+      ],
+      "bodyStyle": "trator com cabine alta, capô alongado",
+      "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+      "wheelType": "pneus traseiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "sh1400-2024-06",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2024-06-25T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "FAILURE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+      "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "sh1400-2025-02",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2025-02-11T11:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "FAILURE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+      "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado — captura instável/falha de processamento",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "status": "PROCESSING_FAILED"
+  },
+  {
+    "inspectionKey": "cs305-2024-07",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2024-07-30T09:30:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#37474f"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cs305-2025-11",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2025-11-21T10:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#37474f"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "status": "PENDING_REVIEW"
+  },
+  {
+    "inspectionKey": "jd6m-2025-06",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-06-18T10:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2026-07",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-07-08T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "jd6m-2026-08",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-08-05T14:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "IMPROVING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#f9a825"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+      "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+      "wheelType": "pneus traseiros duplos e dianteiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2025-05",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-05-27T11:15:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cr10-2026-07",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-07-14T09:45:00-03:00",
+    "checklist": "MULTI_FAIL",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+    "byAngle": {
+      "front": "vazamento ativo e manutenção atrasada não declarados no checklist (divergência não declarada no checklist)",
+      "lateral": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "cr10-2026-08",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-08-12T08:30:00-03:00",
+    "checklist": "MULTI_FAIL",
+    "scenario": [
+      "DECLINING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#c62828"
+      ],
+      "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+      "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+      "wheelType": "esteiras"
+    },
+    "baseCondition": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+    "byAngle": {
+      "front": "falha crítica recorrente com vazamento de óleo (divergência não declarada no checklist)",
+      "lateral": "múltiplos defeitos visíveis: amassados, corrosão e sujeira",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "ps40-2026-07",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-07-22T10:10:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ps40-2026-08",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-08-18T15:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "STABLE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#2e7d32",
+        "#ffb300"
+      ],
+      "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+      "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "ug40-2026-07",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-07-16T13:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "desgaste de bicos não declarado (divergência não declarada no checklist)",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "ug40-2026-08",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-08-20T09:15:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "INCONSISTENT"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+      "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+      "wheelType": "pneus grandes traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "mancha de óleo leve em junta não declarada (divergência não declarada no checklist)",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vw26380-2025-12",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2025-12-10T07:40:00-03:00",
+    "checklist": "LASHING_FAILED",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "amarras de carga soltas ou ausentes na carroceria",
+    "byAngle": {
+      "front": "amarras frouxas (divergência não declarada no checklist)",
+      "lateral": "amarras de carga soltas ou ausentes na carroceria",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vw26380-2026-07",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-07-21T14:30:00-03:00",
+    "checklist": "LASHING_FAILED",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "amarras de carga soltas ou ausentes na carroceria",
+    "byAngle": {
+      "front": "amarras de carga soltas ou ausentes na carroceria",
+      "lateral": "amarras ausentes (divergência não declarada no checklist)",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "REJECTED",
+    "status": "REJECTED"
+  },
+  {
+    "inspectionKey": "vw26380-2026-08",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-08-14T08:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "CHECKLIST_DIVERGENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#eceff1",
+        "#90a4ae"
+      ],
+      "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+      "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+      "wheelType": "3 eixos, pneus duplos traseiros"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "status": "PENDING_REVIEW"
+  },
+  {
+    "inspectionKey": "pa938-2026-07",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2026-07-29T10:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "pa938-2026-08",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2026-08-19T11:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SERIAL_MISMATCH"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#fdd835",
+        "#37474f"
+      ],
+      "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+      "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+      "wheelType": "pneus grandes"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "fx880-2026-07",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-07-10T09:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "fx880-2026-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-08-13T10:50:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "LOW_CONFIDENCE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#43a047",
+        "#fdd835"
+      ],
+      "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+      "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "USABLE",
+      "serial": "POOR"
+    },
+    "reviewerDecision": "RE_INSPECTION_REQUESTED",
+    "status": "RE_INSPECTION_REQUESTED"
+  },
+  {
+    "inspectionKey": "mf6713-2026-07",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-07-06T08:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "mf6713-2026-08",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-08-10T09:00:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_ACTIVE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#b71c1c",
+        "#f5f5f5"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2026-06",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2026-06-19T09:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "tp4-2026-08",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2026-08-17T10:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "SEAL_EXPIRING"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#0277bd",
+        "#eeeeee"
+      ],
+      "bodyStyle": "plantadeira de 4 linhas rebocada",
+      "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vm215-2026-07",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2026-07-23T09:10:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#eeeeee"
+      ],
+      "bodyStyle": "trator com cabine alta, capô alongado",
+      "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+      "wheelType": "pneus traseiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "vm215-2026-08",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2026-08-20T14:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#1565c0",
+        "#eeeeee"
+      ],
+      "bodyStyle": "trator com cabine alta, capô alongado",
+      "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+      "wheelType": "pneus traseiros simples"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "sh1400-2025-08",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2025-08-07T10:20:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "FAILURE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+      "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "sh1400-2026-07",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2026-07-31T09:00:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "FAILURE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+      "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "sh1400-2026-08",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2026-08-21T11:30:00-03:00",
+    "checklist": "MAINTENANCE_FAILED",
+    "scenario": [
+      "FAILURE"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#eeeeee"
+      ],
+      "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+      "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+      "wheelType": "pneus simples"
+    },
+    "baseCondition": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+    "byAngle": {
+      "front": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "lateral": "manutenção atrasada: pintura desgastada, poeira e graxa acumuladas",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cs305-2026-03",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-03-25T09:30:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#37474f"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cs305-2026-07",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-07-09T10:40:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#37474f"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "reviewerDecision": "APPROVED_SEAL",
+    "status": "APPROVED_SEAL"
+  },
+  {
+    "inspectionKey": "cs305-2026-08",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-08-06T09:20:00-03:00",
+    "checklist": "ALL_OK",
+    "scenario": [
+      "MISC"
+    ],
+    "equipmentVisual": {
+      "colorScheme": [
+        "#c62828",
+        "#37474f"
+      ],
+      "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+      "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+      "wheelType": "pneus traseiros duplos"
+    },
+    "baseCondition": "condição normal, equipamento limpo e em bom estado",
+    "byAngle": {
+      "front": "condição normal, equipamento limpo e em bom estado",
+      "lateral": "condição normal, equipamento limpo e em bom estado",
+      "serial": "placa de identificação visível e legível"
+    },
+    "quality": {
+      "front": "GOOD",
+      "lateral": "GOOD",
+      "serial": "GOOD"
+    },
+    "status": "PENDING_REVIEW"
+  }
+]

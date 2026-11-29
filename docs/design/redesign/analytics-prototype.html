@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sompo Field Risk · Analytics (protótipo)</title>
+<link rel="icon" href="assets/sompo-favicon.png" />
+<style>
+@font-face { font-family:"Open Sans"; font-style:normal; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin.woff2") format("woff2"); }
+@font-face { font-family:"Open Sans"; font-style:italic; font-weight:300 800; font-display:swap; src:url("assets/open-sans-latin-italic.woff2") format("woff2"); }
+
+/* ===== TOKENS — idênticos ao src/index.css ===== */
+:root{
+  color-scheme:light;
+  --red:#D4032F; --red-hover:#B00327; --red-site:#DF082A; --red-soft:#FFF1F1; --red-dark:#8B0520; --red-focus:#F97066;
+  --text:#1A1A1A; --text-muted:#666666; --text-soft:#98A2B3; --border:#E0E0E0; --border-strong:#D0D5DD;
+  --surface:#FFFFFF; --surface-subtle:#F7F7F7; --bg:#FCFCFD; --gray-100:#F2F4F7; --gray-200:#EAECF0; --gray-500:#667085;
+  --green:#039855; --green-soft:#ECFDF3; --green-dark:#027A48; --amber:#F79009; --amber-soft:#FFFAEB; --amber-dark:#B54708;
+  --red-state:#F04438; --red-state-soft:#FEF3F2; --red-state-dark:#B42318;
+  --radius-control:10px; --radius-card:15px; --radius-pill:999px;
+  --shadow-card:0 8px 24px rgba(16,24,40,.08); --shadow-pop:0 18px 40px rgba(16,24,40,.14);
+  --font:"Open Sans", system-ui, sans-serif; --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  color-scheme:dark; --bg:#101214; --surface:#1A1A1A; --surface-subtle:#231F20;
+  --border:#4A4A49; --border-strong:#5a5a58; --text:#F7F7F7; --text-muted:#B2B2B2; --text-soft:#8a8a88;
+  --red-soft:#3A1619; --red-dark:#FECDCA; --green-soft:#12321D; --amber-soft:#3A2F10; --red-state-soft:#3A1111;
+  --gray-100:#2A2A2A; --gray-200:#343434; --shadow-card:0 8px 24px rgba(0,0,0,.32); --shadow-pop:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-focus);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== estrutura ===== */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);z-index:40}
+.rail-brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px;border-bottom:1px solid var(--border)}
+.rail-brand img{width:38px;height:38px}
+.rail-brand .wm{display:flex;flex-direction:column;line-height:1.15}
+.rail-brand .wm b{font-size:14.5px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.rail-brand .wm span{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.14em}
+.rail-body{flex:1;overflow-y:auto;padding:14px 12px}
+.nav-label{padding:0 10px;margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft)}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:9.5px 12px;border:0;background:none;border-radius:var(--radius-control);font-size:14px;font-weight:700;color:var(--text-muted);cursor:pointer;text-align:left;transition:all .15s var(--ease);margin-bottom:2px}
+.nav-item svg{width:19px;height:19px;flex:none;opacity:.75}
+.nav-item:hover{background:var(--surface-subtle);color:var(--text)}
+.nav-item.active{color:var(--red);background:var(--red-soft)}
+.nav-item.active svg{opacity:1}
+.nav-item .count{margin-left:auto;font-size:11px;font-weight:800;padding:2px 7px;border-radius:var(--radius-pill);background:var(--gray-100);color:var(--text-muted)}
+.nav-item.active .count{background:var(--red);color:#fff}
+.rail-foot{border-top:1px solid var(--border);padding:12px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:var(--radius-card);cursor:pointer}
+.user-chip:hover{background:var(--surface-subtle)}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red-site),var(--red-dark));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.user-chip .nm{min-width:0;line-height:1.2}
+.user-chip .nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip .nm span{font-size:11px;font-weight:700;color:var(--red-dark);text-transform:uppercase;letter-spacing:.06em}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.ctx-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:13px 28px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.crumb{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text-muted)}
+.crumb b{color:var(--text)}
+.ctx-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer}
+.icon-btn svg{width:17px;height:17px}
+.content{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:24px 28px 120px}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.page-head p{margin:4px 0 0;font-size:13.5px;color:var(--text-muted)}
+.seg{display:inline-flex;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px}
+.seg button{border:0;background:none;font-size:12px;font-weight:800;color:var(--text-muted);padding:6px 13px;border-radius:var(--radius-pill);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-card)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;white-space:nowrap}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--green-soft);color:var(--green-dark)}
+.chip.warn{background:var(--amber-soft);color:var(--amber-dark)}
+.chip.bad{background:var(--red-state-soft);color:var(--red-state-dark)}
+.chip.brand{background:var(--red-soft);color:var(--red-dark)}
+.chip.neutral{background:var(--gray-100);color:var(--gray-500)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px}
+
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+.kpi .k{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kpi .l{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.kpi .s{font-size:12px;font-weight:700;margin-top:6px}
+.s-up{color:var(--green-dark)} .s-down{color:var(--red-state-dark)} .s-flat{color:var(--text-muted)}
+
+.bar{display:flex;height:10px;border-radius:var(--radius-pill);overflow:hidden;background:var(--gray-100)}
+.bar span{display:block;height:100%}
+.b-ok{background:var(--green)} .b-warn{background:var(--amber)} .b-bad{background:var(--red-state)}
+
+.h{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:0 0 12px}
+.h-note{font-size:11.5px;font-weight:600;color:var(--text-soft);margin:6px 0 0}
+
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);cursor:pointer;transition:all .15s var(--ease)}
+.row:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm span{font-size:12px;color:var(--text-muted)}
+.row .days{font-size:11px;font-weight:800;padding:2px 8px;border-radius:var(--radius-pill)}
+.d30{background:var(--amber-soft);color:var(--amber-dark)}
+.d60{background:var(--gray-100);color:var(--gray-500)}
+.row .score{font-size:14px;font-weight:800;white-space:nowrap}
+
+.mini{font-size:12px;font-weight:700;color:var(--text-muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px;border-bottom:1px solid var(--border);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .big{font-weight:800}
+
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+
+/* sparkline */
+.spark{display:flex;align-items:flex-end;gap:3px;height:64px}
+.spark i{flex:1;border-radius:3px 3px 0 0;background:var(--gray-200);min-height:4px;position:relative}
+.spark i.hi{background:var(--red-site)}
+.spark i.ok{background:var(--green)}
+.spark i.mid{background:var(--amber)}
+.spark i b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:var(--text-soft)}
+.legend{display:flex;gap:12px;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:-1px}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--border);margin-left:7px;padding-left:18px}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--gray-200)}
+.tl-item.ok::before{border-color:var(--green)} .tl-item.warn::before{border-color:var(--amber)} .tl-item.bad::before{border-color:var(--red-state)}
+.tl-item .d{font-size:11px;font-weight:700;color:var(--text-soft)}
+.tl-item .t{font-size:13.5px;font-weight:800}
+
+/* seletor de período */
+.period{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);font-size:12.5px;font-weight:700}
+
+.tabbar{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--border);padding-bottom:10px;overflow-x:auto}
+.tabbar button{border:0;background:none;padding:7px 14px;border-radius:var(--radius-control);font-size:13px;font-weight:800;color:var(--text-muted);cursor:pointer;white-space:nowrap}
+.tabbar button.on{background:var(--red-soft);color:var(--red-dark)}
+.view{display:none}
+.view.on{display:block;animation:in .35s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:var(--radius-card);font-size:13.5px;line-height:1.5;margin-bottom:16px}
+.callout.amber{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber-dark)}
+.callout.bad{background:var(--red-state-soft);border:1px solid color-mix(in srgb,var(--red-state) 28%,transparent);color:var(--red-state-dark)}
+.callout.neutral{background:var(--surface-subtle);border:1px solid var(--border);color:var(--text-muted)}
+.callout b{font-weight:800}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .18s var(--ease)}
+.btn-primary{background:var(--red-site);color:#fff}
+.btn-primary:hover{background:var(--red-hover);transform:translateY(-1px)}
+.btn-outline{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.btn-outline:hover{border-color:var(--text);background:var(--surface-subtle)}
+.btn-sm{min-height:30px;padding:0 12px;font-size:12px}
+
+/* mobile */
+.mob-top{display:none}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}
+  .rail,.ctx-bar{display:none}
+  .content{padding:14px 16px 120px}
+  .page-head{flex-direction:column;align-items:flex-start}
+  .mob-top{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:11px;padding:11px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .mob-top img{width:30px;height:30px}
+  .mob-top .mt{flex:1}
+  .mob-top .mt b{display:block;font-size:14px;font-weight:800}
+  .mob-top .mt span{font-size:11px;color:var(--text-muted);font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="rail" aria-label="Navegação principal">
+    <div class="rail-brand">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="wm"><b>Field Risk</b><span>Produtor rural</span></div>
+    </div>
+    <nav class="rail-body">
+      <p class="nav-label">Operação</p>
+      <button class="nav-item active" onclick="go(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg> Visão geral</button>
+      <button class="nav-item" onclick="go(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg> Análises</button>
+      <p class="nav-label" style="margin-top:14px">Frota</p>
+      <button class="nav-item" onclick="go(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 016 0M9 11l2 2 4-4"/></svg> Equipamentos</button>
+      <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Histórico</button>
+    </nav>
+    <div class="rail-foot">
+      <div class="user-chip"><span class="av">JC</span><span class="nm"><b>José Carlos</b><span>Produtor</span></span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="ctx-bar">
+      <div class="crumb"><span>Operação</span> <span>›</span> <b id="crumbTitle">Visão geral</b></div>
+      <div class="ctx-actions">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="mob-top">
+      <img src="assets/sompo-logo.png" alt="Sompo" />
+      <div class="mt"><b id="mobTitle">Visão geral</b><span>Fazenda Santa Clara · online</span></div>
+      <button class="icon-btn" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
+    </div>
+
+    <main class="content">
+
+      <!-- ================= VISÃO GERAL (dashboard produtor) ================= -->
+      <section class="view on" data-v="0">
+        <div class="page-head">
+          <div>
+            <h1>Visão geral da frota</h1>
+            <p>Fazenda Santa Clara · 8 equipamentos · últimos 12 meses</p>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Abrir wizard de nova vistoria')">Nova vistoria</button>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid g4" style="margin-bottom:16px">
+          <div class="card kpi"><div class="k num">8</div><div class="l">Equipamentos</div></div>
+          <div class="card kpi"><div class="k num">5</div><div class="l">Selos ativos</div><div class="s s-up">+1 no mês</div></div>
+          <div class="card kpi"><div class="k num">2</div><div class="l">Em atenção</div><div class="s s-down">piorando ou sem perfil</div></div>
+          <div class="card kpi"><div class="k num" style="color:var(--amber-dark)">68</div><div class="l">Saúde da frota</div><div class="s s-flat">média dos 7 perfis carregados</div></div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:16px">
+          <!-- Distribuição da frota -->
+          <div class="card">
+            <h3 class="h">Saúde da frota por classificação</h3>
+            <div class="bar" aria-hidden="true">
+              <span class="b-ok" style="width:50%"></span><span class="b-warn" style="width:25%"></span><span class="b-bad" style="width:25%"></span>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--green)"></i>Baixo 4</span>
+              <span><i style="background:var(--amber)"></i>Moderado 2</span>
+              <span><i style="background:var(--red-state)"></i>Alto 1</span>
+            </div>
+            <p class="h-note">Dos 7 perfis carregados. Clique em um segmento para filtrar a frota.</p>
+          </div>
+
+          <!-- Atenção -->
+          <div class="card">
+            <h3 class="h">Precisam de atenção</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>Trator JD 6110J</b><span>Tendência piorando</span></span><span class="chip bad">Alto</span><span class="score" style="color:var(--red-state-dark)">75</span></div>
+              <div class="row"><span class="nm"><b>Colheitadeira CX 8080</b><span>Sem perfil, sem vistoria</span></span><span class="chip neutral">Inicial</span></div>
+              <div class="row"><span class="nm"><b>Valtra BH205</b><span>Em revisão</span></span><span class="chip warn">Revisão</span><span class="score">58</span></div>
+            </div>
+          </div>
+
+          <!-- Selos vencendo -->
+          <div class="card">
+            <h3 class="h">Selos vencendo</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>JD 6110J</b><span>Selo expira em</span></span><span class="days d30">45 dias</span><span class="btn btn-outline btn-sm">Re-vistoriar</span></div>
+              <div class="row"><span class="nm"><b>Case IH 5088</b><span>Selo expira em</span></span><span class="days d60">72 dias</span><span class="btn btn-outline btn-sm">Agendar</span></div>
+              <div class="row"><span class="nm"><b>Jacto Uniport</b><span>Sem cobertura</span></span><span class="days d60">Sem selo</span></div>
+            </div>
+            <p class="h-note">Motor de retorno: o selo vence em 12 meses. Re-vistoria mantém o valor de revenda.</p>
+          </div>
+        </div>
+
+        <!-- Ranking de risco -->
+        <div class="card">
+          <h3 class="h">Ranking de risco da frota</h3>
+          <table class="tbl">
+            <thead><tr><th>Equipamento</th><th>Score</th><th>Classificação</th><th>Tendência</th><th>Selo</th></tr></thead>
+            <tbody>
+              <tr><td class="big">Trator JD 6110J</td><td class="num" style="color:var(--red-state-dark)">75</td><td><span class="chip bad">Alto</span></td><td><span class="chip warn">Piorando</span></td><td><span class="chip warn">Vence 45d</span></td></tr>
+              <tr><td class="big">Valtra BH205</td><td class="num" style="color:var(--amber-dark)">58</td><td><span class="chip warn">Moderado</span></td><td><span class="chip neutral">Estável</span></td><td><span class="chip neutral">Em revisão</span></td></tr>
+              <tr><td class="big">Case IH 5088</td><td class="num">42</td><td><span class="chip warn">Moderado</span></td><td><span class="chip ok">Melhorando</span></td><td><span class="chip ok">Ativo</span></td></tr>
+              <tr><td class="big">Jacto Uniport 3030</td><td class="num" style="color:var(--green-dark)">28</td><td><span class="chip ok">Baixo</span></td><td><span class="chip ok">Melhorando</span></td><td><span class="chip neutral">Sem selo</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= ANÁLISES (período) ================= -->
+      <section class="view" data-v="1">
+        <div class="page-head">
+          <div>
+            <h1>Análises</h1>
+            <p>O que a frota conta ao longo do tempo</p>
+          </div>
+          <div class="period">
+            <span>Período</span>
+            <select style="border:0;background:none;font-weight:800;font-family:inherit;font-size:12.5px">
+              <option>Últimos 12 meses</option><option>Últimos 6 meses</option><option>Últimos 3 meses</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid g4" style="margin-bottom:16px">
+          <div class="card kpi"><div class="k num">23</div><div class="l">Vistorias no período</div></div>
+          <div class="card kpi"><div class="k num">64</div><div class="l">Score médio de evento</div><div class="s s-flat">das 23 vistorias</div></div>
+          <div class="card kpi"><div class="k num">3</div><div class="l">Em revisão</div></div>
+          <div class="card kpi"><div class="k num">7</div><div class="l">Com divergência</div><div class="s s-down">checklist × IA</div></div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px">
+          <!-- Evolução do score de evento -->
+          <div class="card">
+            <h3 class="h">Evolução do score de evento</h3>
+            <div class="spark" style="height:110px">
+              <i class="ok"><b>32</b></i><i class="ok"><b>38</b></i><i class="mid"><b>52</b></i><i class="mid"><b>48</b></i><i class="ok"><b>40</b></i><i class="mid"><b>55</b></i><i class="hi"><b>75</b></i><i class="mid"><b>62</b></i><i class="mid"><b>58</b></i>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--green)"></i>Baixo</span>
+              <span><i style="background:var(--amber)"></i>Moderado</span>
+              <span><i style="background:var(--red-state)"></i>Alto</span>
+              <span>Linha tracejada = gate 70</span>
+            </div>
+            <p class="h-note">Cada barra é uma vistoria. Acima de 70 exige revisão humana por contrato.</p>
+          </div>
+
+          <!-- Eixos mais citados -->
+          <div class="card">
+            <h3 class="h">Eixos que mais pesam</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>Condição física</b><span>desgaste · vazamento · corrosão</span></span><span class="chip bad">14 citações</span></div>
+              <div class="row"><span class="nm"><b>Conformidade operacional</b><span>checklist · manutenção · documentação</span></span><span class="chip warn">9 citações</span></div>
+              <div class="row"><span class="nm"><b>Contexto</b><span>modo campo · clima indisponível</span></span><span class="chip neutral">5 citações</span></div>
+            </div>
+          </div>
+
+          <!-- Divergências comuns -->
+          <div class="card">
+            <h3 class="h">O que o operador diz vs o que a IA viu</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>Checklist declara sem vazamento</b><span>foto mostra vazamento ativo</span></span><span class="chip bad">3×</span></div>
+              <div class="row"><span class="nm"><b>Placa do serial ilegível</b><span>impossível confirmar identidade</span></span><span class="chip warn">2×</span></div>
+              <div class="row"><span class="nm"><b>Armazenamento declarado ok</b><span>máquina fora de cobertura</span></span><span class="chip warn">2×</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cobertura por fazenda -->
+        <div class="card">
+          <h3 class="h">Cobertura por fazenda</h3>
+          <table class="tbl">
+            <thead><tr><th>Fazenda</th><th>Equipamentos</th><th>Com perfil</th><th>Sem vistoria</th><th>Situação</th></tr></thead>
+            <tbody>
+              <tr><td class="big">Santa Clara</td><td class="num">8</td><td class="num">7</td><td class="num">1</td><td><span class="chip warn">1 sem perfil</span></td></tr>
+              <tr><td class="big">Sítio Boa Vista</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td><span class="chip bad">Sem dados</span></td></tr>
+            </tbody>
+          </table>
+          <p class="h-note">Onde não temos dados, não dá para decidir. Priorize a vistoria inicial.</p>
+        </div>
+      </section>
+
+      <!-- ================= PERFIL DO EQUIPAMENTO (overtime) ================= -->
+      <section class="view" data-v="2">
+        <div class="page-head">
+          <div>
+            <h1>Trator JD 6110J</h1>
+            <p>John Deere · 2020 · 4.120 h · Série JD-6110J-0447</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="chip bad">Alto risco</span>
+            <span class="chip warn">Selo vence em 45d</span>
+            <button class="btn btn-primary">Nova vistoria</button>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px">
+          <!-- Timeline de score -->
+          <div class="card">
+            <h3 class="h">Timeline de saúde do ativo</h3>
+            <div class="spark" style="height:120px">
+              <i class="ok"><b>34</b></i><i class="ok"><b>38</b></i><i class="mid"><b>52</b></i><i class="mid"><b>48</b></i><i class="mid"><b>55</b></i><i class="hi"><b>75</b></i>
+            </div>
+            <div class="legend"><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span></div>
+            <div class="callout amber" style="margin-top:12px;margin-bottom:0">
+              <b>Mudou desde a última vistoria:</b> o score de evento subiu de 55 para 75. O perfil do ativo (68) ainda não reflete a piora. Investigar.
+            </div>
+          </div>
+
+          <!-- Próxima ação + bloqueadores -->
+          <div class="card">
+            <h3 class="h">Próxima ação recomendada</h3>
+            <div class="callout bad" style="margin-bottom:12px">
+              <b>Revisar sistema hidráulico.</b> Vazamento ativo na foto frontal e fator de conformidade citado nas últimas 2 vistorias. Manutenção preventiva em atraso.
+            </div>
+            <h3 class="h">Bloqueadores do selo</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>Falha crítica recente</b><span>vazamento declarado/visível</span></span><span class="chip bad">Bloqueia</span></div>
+              <div class="row"><span class="nm"><b>Conformidade inconsistente</b><span>checklist × visão divergem</span></span><span class="chip bad">Bloqueia</span></div>
+              <div class="row"><span class="nm"><b>Base mínima</b><span>2 de 2 vistorias na janela</span></span><span class="chip ok">Ok</span></div>
+            </div>
+          </div>
+
+          <!-- Eixos ao longo do tempo -->
+          <div class="card">
+            <h3 class="h">Eixos ao longo do tempo</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>Condição física</b><span>tendência: piorando</span></span><span class="chip bad">Alto</span></div>
+              <div class="row"><span class="nm"><b>Conformidade operacional</b><span>tendência: piorando</span></span><span class="chip warn">Moderado</span></div>
+              <div class="row"><span class="nm"><b>Contexto</b><span>sem dados climáticos</span></span><span class="chip neutral">Atenção</span></div>
+            </div>
+            <h3 class="h" style="margin-top:14px">Histórico de divergências</h3>
+            <div class="list">
+              <div class="row"><span class="nm"><b>vazamento declarado, foto ok</b><span>ago/2026</span></span><span class="chip bad">Divergência</span></div>
+              <div class="row"><span class="nm"><b>serial ilegível</b><span>jul/2026</span></span><span class="chip warn">Qualidade</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+const TITLES = ['Visão geral', 'Análises', 'Equipamentos'];
+function go(n){
+  document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on', i===n));
+  document.querySelectorAll('.nav-item').forEach((b,i)=>b.classList.toggle('active', i===n));
+  const t = TITLES[n] || 'Visão geral';
+  document.getElementById('crumbTitle').textContent = t;
+  document.getElementById('mobTitle').textContent = t;
+  document.querySelector('.content').scrollTop = 0;
+}
+function toggleTheme(){
+  const d=document.documentElement;
+  d.dataset.theme = d.dataset.theme==='dark'?'light':'dark';
+}
+</script>
+</body>
+</html>

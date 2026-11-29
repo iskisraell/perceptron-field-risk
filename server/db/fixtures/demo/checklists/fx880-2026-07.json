@@ -1,0 +1,37 @@
+{
+  "inspectionKey": "fx880-2026-07",
+  "items": [
+    {
+      "itemCode": "MAINTENANCE_UP_TO_DATE",
+      "passed": true
+    },
+    {
+      "itemCode": "TRAINED_OPERATOR",
+      "passed": true
+    },
+    {
+      "itemCode": "PROPER_STORAGE",
+      "passed": true
+    },
+    {
+      "itemCode": "NO_VISIBLE_LEAK",
+      "passed": true
+    },
+    {
+      "itemCode": "PPE_PRESENT",
+      "passed": true
+    },
+    {
+      "itemCode": "CLEAR_AREA",
+      "passed": true
+    },
+    {
+      "itemCode": "SECURE_LASHING",
+      "passed": true
+    },
+    {
+      "itemCode": "DOCS_OK",
+      "passed": true
+    }
+  ]
+}

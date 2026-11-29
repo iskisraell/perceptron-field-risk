@@ -1,0 +1,1696 @@
+[
+  {
+    "inspectionKey": "jd6m-2024-03",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2024-03-15T14:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "dd725d93-fb83-40fe-8915-e566868def62",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/dd725d93-fb83-40fe-8915-e566868def62-front_view.jpeg"
+      },
+      {
+        "evidenceId": "138db798-9271-4faf-b143-4cad086197b8",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/138db798-9271-4faf-b143-4cad086197b8-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "aff5df04-e759-4b3e-931a-d52379cd2e02",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/aff5df04-e759-4b3e-931a-d52379cd2e02-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2024-09",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2024-09-10T09:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "7e9a6f2e-b668-42ec-ab1c-d5ebabcfee8f",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/7e9a6f2e-b668-42ec-ab1c-d5ebabcfee8f-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d6a4a6c9-3d53-4613-a5e5-7702ec9092f1",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d6a4a6c9-3d53-4613-a5e5-7702ec9092f1-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "c874d0e7-fbe0-42d4-a3c0-16225b8a151c",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/c874d0e7-fbe0-42d4-a3c0-16225b8a151c-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2025-03",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-03-20T16:45:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "930fec2b-56f0-4d12-95cd-2ec0cdac655a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/930fec2b-56f0-4d12-95cd-2ec0cdac655a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "06120adf-f3e3-4601-b816-f7d71a347880",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/06120adf-f3e3-4601-b816-f7d71a347880-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "1d51d165-96cb-4d9d-a45e-1aa523ae0baa",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/1d51d165-96cb-4d9d-a45e-1aa523ae0baa-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2025-10",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-10-05T11:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "17e4f5cf-1163-4254-b9c6-54e1563218a9",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/17e4f5cf-1163-4254-b9c6-54e1563218a9-front_view.jpeg"
+      },
+      {
+        "evidenceId": "85079bbb-d58a-4fd8-b306-a7be26620927",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/85079bbb-d58a-4fd8-b306-a7be26620927-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "fa7dd8b9-ab26-481d-8ddc-932891454476",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/fa7dd8b9-ab26-481d-8ddc-932891454476-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2026-02",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-02-18T15:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "f56b0074-1a9d-4573-b172-a8bcc8af6870",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/f56b0074-1a9d-4573-b172-a8bcc8af6870-front_view.jpeg"
+      },
+      {
+        "evidenceId": "b1b7567a-fb99-4064-a787-cddbbf7258a3",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/b1b7567a-fb99-4064-a787-cddbbf7258a3-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "1c9522ec-3b90-4d99-b526-31dbaaf2dbe8",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/1c9522ec-3b90-4d99-b526-31dbaaf2dbe8-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2024-02",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2024-02-08T10:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "4d2acac4-2c25-4a9a-bbef-b7389bece5c8",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/4d2acac4-2c25-4a9a-bbef-b7389bece5c8-front_view.jpeg"
+      },
+      {
+        "evidenceId": "56b6024c-d125-4438-b45c-48431ef89c4d",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/56b6024c-d125-4438-b45c-48431ef89c4d-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "5c51bb75-fa6a-4172-8d3f-441282593c79",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/5c51bb75-fa6a-4172-8d3f-441282593c79-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2024-08",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2024-08-14T09:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "7564569f-716e-444e-be2b-e2f5e72bc93b",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/7564569f-716e-444e-be2b-e2f5e72bc93b-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d6373b50-552f-4f0d-882d-6f046c39e7f1",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d6373b50-552f-4f0d-882d-6f046c39e7f1-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "b7244566-ca49-41ec-acf6-da6b4430fffb",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/b7244566-ca49-41ec-acf6-da6b4430fffb-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2025-01",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-01-22T13:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a1c57c26-ba68-4b3f-9e23-6af63fd08966",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a1c57c26-ba68-4b3f-9e23-6af63fd08966-front_view.jpeg"
+      },
+      {
+        "evidenceId": "a265750a-e91a-416c-a048-4b58f94c0c85",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/a265750a-e91a-416c-a048-4b58f94c0c85-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "1f8ddca1-3926-4cd5-a3c0-a2e54b82513f",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/1f8ddca1-3926-4cd5-a3c0-a2e54b82513f-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2025-09",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-09-03T08:50:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "80656de5-f636-408d-85cf-057d76f54445",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/80656de5-f636-408d-85cf-057d76f54445-front_view.jpeg"
+      },
+      {
+        "evidenceId": "fe66dd21-a5a8-48a6-bb93-775e6f1e3011",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/fe66dd21-a5a8-48a6-bb93-775e6f1e3011-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "32c73823-b174-4c50-b25e-fd9dab749262",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/32c73823-b174-4c50-b25e-fd9dab749262-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2026-01",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-01-19T14:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "4b003c1c-911c-46f7-af4f-437fff08eb7f",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/4b003c1c-911c-46f7-af4f-437fff08eb7f-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d70b2fb5-58c9-41af-af13-e0e79d271b10",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d70b2fb5-58c9-41af-af13-e0e79d271b10-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "f1b70123-3b77-4f77-8aac-ace2ea2bbb12",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/f1b70123-3b77-4f77-8aac-ace2ea2bbb12-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2024-04",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2024-04-02T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a02b13f3-ff63-4b05-9c7a-fda4df44399d",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a02b13f3-ff63-4b05-9c7a-fda4df44399d-front_view.jpeg"
+      },
+      {
+        "evidenceId": "a8dc30ab-0957-46b3-a289-8230dde67b5b",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/a8dc30ab-0957-46b3-a289-8230dde67b5b-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "a634e290-68e5-4444-a9ab-a8e8e6a23bca",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/a634e290-68e5-4444-a9ab-a8e8e6a23bca-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2024-10",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2024-10-18T10:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "f0f7aad0-147a-45b7-b824-73be6e3b776d",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/f0f7aad0-147a-45b7-b824-73be6e3b776d-front_view.jpeg"
+      },
+      {
+        "evidenceId": "e606f5a0-e497-4468-8da6-498c3847381f",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/e606f5a0-e497-4468-8da6-498c3847381f-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "f7422704-a75b-4cfe-8940-91e245733236",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/f7422704-a75b-4cfe-8940-91e245733236-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2025-04",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2025-04-09T11:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "8d92718d-7f32-469f-85ac-b6045d9716c7",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/8d92718d-7f32-469f-85ac-b6045d9716c7-front_view.jpeg"
+      },
+      {
+        "evidenceId": "b96a8b09-8a2a-49a3-9c23-188855514cf9",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/b96a8b09-8a2a-49a3-9c23-188855514cf9-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "392eb42f-0bc3-436f-a71f-f20a75f48d16",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/392eb42f-0bc3-436f-a71f-f20a75f48d16-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2025-10",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2025-10-21T08:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "3ca5e142-9940-4b00-ab14-fea33b659f9a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/3ca5e142-9940-4b00-ab14-fea33b659f9a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "1802100b-c02d-4589-bea2-555f3c534a38",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/1802100b-c02d-4589-bea2-555f3c534a38-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "6eaec4b8-2173-4579-97fa-a3a0d09aa81b",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/6eaec4b8-2173-4579-97fa-a3a0d09aa81b-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2026-03",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-03-02T15:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "cf2a008e-da35-4dd9-9e6f-c470f30a54a0",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/cf2a008e-da35-4dd9-9e6f-c470f30a54a0-front_view.jpeg"
+      },
+      {
+        "evidenceId": "be73b3f9-be77-47c8-966b-9468b1892cb2",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/be73b3f9-be77-47c8-966b-9468b1892cb2-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "70218932-187a-47e5-bc75-ad167ee9920a",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/70218932-187a-47e5-bc75-ad167ee9920a-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2026-06",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-06-10T08:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "1ae3af77-1855-4b4b-b7d3-e223516c293a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/1ae3af77-1855-4b4b-b7d3-e223516c293a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d9ddc90f-54e9-4b57-819f-a81cd94b7e0b",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d9ddc90f-54e9-4b57-819f-a81cd94b7e0b-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "ce26ccf7-962f-4a2e-b1b8-514440645eaf",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/ce26ccf7-962f-4a2e-b1b8-514440645eaf-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2024-05",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2024-05-07T10:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "e0372487-4b0b-49de-9f85-11ace8e6e94a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/e0372487-4b0b-49de-9f85-11ace8e6e94a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "abb364e5-496d-492e-b198-f04f175dcd82",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/abb364e5-496d-492e-b198-f04f175dcd82-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "b263006f-56ed-4dfc-923b-1f5c19d24b48",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/b263006f-56ed-4dfc-923b-1f5c19d24b48-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2024-11",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2024-11-12T09:45:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "31b1f299-b4b9-41cb-b81e-3e795b482a26",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/31b1f299-b4b9-41cb-b81e-3e795b482a26-front_view.jpeg"
+      },
+      {
+        "evidenceId": "974bf0f9-b575-4b52-bbc1-adb8c56dc731",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/974bf0f9-b575-4b52-bbc1-adb8c56dc731-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "0eeb692a-9cf2-4293-b27e-e989b3663642",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/0eeb692a-9cf2-4293-b27e-e989b3663642-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2025-05",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2025-05-28T13:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "78c3c0b0-38cc-4417-a989-972a0be3c185",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/78c3c0b0-38cc-4417-a989-972a0be3c185-front_view.jpeg"
+      },
+      {
+        "evidenceId": "63b78ed3-cd38-45b0-9d47-73e371f695c3",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/63b78ed3-cd38-45b0-9d47-73e371f695c3-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "be02d752-9a93-4da9-b256-63a4f8d5a71b",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/be02d752-9a93-4da9-b256-63a4f8d5a71b-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2025-11",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2025-11-06T08:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "2e919eb7-1a08-4e7b-bc11-72ba0a95a639",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/2e919eb7-1a08-4e7b-bc11-72ba0a95a639-front_view.jpeg"
+      },
+      {
+        "evidenceId": "aec92685-cdea-4efe-bfb6-7a00f7483760",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/aec92685-cdea-4efe-bfb6-7a00f7483760-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "ecdde80e-900d-4e25-833e-de68fce3267e",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/ecdde80e-900d-4e25-833e-de68fce3267e-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2026-02",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-02-25T10:50:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "d2effb8b-9b50-4f4d-b85b-5d51087604f5",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/d2effb8b-9b50-4f4d-b85b-5d51087604f5-front_view.jpeg"
+      },
+      {
+        "evidenceId": "fbcbc190-b4b8-4907-b33e-58a414e8d340",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/fbcbc190-b4b8-4907-b33e-58a414e8d340-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "2402406e-f7b2-4f5c-bcc8-4684fc794e58",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/2402406e-f7b2-4f5c-bcc8-4684fc794e58-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2024-06",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2024-06-11T07:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "0e1cd2b3-e202-4019-8d35-5e8afc61eca5",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/0e1cd2b3-e202-4019-8d35-5e8afc61eca5-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d4ca0869-5ae3-4bd8-aa1c-7380ba6adca0",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d4ca0869-5ae3-4bd8-aa1c-7380ba6adca0-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "dc8590da-cfa3-4513-9523-c1d7b3d9bb4e",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/dc8590da-cfa3-4513-9523-c1d7b3d9bb4e-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2024-12",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2024-12-03T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a31235f8-59cb-4421-ac5a-938441a706cd",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a31235f8-59cb-4421-ac5a-938441a706cd-front_view.jpeg"
+      },
+      {
+        "evidenceId": "967759da-c736-493a-8dc5-8c08e95b4774",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/967759da-c736-493a-8dc5-8c08e95b4774-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "509ab591-4870-4abb-a948-0843427f93f5",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/509ab591-4870-4abb-a948-0843427f93f5-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2025-07",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2025-07-15T14:05:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "f0b52df4-e407-4729-b6db-346fce492a6c",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/f0b52df4-e407-4729-b6db-346fce492a6c-front_view.jpeg"
+      },
+      {
+        "evidenceId": "7d11c6d6-e1a0-4e2b-bf3e-91f49ebe6471",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/7d11c6d6-e1a0-4e2b-bf3e-91f49ebe6471-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "39676907-7bbd-460f-a18b-f5009b2c7827",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/39676907-7bbd-460f-a18b-f5009b2c7827-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2026-01",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-01-27T11:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "62501c68-bef5-4fe6-93ad-d04d8ca32e69",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/62501c68-bef5-4fe6-93ad-d04d8ca32e69-front_view.jpeg"
+      },
+      {
+        "evidenceId": "554db17f-39a5-4e1d-8fc8-80b81051da9c",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/554db17f-39a5-4e1d-8fc8-80b81051da9c-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "defe5110-9010-493c-9434-9ecabcbbace6",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/defe5110-9010-493c-9434-9ecabcbbace6-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2024-07",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2024-07-09T08:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "603c790f-2d45-4b56-9e9d-62d78dad0268",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/603c790f-2d45-4b56-9e9d-62d78dad0268-front_view.jpeg"
+      },
+      {
+        "evidenceId": "f7f054a5-14e8-4e5b-8a2c-1747590fffee",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/f7f054a5-14e8-4e5b-8a2c-1747590fffee-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "dbecd280-2be5-4685-b20f-e5766b957605",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/dbecd280-2be5-4685-b20f-e5766b957605-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2024-11",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2024-11-20T10:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "23352c87-64d4-4a2f-b44c-7d16232bf406",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/23352c87-64d4-4a2f-b44c-7d16232bf406-front_view.jpeg"
+      },
+      {
+        "evidenceId": "7cd7c5bc-60fd-4e1b-b0ec-8884628a40c6",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/7cd7c5bc-60fd-4e1b-b0ec-8884628a40c6-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "6d0e36a1-5f16-48ec-9b34-ee91ffdf175e",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/6d0e36a1-5f16-48ec-9b34-ee91ffdf175e-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2025-04",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2025-04-08T09:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "559b72bb-a55c-4c78-b8f2-1025fd41a941",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/559b72bb-a55c-4c78-b8f2-1025fd41a941-front_view.jpeg"
+      },
+      {
+        "evidenceId": "a0248615-2b9d-4ff7-9a7b-0841573f6a8c",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/a0248615-2b9d-4ff7-9a7b-0841573f6a8c-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "b2dd0040-b575-4f41-9bf6-59736d664b06",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/b2dd0040-b575-4f41-9bf6-59736d664b06-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2025-11",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2025-11-17T15:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "02551f68-2dfd-4383-9782-bf44d15a924c",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/02551f68-2dfd-4383-9782-bf44d15a924c-front_view.jpeg"
+      },
+      {
+        "evidenceId": "f7e0ee8b-ad6e-4ac3-b61d-34932e18eae4",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/f7e0ee8b-ad6e-4ac3-b61d-34932e18eae4-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "dfead33a-2b9c-4469-96ba-e7c0e48a3e5d",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/dfead33a-2b9c-4469-96ba-e7c0e48a3e5d-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2024-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2024-08-13T09:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "e23613d3-2992-4197-b477-d992aa4b0758",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/e23613d3-2992-4197-b477-d992aa4b0758-front_view.jpeg"
+      },
+      {
+        "evidenceId": "4b84ab14-ccfa-4724-8933-8b37ea57cf34",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/4b84ab14-ccfa-4724-8933-8b37ea57cf34-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "cfee6c0b-34a8-45d9-afba-7ef80e836594",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/cfee6c0b-34a8-45d9-afba-7ef80e836594-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2025-02",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2025-02-19T11:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "9aba7d49-e0f7-488a-9ae1-1e65874ebfd4",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/9aba7d49-e0f7-488a-9ae1-1e65874ebfd4-front_view.jpeg"
+      },
+      {
+        "evidenceId": "13e2b143-46c2-4a95-a2ba-1fe476fcd120",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/13e2b143-46c2-4a95-a2ba-1fe476fcd120-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "a6f45414-9d10-411e-95d1-c8900df531b3",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/a6f45414-9d10-411e-95d1-c8900df531b3-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2025-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2025-08-26T13:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "fe2b709f-2de9-4450-80e7-61db719d9277",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/fe2b709f-2de9-4450-80e7-61db719d9277-front_view.jpeg"
+      },
+      {
+        "evidenceId": "3bf5c10f-b575-4682-9475-8e0062af7d88",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/3bf5c10f-b575-4682-9475-8e0062af7d88-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "55bf384f-b662-423e-a046-8e0e032510fb",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/55bf384f-b662-423e-a046-8e0e032510fb-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2026-01",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-01-14T10:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "1dff6ee9-9fb0-4640-af55-967b6867531a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/1dff6ee9-9fb0-4640-af55-967b6867531a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "3b1c2d20-983f-4c5e-8c2b-135d61ed0c9a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/3b1c2d20-983f-4c5e-8c2b-135d61ed0c9a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "d10c70ec-45a4-4ad0-a14e-63e6d4dbfd5b",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/d10c70ec-45a4-4ad0-a14e-63e6d4dbfd5b-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2024-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2024-03-05T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "d7b7448d-b00a-4b55-b3cf-10c070039e56",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/d7b7448d-b00a-4b55-b3cf-10c070039e56-front_view.jpeg"
+      },
+      {
+        "evidenceId": "2253b8a1-32ac-493f-a39f-fcdff9a07bd8",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/2253b8a1-32ac-493f-a39f-fcdff9a07bd8-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "c8f3521f-2e11-4c50-9b9f-961b7b9e445c",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/c8f3521f-2e11-4c50-9b9f-961b7b9e445c-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2024-09",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2024-09-11T08:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "e1e74c29-23ca-4c77-a485-13a1bb189277",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/e1e74c29-23ca-4c77-a485-13a1bb189277-front_view.jpeg"
+      },
+      {
+        "evidenceId": "b82b336d-40cb-4551-9569-36259bf1e82a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/b82b336d-40cb-4551-9569-36259bf1e82a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "56145a2c-cd1c-49d6-801a-c587a9e258db",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/56145a2c-cd1c-49d6-801a-c587a9e258db-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2025-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2025-03-26T10:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "1a68fba8-7531-4624-86db-ecbdbf9dae23",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/1a68fba8-7531-4624-86db-ecbdbf9dae23-front_view.jpeg"
+      },
+      {
+        "evidenceId": "2a987977-bb95-43d7-82c1-f2ace4addc27",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/2a987977-bb95-43d7-82c1-f2ace4addc27-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "42d2a6ab-8053-4339-b30c-f1cbfbdae064",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/42d2a6ab-8053-4339-b30c-f1cbfbdae064-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2026-03",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-03-10T11:45:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "6e5ce734-417f-41d4-8bed-514c7d25245a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/6e5ce734-417f-41d4-8bed-514c7d25245a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "a9336956-d34f-4d79-b6ec-06b1554db236",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/a9336956-d34f-4d79-b6ec-06b1554db236-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "b5ffcc51-dbca-4d54-9e87-ddd208c02b65",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/b5ffcc51-dbca-4d54-9e87-ddd208c02b65-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2024-04",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2024-04-16T09:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "38786b63-0d13-4f4e-bdf7-eae7a6af321a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/38786b63-0d13-4f4e-bdf7-eae7a6af321a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "af364db5-b49e-46b8-80dd-769b2629a21b",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/af364db5-b49e-46b8-80dd-769b2629a21b-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "fae80a4a-f246-44d9-9659-175f2f90cd70",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/fae80a4a-f246-44d9-9659-175f2f90cd70-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2024-10",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2024-10-02T10:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "de34c954-01c8-4f37-a814-203db59072b0",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/de34c954-01c8-4f37-a814-203db59072b0-front_view.jpeg"
+      },
+      {
+        "evidenceId": "aa615dad-a44a-4a5c-8d2a-67ad1b90f721",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/aa615dad-a44a-4a5c-8d2a-67ad1b90f721-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "f1a0f910-4f38-4b5f-884e-668a4c9808a1",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/f1a0f910-4f38-4b5f-884e-668a4c9808a1-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2025-04",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2025-04-23T13:50:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "c46bf8d0-7b8a-42cc-9297-ec51f40ad813",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/c46bf8d0-7b8a-42cc-9297-ec51f40ad813-front_view.jpeg"
+      },
+      {
+        "evidenceId": "2bfabf55-b999-4a07-b6b9-0cef9c25406c",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/2bfabf55-b999-4a07-b6b9-0cef9c25406c-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "f6c87d58-7994-41ee-904b-89fb6eea5202",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/f6c87d58-7994-41ee-904b-89fb6eea5202-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2025-09",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2025-09-20T08:45:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "c520b1cc-c399-4e49-a76e-37ff81b2cf0a",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/c520b1cc-c399-4e49-a76e-37ff81b2cf0a-front_view.jpeg"
+      },
+      {
+        "evidenceId": "6ceb29ae-09c6-47b9-9ef5-00fdca5c9700",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/6ceb29ae-09c6-47b9-9ef5-00fdca5c9700-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "c4178a70-ddf5-4c95-be45-f1870a9f6c08",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/c4178a70-ddf5-4c95-be45-f1870a9f6c08-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vm215-2024-05",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2024-05-29T09:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "332a184e-f26d-4574-bacd-d08b1d48257c",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/332a184e-f26d-4574-bacd-d08b1d48257c-front_view.jpeg"
+      },
+      {
+        "evidenceId": "416b1bd5-d4fe-4d41-889f-aca838221a84",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/416b1bd5-d4fe-4d41-889f-aca838221a84-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "da265aeb-7482-498e-b070-56532f07c2e2",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/da265aeb-7482-498e-b070-56532f07c2e2-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vm215-2024-11",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2024-11-13T10:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "4d4c8b21-046c-4ad3-bf15-bb1a4baf5296",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/4d4c8b21-046c-4ad3-bf15-bb1a4baf5296-front_view.jpeg"
+      },
+      {
+        "evidenceId": "b1755e2f-5c65-4a4d-a66c-93061503821e",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/b1755e2f-5c65-4a4d-a66c-93061503821e-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "8f688975-165a-4be9-ac28-45740440ad24",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/8f688975-165a-4be9-ac28-45740440ad24-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vm215-2025-06",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2025-06-04T14:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "00fea4f0-1093-488e-9502-dc3be936c20b",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/00fea4f0-1093-488e-9502-dc3be936c20b-front_view.jpeg"
+      },
+      {
+        "evidenceId": "4e09581f-0a40-449e-85db-ff10ae1a3c3d",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/4e09581f-0a40-449e-85db-ff10ae1a3c3d-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "8d778ac7-cbd9-4f03-a625-aa7cd37e5af8",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/8d778ac7-cbd9-4f03-a625-aa7cd37e5af8-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "sh1400-2024-06",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2024-06-25T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "38686b4f-4ff2-42c1-b828-3fb5598cd62e",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/38686b4f-4ff2-42c1-b828-3fb5598cd62e-front_view.jpeg"
+      },
+      {
+        "evidenceId": "c94564b2-6f01-426d-872d-6fbd89646977",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/c94564b2-6f01-426d-872d-6fbd89646977-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "9fe788fc-966b-4fb2-b5ae-f63926816057",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/9fe788fc-966b-4fb2-b5ae-f63926816057-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "sh1400-2025-02",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2025-02-11T11:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "f18238e0-b9c1-49aa-8cd7-77898370f77d",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/f18238e0-b9c1-49aa-8cd7-77898370f77d-front_view.jpeg"
+      },
+      {
+        "evidenceId": "86c5dc4f-2d55-4486-a105-9af5bbba7a12",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/86c5dc4f-2d55-4486-a105-9af5bbba7a12-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "7b12128d-f2ee-4db1-b69d-069cefa0a870",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/7b12128d-f2ee-4db1-b69d-069cefa0a870-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cs305-2024-07",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2024-07-30T09:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "d2f1b341-ed20-4841-9b63-bc9827960569",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/d2f1b341-ed20-4841-9b63-bc9827960569-front_view.jpeg"
+      },
+      {
+        "evidenceId": "94dd7dfe-2c6b-4e42-b223-c7fc9db70eb5",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/94dd7dfe-2c6b-4e42-b223-c7fc9db70eb5-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "7e2e41da-8770-4dcf-be2a-3e4d1f86d3aa",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/7e2e41da-8770-4dcf-be2a-3e4d1f86d3aa-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cs305-2025-11",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2025-11-21T10:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a91e00fe-ffa2-4e02-849b-abee4e1174b3",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a91e00fe-ffa2-4e02-849b-abee4e1174b3-front_view.jpeg"
+      },
+      {
+        "evidenceId": "4fa6f2c9-5015-458e-adfb-233c957a2656",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/4fa6f2c9-5015-458e-adfb-233c957a2656-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "01aed28e-a85e-49b3-addd-b1504cf707c2",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/01aed28e-a85e-49b3-addd-b1504cf707c2-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2025-06",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2025-06-18T10:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "97d836c6-bff6-4ced-9d77-7265373411f6",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/97d836c6-bff6-4ced-9d77-7265373411f6-front_view.jpeg"
+      },
+      {
+        "evidenceId": "20a8312e-2137-4b0e-88be-87a740120a2b",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/20a8312e-2137-4b0e-88be-87a740120a2b-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "9b72b16d-45dd-416c-8b56-20e52bee564f",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/9b72b16d-45dd-416c-8b56-20e52bee564f-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2026-07",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-07-08T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "d1e052a0-61c0-4389-8df4-0c4f29acdb1f",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/d1e052a0-61c0-4389-8df4-0c4f29acdb1f-front_view.jpeg"
+      },
+      {
+        "evidenceId": "0f4a7038-53ef-4700-99b0-416ec4376bf0",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/0f4a7038-53ef-4700-99b0-416ec4376bf0-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "753c2eb0-84f0-420a-82fc-4f080448934f",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/753c2eb0-84f0-420a-82fc-4f080448934f-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "jd6m-2026-08",
+    "equipmentKey": "eq-trator-jd-6m",
+    "occurredAt": "2026-08-05T14:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "d57f4dd1-dfab-473a-856f-2664f91cc46e",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/d57f4dd1-dfab-473a-856f-2664f91cc46e-front_view.jpeg"
+      },
+      {
+        "evidenceId": "90a4de2c-fac6-440e-bcfe-f32b4a7b7778",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/90a4de2c-fac6-440e-bcfe-f32b4a7b7778-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "8a2df49c-1639-4bd7-8efd-0efda36514b7",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/8a2df49c-1639-4bd7-8efd-0efda36514b7-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2025-05",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2025-05-27T11:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "cb124dd9-8d97-4ac1-9c7d-a25ecdead916",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/cb124dd9-8d97-4ac1-9c7d-a25ecdead916-front_view.jpeg"
+      },
+      {
+        "evidenceId": "12dcde12-62dd-419a-a555-4dc875439232",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/12dcde12-62dd-419a-a555-4dc875439232-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "ff639fee-b831-40d7-8988-8e8bad8bd5ff",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/ff639fee-b831-40d7-8988-8e8bad8bd5ff-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2026-07",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-07-14T09:45:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "03d731cb-fb8b-4f03-84e5-54af8b0c9787",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/03d731cb-fb8b-4f03-84e5-54af8b0c9787-front_view.jpeg"
+      },
+      {
+        "evidenceId": "bd34a530-f703-4598-87d4-75e5b68d4e3a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/bd34a530-f703-4598-87d4-75e5b68d4e3a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "c8c964f3-9dec-41f9-a21a-395d175ba9a6",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/c8c964f3-9dec-41f9-a21a-395d175ba9a6-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cr10-2026-08",
+    "equipmentKey": "eq-colheitadeira-cr10",
+    "occurredAt": "2026-08-12T08:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "644bb055-8c03-4a08-881f-86c8397b6ad1",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/644bb055-8c03-4a08-881f-86c8397b6ad1-front_view.jpeg"
+      },
+      {
+        "evidenceId": "a1cbedf3-fa5c-4eb0-934a-4857d98b9f57",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/a1cbedf3-fa5c-4eb0-934a-4857d98b9f57-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "843bd0eb-4bdc-4156-aa5b-db4a634f7e5f",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/843bd0eb-4bdc-4156-aa5b-db4a634f7e5f-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2026-07",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-07-22T10:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "b2460c53-d113-4f56-bf2e-a37a7a48ba60",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/b2460c53-d113-4f56-bf2e-a37a7a48ba60-front_view.jpeg"
+      },
+      {
+        "evidenceId": "80b8d945-74d5-445d-8f94-342492acddae",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/80b8d945-74d5-445d-8f94-342492acddae-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "febf7796-8bc9-45ec-9836-cf66d0d9abb9",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/febf7796-8bc9-45ec-9836-cf66d0d9abb9-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ps40-2026-08",
+    "equipmentKey": "eq-plantadeira-ps40",
+    "occurredAt": "2026-08-18T15:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "0ce6a5f6-03e8-4b59-a6c7-381cf8620259",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/0ce6a5f6-03e8-4b59-a6c7-381cf8620259-front_view.jpeg"
+      },
+      {
+        "evidenceId": "5ebe18da-1f60-476f-899d-37706cc330a8",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/5ebe18da-1f60-476f-899d-37706cc330a8-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "1a17a075-8e07-4874-b4ac-5e422fc99f61",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/1a17a075-8e07-4874-b4ac-5e422fc99f61-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2026-07",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-07-16T13:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "9eb69055-bb3a-4059-b3ab-b783f2e80ea3",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/9eb69055-bb3a-4059-b3ab-b783f2e80ea3-front_view.jpeg"
+      },
+      {
+        "evidenceId": "5d129d57-b588-4d32-98c5-f03dcf28b66f",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/5d129d57-b588-4d32-98c5-f03dcf28b66f-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "1746ee0b-3309-4534-88cd-26b3166eace0",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/1746ee0b-3309-4534-88cd-26b3166eace0-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "ug40-2026-08",
+    "equipmentKey": "eq-pulverizador-ug40",
+    "occurredAt": "2026-08-20T09:15:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a3bf5a8b-945b-4ccf-8950-7be29e5d2ab9",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a3bf5a8b-945b-4ccf-8950-7be29e5d2ab9-front_view.jpeg"
+      },
+      {
+        "evidenceId": "1e08760a-a900-4b42-9fc4-6b236aeb9540",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/1e08760a-a900-4b42-9fc4-6b236aeb9540-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "282fe504-0607-4450-9288-ccfcd7d0a7a8",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/282fe504-0607-4450-9288-ccfcd7d0a7a8-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2025-12",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2025-12-10T07:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a10082ee-76a7-4588-a21b-439957602be2",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a10082ee-76a7-4588-a21b-439957602be2-front_view.jpeg"
+      },
+      {
+        "evidenceId": "f9a5cbbc-b879-4d37-95c7-8214ba818ae6",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/f9a5cbbc-b879-4d37-95c7-8214ba818ae6-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "57da5d8d-0a00-43c9-8413-397938a40ca5",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/57da5d8d-0a00-43c9-8413-397938a40ca5-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2026-07",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-07-21T14:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "e0af2b7e-ec51-4eeb-be84-53feee0a6e1c",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/e0af2b7e-ec51-4eeb-be84-53feee0a6e1c-front_view.jpeg"
+      },
+      {
+        "evidenceId": "995461d1-2e03-4195-bdec-1414b241132d",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/995461d1-2e03-4195-bdec-1414b241132d-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "5cc492f5-711c-4dbc-875a-d5fe4a0ba867",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/5cc492f5-711c-4dbc-875a-d5fe4a0ba867-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vw26380-2026-08",
+    "equipmentKey": "eq-caminhao-vw-26380",
+    "occurredAt": "2026-08-14T08:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "1e3b26a7-7515-42df-9d8f-c16c231f11d0",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/1e3b26a7-7515-42df-9d8f-c16c231f11d0-front_view.jpeg"
+      },
+      {
+        "evidenceId": "9460e294-5621-47dc-b49e-4f610386f764",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/9460e294-5621-47dc-b49e-4f610386f764-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "60190658-6a27-4112-87f8-6567faf5ad71",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/60190658-6a27-4112-87f8-6567faf5ad71-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2026-07",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2026-07-29T10:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "dfecee7a-7c77-4a9c-b214-eba9afc3d68e",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/dfecee7a-7c77-4a9c-b214-eba9afc3d68e-front_view.jpeg"
+      },
+      {
+        "evidenceId": "15b2bc9c-cadd-4142-8348-b5182353294a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/15b2bc9c-cadd-4142-8348-b5182353294a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "568dd326-bd1c-4b98-90b8-15188509088f",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/568dd326-bd1c-4b98-90b8-15188509088f-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "pa938-2026-08",
+    "equipmentKey": "eq-pa-carregadeira-938",
+    "occurredAt": "2026-08-19T11:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "7f3f8916-3e06-40ef-9157-09ac64cfae74",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/7f3f8916-3e06-40ef-9157-09ac64cfae74-front_view.jpeg"
+      },
+      {
+        "evidenceId": "c31b8d07-2922-460e-8f5c-1e1d56e4e9f7",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/c31b8d07-2922-460e-8f5c-1e1d56e4e9f7-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "529d75fd-a1c7-4a43-9a94-6d1878247577",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/529d75fd-a1c7-4a43-9a94-6d1878247577-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2026-07",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-07-10T09:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "00971a62-ccd5-4e5c-be30-b28bf3156ca1",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/00971a62-ccd5-4e5c-be30-b28bf3156ca1-front_view.jpeg"
+      },
+      {
+        "evidenceId": "4037fe79-05dc-40ad-adf1-7b47d0ce0f15",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/4037fe79-05dc-40ad-adf1-7b47d0ce0f15-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "31a77e58-5151-49f9-aa1b-f3219ee8aca7",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/31a77e58-5151-49f9-aa1b-f3219ee8aca7-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "fx880-2026-08",
+    "equipmentKey": "eq-ensiladeira-fx880",
+    "occurredAt": "2026-08-13T10:50:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a1ac39ef-c219-4d70-8473-8cf966f80db8",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a1ac39ef-c219-4d70-8473-8cf966f80db8-front_view.jpeg"
+      },
+      {
+        "evidenceId": "de1a247e-9c7b-4fb1-9caa-979e57336a0e",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/de1a247e-9c7b-4fb1-9caa-979e57336a0e-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "d1ea4b2a-fab8-4640-b40a-7ebbe31fed3d",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/d1ea4b2a-fab8-4640-b40a-7ebbe31fed3d-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2026-07",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-07-06T08:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "11ef18a9-ff69-47e7-9b3e-49adb3c68b8f",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/11ef18a9-ff69-47e7-9b3e-49adb3c68b8f-front_view.jpeg"
+      },
+      {
+        "evidenceId": "e8469463-1096-4bbf-862f-d825b690c362",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/e8469463-1096-4bbf-862f-d825b690c362-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "809b4583-1b0c-4984-96fa-a75bc74e63e7",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/809b4583-1b0c-4984-96fa-a75bc74e63e7-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "mf6713-2026-08",
+    "equipmentKey": "eq-trator-mf-6713",
+    "occurredAt": "2026-08-10T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "c9d21bf5-cefd-445e-8387-a6cc19c4fb66",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/c9d21bf5-cefd-445e-8387-a6cc19c4fb66-front_view.jpeg"
+      },
+      {
+        "evidenceId": "acd97097-500c-4265-a239-8157c48cdf42",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/acd97097-500c-4265-a239-8157c48cdf42-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "cef84061-0c80-45b0-be50-b935e512c8e1",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/cef84061-0c80-45b0-be50-b935e512c8e1-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2026-06",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2026-06-19T09:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "9b64759b-33cc-4fcd-81ff-b30ddbb9d62d",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/9b64759b-33cc-4fcd-81ff-b30ddbb9d62d-front_view.jpeg"
+      },
+      {
+        "evidenceId": "42e5a489-f2b0-4681-afd0-0a12bfe516ee",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/42e5a489-f2b0-4681-afd0-0a12bfe516ee-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "86dfa877-b8d2-419e-8ab2-1e57fcaf9d37",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/86dfa877-b8d2-419e-8ab2-1e57fcaf9d37-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "tp4-2026-08",
+    "equipmentKey": "eq-plantadeira-tp4",
+    "occurredAt": "2026-08-17T10:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "183a9ed2-6d1e-4bd1-8f24-77fbeeaa1ddd",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/183a9ed2-6d1e-4bd1-8f24-77fbeeaa1ddd-front_view.jpeg"
+      },
+      {
+        "evidenceId": "6f0a311f-e0d3-4c0c-919a-60b83b3138a5",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/6f0a311f-e0d3-4c0c-919a-60b83b3138a5-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "2cdbde90-f4fa-4556-8c14-22fe20856c71",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/2cdbde90-f4fa-4556-8c14-22fe20856c71-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vm215-2026-07",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2026-07-23T09:10:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "df314af7-6e87-4448-b707-1ec69bf86da3",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/df314af7-6e87-4448-b707-1ec69bf86da3-front_view.jpeg"
+      },
+      {
+        "evidenceId": "9943501c-7323-4ff0-b55f-bb07e3a8542a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/9943501c-7323-4ff0-b55f-bb07e3a8542a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "169ae9f9-8fe3-46bd-b198-359c0690c9b1",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/169ae9f9-8fe3-46bd-b198-359c0690c9b1-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "vm215-2026-08",
+    "equipmentKey": "eq-trator-vm-215",
+    "occurredAt": "2026-08-20T14:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "dd79b8e7-93e9-4ed3-b37e-9307bd0c403d",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/dd79b8e7-93e9-4ed3-b37e-9307bd0c403d-front_view.jpeg"
+      },
+      {
+        "evidenceId": "501f0b59-0602-4e36-bc74-d1649c1b20ea",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/501f0b59-0602-4e36-bc74-d1649c1b20ea-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "34168e9b-d756-491a-ac13-90e3122adbf3",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/34168e9b-d756-491a-ac13-90e3122adbf3-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "sh1400-2025-08",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2025-08-07T10:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "091fc55f-f0ad-49a5-9b90-41fb4786661c",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/091fc55f-f0ad-49a5-9b90-41fb4786661c-front_view.jpeg"
+      },
+      {
+        "evidenceId": "e75996f2-59ed-411e-8b60-40c1511deda7",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/e75996f2-59ed-411e-8b60-40c1511deda7-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "043d2fb7-9947-45ca-9636-f0a1525a2b9e",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/043d2fb7-9947-45ca-9636-f0a1525a2b9e-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "sh1400-2026-07",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2026-07-31T09:00:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "3bc880cb-6d7c-413e-b7fc-1e55ff192123",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/3bc880cb-6d7c-413e-b7fc-1e55ff192123-front_view.jpeg"
+      },
+      {
+        "evidenceId": "016dd195-baeb-44c6-be94-c27d382fee54",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/016dd195-baeb-44c6-be94-c27d382fee54-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "c975d0a2-8f67-4c8f-96c2-fee32ca73b9a",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/c975d0a2-8f67-4c8f-96c2-fee32ca73b9a-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "sh1400-2026-08",
+    "equipmentKey": "eq-semeadeira-sh1400",
+    "occurredAt": "2026-08-21T11:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "16ebdb69-f74f-4898-991b-1b3163b1a5e9",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/16ebdb69-f74f-4898-991b-1b3163b1a5e9-front_view.jpeg"
+      },
+      {
+        "evidenceId": "cfd16ad5-2bf0-44e6-ad8c-8495d60c939c",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/cfd16ad5-2bf0-44e6-ad8c-8495d60c939c-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "141499ac-f185-4af6-aec6-31e4221f8d4c",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/141499ac-f185-4af6-aec6-31e4221f8d4c-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cs305-2026-03",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-03-25T09:30:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "a9f7294a-55a1-4e65-9fda-5ecb862928d2",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/a9f7294a-55a1-4e65-9fda-5ecb862928d2-front_view.jpeg"
+      },
+      {
+        "evidenceId": "3f0ee624-91c2-4b80-b77a-4f4401b1b0c0",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/3f0ee624-91c2-4b80-b77a-4f4401b1b0c0-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "835d0dae-5905-4852-8671-229d1e80d0aa",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/835d0dae-5905-4852-8671-229d1e80d0aa-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cs305-2026-07",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-07-09T10:40:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "38e98269-3227-437d-b219-05b00abb076e",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/38e98269-3227-437d-b219-05b00abb076e-front_view.jpeg"
+      },
+      {
+        "evidenceId": "5cfc5987-9e4a-4e92-a081-4bfdda63236a",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/5cfc5987-9e4a-4e92-a081-4bfdda63236a-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "df1e28ff-3246-4031-bd3e-0794c88ae01d",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/df1e28ff-3246-4031-bd3e-0794c88ae01d-serial_plate.jpeg"
+      }
+    ]
+  },
+  {
+    "inspectionKey": "cs305-2026-08",
+    "equipmentKey": "eq-trator-cs-305",
+    "occurredAt": "2026-08-06T09:20:00-03:00",
+    "crops": [
+      {
+        "evidenceId": "8f6a9169-6d01-44c5-9dd6-99f5a272fef5",
+        "slot": "FRONT_VIEW",
+        "path": "cropped-evidence/8f6a9169-6d01-44c5-9dd6-99f5a272fef5-front_view.jpeg"
+      },
+      {
+        "evidenceId": "d37eaabb-35cb-487a-b9d9-9adeeffedc82",
+        "slot": "LATERAL_VIEW",
+        "path": "cropped-evidence/d37eaabb-35cb-487a-b9d9-9adeeffedc82-lateral_view.jpeg"
+      },
+      {
+        "evidenceId": "3922ce7e-5b31-425a-ba62-416566716e6b",
+        "slot": "SERIAL_PLATE",
+        "path": "cropped-evidence/3922ce7e-5b31-425a-ba62-416566716e6b-serial_plate.jpeg"
+      }
+    ]
+  }
+]

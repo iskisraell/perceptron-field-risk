@@ -1,0 +1,293 @@
+{
+  "schema": "fixture-demo.equipment.1",
+  "equipment": [
+    {
+      "key": "eq-trator-jd-6m",
+      "farmKey": "faz-alvorada",
+      "name": "Trator 6M 190 Demo",
+      "type": "TRATOR",
+      "make": "John Deere",
+      "model": "6M 190",
+      "serialNumber": "DMO-JD-6M-0001",
+      "fabricationYear": 2019,
+      "totalOperatingHours": 4820,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "IMPROVING"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#2e7d32",
+          "#f9a825"
+        ],
+        "bodyStyle": "trator com cabine fechada, capô baixo, pneus traseiros duplos",
+        "distinctiveFeatures": "adesivo fictício \"AgroVerde\", espelho retrovisor, para-lamas, degrau lateral, faróis no capô",
+        "wheelType": "pneus traseiros duplos e dianteiros simples"
+      }
+    },
+    {
+      "key": "eq-colheitadeira-cr10",
+      "farmKey": "faz-ribeirao",
+      "name": "Colheitadeira CR10.90 Demo",
+      "type": "COLHEITADEIRA",
+      "make": "New Holland",
+      "model": "CR10.90",
+      "serialNumber": "DMO-NH-CR-0002",
+      "fabricationYear": 2018,
+      "totalOperatingHours": 6110,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "DECLINING"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#1565c0",
+          "#c62828"
+        ],
+        "bodyStyle": "colheitadeira autopropelida com plataforma de corte frontal e tubo de descarga lateral",
+        "distinctiveFeatures": "esteiras, cabine elevada, espelhos, logotipo fictício \"HarvestMax\", luzes de trabalho no teto",
+        "wheelType": "esteiras"
+      }
+    },
+    {
+      "key": "eq-plantadeira-ps40",
+      "farmKey": "faz-serra-doce",
+      "name": "Plantadeira PS40 Demo",
+      "type": "PLANTADEIRA",
+      "make": "John Deere",
+      "model": "PS40",
+      "serialNumber": "DMO-JD-PS-0003",
+      "fabricationYear": 2021,
+      "totalOperatingHours": 1240,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "STABLE"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#2e7d32",
+          "#ffb300"
+        ],
+        "bodyStyle": "plantadeira de 8 linhas rebocada, tanque de adubo, marcadores de linha",
+        "distinctiveFeatures": "discos, rodas de transporte, adesivo fictício \"SeedPro\"",
+        "wheelType": "pneus simples"
+      }
+    },
+    {
+      "key": "eq-pulverizador-ug40",
+      "farmKey": "faz-boa-vista",
+      "name": "Pulverizador Uniport 4000 Demo",
+      "type": "PULVERIZADOR",
+      "make": "Jacto",
+      "model": "Uniport 4000",
+      "serialNumber": "DMO-JT-UP-0004",
+      "fabricationYear": 2020,
+      "totalOperatingHours": 1980,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "INCONSISTENT"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#c62828",
+          "#eeeeee"
+        ],
+        "bodyStyle": "pulverizador autopropelido com barra de pulverização larga e tanque grande",
+        "distinctiveFeatures": "braços da barra, bicos, cabine central alta, adesivo fictício \"AgroSpray\"",
+        "wheelType": "pneus grandes traseiros"
+      }
+    },
+    {
+      "key": "eq-caminhao-vw-26380",
+      "farmKey": "faz-alvorada",
+      "name": "Caminhão 26.380 Demo",
+      "type": "CAMINHAO",
+      "make": "Volkswagen",
+      "model": "Constellation 26.380",
+      "serialNumber": "DMO-VW-263-0005",
+      "fabricationYear": 2017,
+      "totalOperatingHours": 9230,
+      "operationModeDefault": "TRANSPORTE",
+      "scenario": [
+        "CHECKLIST_DIVERGENCE"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#eceff1",
+          "#90a4ae"
+        ],
+        "bodyStyle": "caminhão graneleiro 3 eixos com carroceria de carga",
+        "distinctiveFeatures": "parachoque dianteiro, retrovisores laterais, placa fictícia, adesivo fictício \"Transporte Sompo Demo\"",
+        "wheelType": "3 eixos, pneus duplos traseiros"
+      }
+    },
+    {
+      "key": "eq-pa-carregadeira-938",
+      "farmKey": "faz-ribeirao",
+      "name": "Pá carregadeira 938M Demo",
+      "type": "PA_CARREGADEIRA",
+      "make": "Caterpillar",
+      "model": "938M",
+      "serialNumber": "DMO-CAT-938-0006",
+      "fabricationYear": 2016,
+      "totalOperatingHours": 7450,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "SERIAL_MISMATCH"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#fdd835",
+          "#37474f"
+        ],
+        "bodyStyle": "pá carregadeira articulada com caçamba frontal",
+        "distinctiveFeatures": "braços hidráulicos, cabine, placa de série, adesivo fictício \"EarthMove\"",
+        "wheelType": "pneus grandes"
+      }
+    },
+    {
+      "key": "eq-ensiladeira-fx880",
+      "farmKey": "faz-serra-doce",
+      "name": "Ensiladeira C12000 Demo",
+      "type": "ENSILADEIRA",
+      "make": "JF",
+      "model": "C12000",
+      "serialNumber": "DMO-JF-C12-0007",
+      "fabricationYear": 2022,
+      "totalOperatingHours": 860,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "LOW_CONFIDENCE"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#43a047",
+          "#fdd835"
+        ],
+        "bodyStyle": "ensiladeira com recolhedor frontal e bica de descarga",
+        "distinctiveFeatures": "facas, rodado, adesivo fictício \"SilageMax\"",
+        "wheelType": "pneus simples"
+      }
+    },
+    {
+      "key": "eq-trator-mf-6713",
+      "farmKey": "faz-boa-vista",
+      "name": "Trator 6713 Demo",
+      "type": "TRATOR",
+      "make": "Massey Ferguson",
+      "model": "6713",
+      "serialNumber": "DMO-MF-671-0008",
+      "fabricationYear": 2020,
+      "totalOperatingHours": 2210,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "SEAL_ACTIVE"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#b71c1c",
+          "#f5f5f5"
+        ],
+        "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+        "distinctiveFeatures": "pneus traseiros duplos, espelho, adesivo fictício \"AgroMais\"",
+        "wheelType": "pneus traseiros duplos"
+      }
+    },
+    {
+      "key": "eq-plantadeira-tp4",
+      "farmKey": "faz-alvorada",
+      "name": "Plantadeira 4 linhas Demo",
+      "type": "PLANTADEIRA",
+      "make": "Tatu Marchesan",
+      "model": "PST 4 linhas",
+      "serialNumber": "DMO-TM-PST-0009",
+      "fabricationYear": 2019,
+      "totalOperatingHours": 1500,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "SEAL_EXPIRING"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#0277bd",
+          "#eeeeee"
+        ],
+        "bodyStyle": "plantadeira de 4 linhas rebocada",
+        "distinctiveFeatures": "discos, rodas, adesivo fictício \"Planttec\"",
+        "wheelType": "pneus simples"
+      }
+    },
+    {
+      "key": "eq-trator-vm-215",
+      "farmKey": "faz-ribeirao",
+      "name": "Trator 215 Demo",
+      "type": "TRATOR",
+      "make": "Valtra",
+      "model": "215",
+      "serialNumber": "DMO-VL-215-0010",
+      "fabricationYear": 2018,
+      "totalOperatingHours": 3370,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "MISC"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#1565c0",
+          "#eeeeee"
+        ],
+        "bodyStyle": "trator com cabine alta, capô alongado",
+        "distinctiveFeatures": "faróis altos, espelhos, adesivo fictício \"Valtra Demo\" (substituído por marca fictícia \"AgroCampo\")",
+        "wheelType": "pneus traseiros simples"
+      }
+    },
+    {
+      "key": "eq-semeadeira-sh1400",
+      "farmKey": "faz-serra-doce",
+      "name": "Semeadeira SH 1400 Demo",
+      "type": "SEMEADEIRA",
+      "make": "Semeato",
+      "model": "SH 1400",
+      "serialNumber": "DMO-SM-SH-0011",
+      "fabricationYear": 2015,
+      "totalOperatingHours": 11800,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "FAILURE"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#c62828",
+          "#eeeeee"
+        ],
+        "bodyStyle": "semeadeira de 16 linhas rebocada, tanque de semente",
+        "distinctiveFeatures": "discos, marcadores, adesivo fictício \"SeedTech\"",
+        "wheelType": "pneus simples"
+      }
+    },
+    {
+      "key": "eq-trator-cs-305",
+      "farmKey": "faz-boa-vista",
+      "name": "Trator Puma 305 Demo",
+      "type": "TRATOR",
+      "make": "Case IH",
+      "model": "Puma 305",
+      "serialNumber": "DMO-CI-305-0012",
+      "fabricationYear": 2021,
+      "totalOperatingHours": 1900,
+      "operationModeDefault": "CAMPO",
+      "scenario": [
+        "MISC"
+      ],
+      "visual": {
+        "colorScheme": [
+          "#c62828",
+          "#37474f"
+        ],
+        "bodyStyle": "trator com cabine fechada, capô frontal, tração 4x4",
+        "distinctiveFeatures": "pneus traseiros duplos, espelhos, adesivo fictício \"AgroForça\"",
+        "wheelType": "pneus traseiros duplos"
+      }
+    }
+  ]
+}
