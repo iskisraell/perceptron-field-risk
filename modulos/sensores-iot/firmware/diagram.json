@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "Arthur Zeferino",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht22", "top": -162.9, "left": 148.2, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_azul",
+      "top": 82.8,
+      "left": 128.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_azul",
+      "top": 100,
+      "left": 200,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_vermelho",
+      "top": 150,
+      "left": 150,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_vermelho",
+      "top": 150,
+      "left": 200,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -166.4,
+      "left": 370.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "dht22:VCC", "esp:3V3", "red", [] ],
+    [ "dht22:GND", "esp:GND.1", "black", [ "v28.8", "h-249.6", "v172.8" ] ],
+    [ "dht22:SDA", "esp:4", "green", [ "v48", "h-47.9", "v144" ] ],
+    [ "esp:25", "led_azul:A", "blue", [ "h-33.41", "v144", "h182.4" ] ],
+    [ "led_azul:C", "r_azul:1", "black", [ "v9.6", "h37.2" ] ],
+    [ "r_azul:2", "esp:GND.2", "black", [ "v-76.85", "h-158.04" ] ],
+    [ "esp:26", "led_vermelho:A", "red", [ "h-23.81", "v153.6", "h194.2" ] ],
+    [ "led_vermelho:C", "r_vermelho:1", "black", [ "v19.2", "h35" ] ],
+    [ "r_vermelho:2", "esp:GND.3", "black", [ "h48.4", "v-69.25" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-134.4", "v-48", "h-139.24" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-19.2", "v355.3", "h-350.59" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-134.4", "v163.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-96", "v182.7" ] ]
+  ],
+  "dependencies": {}
+}

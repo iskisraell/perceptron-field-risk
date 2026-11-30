@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+*.db
+*.sqlite3
+
+# Logs e runtime
+*.log
+.coverage
+htmlcov/
+coverage.xml
+
+# IDE e SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# PlatformIO / firmware
+firmware/.pio/
